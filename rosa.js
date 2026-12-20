@@ -1,0 +1,73 @@
+(()=>{
+const RU={P:'Portieri',D:'Difensori',C:'Centrocampisti',A:'Attaccanti'},RS={P:'Portiere',D:'Difensore',C:'Centrocampista',A:'Attaccante'},OR=['P','D','C','A'];
+let filt='tutti';
+const G=()=>Store.get('giocatori',[]);
+const nome=g=>`${g.cognome||''} ${g.nome||''}`.trim()||'Senza nome';
+const uid=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const ord=(a,b)=>OR.indexOf(a.ruolo)-OR.indexOf(b.ruolo)||(a.numero||99)-(b.numero||99)||nome(a).localeCompare(nome(b));
+function stats(){const P=Store.get('presenze',{}),ks=Object.keys(P);return id=>{if(!ks.length)return null;const c=ks.filter(k=>P[k][id]).length;return{c,n:ks.length,p:Math.round(c/ks.length*100)}}}
+function dlg(){let d=$('#dg');if(!d){d=document.createElement('dialog');d.id='dg';document.body.appendChild(d)}return d}
+const H=t=>`<h2 style="margin-top:0;color:var(--ink)">${t}</h2>`;
+function split(s){const p=s.trim().split(/\s+/);return{nome:p[0]||'',cognome:p.slice(1).join(' ')}}
+async function addNames(list){
+ const a=G(),have=new Set(a.map(g=>nome(g).toLowerCase()));let n=0;
+ list.forEach(s=>{s=s.trim();if(!s)return;const o=split(s),g={id:uid(),nome:o.nome,cognome:o.cognome,ruolo:'C',numero:null,anno:null,piede:'',note:'',out:false};
+  if(have.has(nome(g).toLowerCase()))return;have.add(nome(g).toLowerCase());a.push(g);n++});
+ await Store.set('giocatori',a);return n}
+function form(g){
+ const d=dlg();g=g||{ruolo:'C'};
+ d.innerHTML=H((g.id?'Modifica':'Nuovo')+' giocatore')+`
+ <label>Nome<input id="gn" value="${esc(g.nome||'')}"></label>
+ <label>Cognome<input id="gc" value="${esc(g.cognome||'')}"></label>
+ <label>Numero di maglia<input id="gu" type="number" inputmode="numeric" value="${g.numero||''}"></label>
+ <label>Ruolo<select id="gr">${OR.map(r=>`<option value="${r}"${g.ruolo===r?' selected':''}>${RS[r]}</option>`).join('')}</select></label>
+ <label>Anno di nascita<input id="ga" type="number" inputmode="numeric" value="${g.anno||''}"></label>
+ <label>Piede<select id="gp"><option value="">–</option><option value="D"${g.piede==='D'?' selected':''}>Destro</option><option value="S"${g.piede==='S'?' selected':''}>Sinistro</option></select></label>
+ <label>Note<input id="gt" value="${esc(g.note||'')}"></label>
+ <label style="display:flex;gap:8px;align-items:center"><input id="go" type="checkbox" style="width:auto;margin:0"${g.out?' checked':''}>Indisponibile</label>
+ <div class="row"><button id="gx">Annulla</button>${g.id?'<button class="d" id="gd">Elimina</button>':''}<button class="p" id="gs">Salva</button></div>`;
+ $('#gx').onclick=()=>d.close();
+ $('#gs').onclick=async()=>{
+  const o={id:g.id||uid(),nome:$('#gn').value.trim(),cognome:$('#gc').value.trim(),numero:+$('#gu').value||null,ruolo:$('#gr').value,anno:+$('#ga').value||null,piede:$('#gp').value,note:$('#gt').value.trim(),out:$('#go').checked};
+  if(!o.nome&&!o.cognome)return toast('Scrivi almeno un nome.');
+  await Store.set('giocatori',[...G().filter(x=>x.id!==o.id),o]);d.close();view()};
+ if(g.id)$('#gd').onclick=async()=>{if(confirm('Eliminare '+nome(g)+' dalla rosa?')){await Store.set('giocatori',G().filter(x=>x.id!==g.id));d.close();view()}};
+ d.showModal()}
+function impNames(){
+ const d=dlg();
+ d.innerHTML=H('Importa nomi')+`<p class="sub">Un nome per riga, nel formato "Nome Cognome". Ruolo e numero si sistemano dopo.</p><textarea id="gl" placeholder="Marco Rossi&#10;Luca Bianchi"></textarea><div class="row"><button id="gx">Annulla</button><button class="p" id="gs">Importa</button></div>`;
+ $('#gx').onclick=()=>d.close();
+ $('#gs').onclick=async()=>{const n=await addNames($('#gl').value.split('\n'));d.close();toast(n+' giocatori aggiunti.');view()};
+ d.showModal()}
+function view(){
+ const m=$('#main'),gs=G(),st=stats(),fc=((Store.get('fwdcoach')||{}).m||{}).list;
+ const list=filt==='tutti'?gs:gs.filter(g=>g.ruolo===filt);
+ let h=`<div class="row" style="margin:0"><button class="p" data-a="add">+ Giocatore</button><button data-a="imp">Importa nomi</button>${fc&&fc.length?'<button data-a="fc">Da Fwd Coach</button>':''}</div>
+ <div class="row">${['tutti',...OR].map(r=>`<button class="${filt===r?'p':''}" data-f="${r}">${r==='tutti'?'Tutti':RU[r]}</button>`).join('')}</div>
+ <p class="sub" style="margin:10px 0 0">${gs.length} giocatori · ${gs.filter(g=>g.out).length} indisponibili</p>`;
+ if(!list.length)h+='<div class="card"><p>Nessun giocatore: aggiungine uno o importa una lista di nomi.</p></div>';
+ OR.forEach(r=>{const a=list.filter(g=>g.ruolo===r).sort(ord);if(!a.length)return;
+  h+=`<h2>${RU[r]}</h2><div class="list">`+a.map(g=>{const s=st(g.id);
+   return`<button class="it" data-e="${g.id}"><span class="dt" style="min-width:34px">${g.numero||'–'}</span><span style="flex:1"><b>${esc(nome(g))}</b><span class="sub">${g.out?' · indisponibile':''}${g.anno?' · '+g.anno:''}</span></span><span class="sub">${s?s.p+'%':''}</span></button>`}).join('')+'</div>'});
+ m.innerHTML=h;
+ m.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.f){filt=b.dataset.f;view()}
+  else if(b.dataset.e)form(G().find(g=>g.id===b.dataset.e));
+  else if(b.dataset.a==='add')form();
+  else if(b.dataset.a==='imp')impNames();
+  else if(b.dataset.a==='fc'){const n=await addNames(fc.map(x=>x.name));toast(n+' giocatori aggiunti da Fwd Coach.');view()}}}
+// Presenze di una seduta/partita: window.Rosa.presenze(chiave, elemento)
+window.Rosa={presenze(key,el){
+ const gs=G().sort(ord);
+ if(!gs.length){el.innerHTML='<h2>Presenze</h2><div class="card"><p>Aggiungi i giocatori dalla scheda Rosa.</p></div>';return}
+ const cur={...((Store.get('presenze',{}))[key]||{})};
+ const save=()=>{const P=Store.get('presenze',{});P[key]={...cur};Store.set('presenze',P)};
+ const draw=()=>{const n=gs.filter(g=>cur[g.id]).length;
+  el.innerHTML=`<h2>Presenze · ${n}/${gs.length}</h2><div class="list">`+gs.map(g=>`<button class="it" data-p="${g.id}"><span style="width:22px;height:22px;border-radius:6px;border:2px solid var(--g);display:grid;place-items:center;${cur[g.id]?'background:var(--g);color:var(--gi)':''}">${cur[g.id]?'✓':''}</span><span style="flex:1">${esc(nome(g))}${g.out?' <span class="sub">(indisponibile)</span>':''}</span></button>`).join('')+'</div><div class="row"><button data-q="1">Tutti</button><button data-q="0">Nessuno</button></div>'};
+ el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.p)cur[b.dataset.p]=!cur[b.dataset.p];
+  else if(b.dataset.q)gs.forEach(g=>cur[g.id]=b.dataset.q==='1');
+  else return;save();draw()};
+ draw()}};
+App.reg({id:'rosa',label:'Rosa',show(){App.mark('rosa');view()}});
+})();

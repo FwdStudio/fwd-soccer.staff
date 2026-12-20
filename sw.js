@@ -1,5 +1,5 @@
-const V = 'fwd-soccer-staff-v3';
-const SHELL = ['./', './index.html', './core.js', './stagioni.js', './impostazioni.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const V = 'fwd-soccer-staff-v4';
+const SHELL = ['./', './index.html', './core.js', './stagioni.js', './rosa.js', './impostazioni.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
