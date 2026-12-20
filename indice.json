@@ -1,0 +1,32 @@
+{
+  "formato": 1,
+  "stagioni": [
+    {
+      "file": "stagioni/stagione-metodologia-spagnola-u14-u15.json",
+      "id": "metodologia-spagnola-u14-u15",
+      "nome": "Metodologia spagnola Under 14/15",
+      "descrizione": "Stagione tematica su rondo, gioco di posizione, uscita palla e riaggressione, adattata a Under 14 e Under 15 di provincia.",
+      "tag": {
+        "metodologia": [
+          "spagnola"
+        ],
+        "categoria": [
+          "U14",
+          "U15"
+        ],
+        "modulo": [
+          "4-3-3",
+          "4-2-3-1"
+        ],
+        "tema": [
+          "rondo",
+          "gioco-di-posizione",
+          "uscita-palla",
+          "riaggressione"
+        ]
+      },
+      "settimane": 26,
+      "sedute_a_settimana": 2
+    }
+  ]
+}
