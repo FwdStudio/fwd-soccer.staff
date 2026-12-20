@@ -1,0 +1,806 @@
+{
+  "formato": 1,
+  "tipo": "stagione",
+  "id": "metodologia-spagnola-u14-u15",
+  "nome": "Metodologia spagnola Under 14/15",
+  "descrizione": "Stagione tematica su rondo, gioco di posizione, uscita palla e riaggressione, adattata a Under 14 e Under 15 di provincia.",
+  "tag": {
+    "metodologia": [
+      "spagnola"
+    ],
+    "categoria": [
+      "U14",
+      "U15"
+    ],
+    "modulo": [
+      "4-3-3",
+      "4-2-3-1"
+    ],
+    "tema": [
+      "rondo",
+      "gioco-di-posizione",
+      "uscita-palla",
+      "riaggressione"
+    ]
+  },
+  "calendario": {
+    "data_inizio": null,
+    "settimana_tipo": [
+      {
+        "giorno_tipo": "MD-4",
+        "note": "Seduta principale, intensità media-alta"
+      },
+      {
+        "giorno_tipo": "MD-2",
+        "note": "Seduta breve, qualità e velocità, volume ridotto"
+      },
+      {
+        "giorno_tipo": "MD",
+        "note": "Partita"
+      }
+    ],
+    "nota": "La data di inizio e i giorni reali si impostano al caricamento nella PWA."
+  },
+  "obiettivi_stagione": [
+    "Migliorare la qualità della ricezione orientata",
+    "Uscire dal basso contro pressione in modo stabile",
+    "Costruire superiorità con occupazione delle zone",
+    "Riaggredire alla perdita entro 5 secondi"
+  ],
+  "principi_di_gioco": [
+    "Possesso con scopo",
+    "Occupazione razionale degli spazi",
+    "Terzo uomo",
+    "Riaggressione",
+    "Portiere partecipe nella costruzione"
+  ],
+  "blocchi": [
+    {
+      "numero": 1,
+      "nome": "Fondamenti: rondo e orientamento del corpo",
+      "settimane": 4,
+      "principio": "Ricevere orientati e muovere la palla con pochi tocchi",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "media-alta",
+          "esercizi": [
+            {
+              "rif": "esp_att_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_ron_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_tec_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_ron_02",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_pos_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "esp_par_01",
+              "durata_min": 10
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "esp_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_02",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_pos_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "esp_par_01",
+              "durata_min": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "nome": "Uscita palla dal basso",
+      "settimane": 5,
+      "principio": "Attirare la pressione e girare sul lato libero",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "media-alta",
+          "esercizi": [
+            {
+              "rif": "esp_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_02",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_usc_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "esp_usc_02",
+              "durata_min": 25
+            },
+            {
+              "rif": "esp_par_01",
+              "durata_min": 20
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "esp_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_02",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_usc_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_usc_02",
+              "durata_min": 20
+            },
+            {
+              "rif": "esp_par_01",
+              "durata_min": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "nome": "Gioco di posizione e superiorità",
+      "settimane": 5,
+      "principio": "Occupare le zone e creare superiorità numerica",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "alta",
+          "esercizi": [
+            {
+              "rif": "esp_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_03",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_pos_01",
+              "durata_min": 25
+            },
+            {
+              "rif": "esp_pos_02",
+              "durata_min": 25
+            },
+            {
+              "rif": "esp_par_01",
+              "durata_min": 15
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "esp_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_03",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_pos_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "esp_pos_02",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_par_01",
+              "durata_min": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "nome": "Terzo uomo e ricezione tra le linee",
+      "settimane": 4,
+      "principio": "Smarcarsi tra le linee e attaccare lo spazio con il terzo uomo",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "alta",
+          "esercizi": [
+            {
+              "rif": "esp_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_03",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_sup_01",
+              "durata_min": 25
+            },
+            {
+              "rif": "esp_fin_01",
+              "durata_min": 25
+            },
+            {
+              "rif": "esp_par_02",
+              "durata_min": 20
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "esp_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_02",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_sup_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "esp_fin_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_par_02",
+              "durata_min": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "nome": "Riaggressione e pressing dopo perdita",
+      "settimane": 4,
+      "principio": "Alla perdita, pressare subito e chiudere le linee di passaggio",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "alta",
+          "esercizi": [
+            {
+              "rif": "esp_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_03",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_pre_01",
+              "durata_min": 25
+            },
+            {
+              "rif": "esp_pre_02",
+              "durata_min": 25
+            },
+            {
+              "rif": "esp_par_01",
+              "durata_min": 15
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "esp_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_03",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_pre_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_pre_02",
+              "durata_min": 15
+            },
+            {
+              "rif": "esp_par_01",
+              "durata_min": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "nome": "Integrazione e consolidamento",
+      "settimane": 4,
+      "principio": "Unire uscita, posizione e riaggressione in partita",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "alta",
+          "esercizi": [
+            {
+              "rif": "esp_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_03",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_usc_02",
+              "durata_min": 20
+            },
+            {
+              "rif": "esp_sup_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "esp_par_02",
+              "durata_min": 30
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "esp_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_ron_02",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_usc_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "esp_pos_02",
+              "durata_min": 20
+            },
+            {
+              "rif": "esp_par_02",
+              "durata_min": 25
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "esercizi": [
+    {
+      "id": "esp_att_01",
+      "nome": "Attivazione con palla e orientamento",
+      "fase": "attivazione",
+      "durata_tipica_min": 10,
+      "spazio": "20x20 m",
+      "giocatori": "tutti",
+      "descrizione": "Conduzione e passaggio in movimento a coppie e terzetti, con cambi di direzione e controlli orientati.",
+      "regole": [
+        "Un tocco o due tocchi, mai fermi",
+        "Prima di ricevere guardare e scegliere il lato di controllo"
+      ],
+      "rpe_atteso": 2,
+      "obiettivo_osservabile": {
+        "descrizione": "Controlli orientati riusciti",
+        "conteggio_target": "almeno 20 per giocatore"
+      },
+      "tag": [
+        "attivazione",
+        "tecnica",
+        "orientamento"
+      ]
+    },
+    {
+      "id": "esp_md2_01",
+      "nome": "Attivazione reattiva MD-2",
+      "fase": "attivazione",
+      "durata_tipica_min": 10,
+      "spazio": "20x15 m",
+      "giocatori": "tutti",
+      "descrizione": "Brevi scatti su segnale visivo con palla, cambi di ritmo e passaggio immediato. Volume basso, qualità alta.",
+      "regole": [
+        "Recupero completo tra le ripetizioni",
+        "Massima velocità solo su 5-8 metri"
+      ],
+      "rpe_atteso": 3,
+      "obiettivo_osservabile": {
+        "descrizione": "Ripetizioni eseguite a velocità massima",
+        "conteggio_target": "6 per giocatore"
+      },
+      "tag": [
+        "attivazione",
+        "velocita",
+        "md-2"
+      ]
+    },
+    {
+      "id": "esp_tec_01",
+      "nome": "Percorso tecnico passaggio e controllo orientato",
+      "fase": "tecnica",
+      "durata_tipica_min": 15,
+      "spazio": "30x20 m",
+      "giocatori": "a gruppi di 4",
+      "descrizione": "Circuito con passaggi corti e medi, controllo orientato e smarcamento d'appoggio prima di ricevere.",
+      "regole": [
+        "Ogni ricezione con il corpo aperto verso il campo",
+        "Alternare piede destro e sinistro"
+      ],
+      "rpe_atteso": 4,
+      "obiettivo_osservabile": {
+        "descrizione": "Ricezioni con corpo aperto",
+        "conteggio_target": "80% delle ricezioni"
+      },
+      "tag": [
+        "tecnica",
+        "orientamento",
+        "passaggio"
+      ]
+    },
+    {
+      "id": "esp_ron_01",
+      "nome": "Rondo 4 contro 1",
+      "fase": "rondo",
+      "durata_tipica_min": 15,
+      "spazio": "8x8 m",
+      "giocatori": "5 per gruppo",
+      "descrizione": "Quattro giocatori mantengono palla contro uno. Imposta distanze, angoli di passaggio e velocità di circolazione.",
+      "regole": [
+        "Massimo due tocchi",
+        "Chi perde palla va al centro"
+      ],
+      "rpe_atteso": 3,
+      "obiettivo_osservabile": {
+        "descrizione": "Passaggi consecutivi senza perdita",
+        "conteggio_target": "10 di fila"
+      },
+      "tag": [
+        "rondo",
+        "possesso",
+        "angoli"
+      ]
+    },
+    {
+      "id": "esp_ron_02",
+      "nome": "Rondo 5 contro 2",
+      "fase": "rondo",
+      "durata_tipica_min": 15,
+      "spazio": "10x10 m",
+      "giocatori": "7 per gruppo",
+      "descrizione": "Cinque giocatori in possesso contro due. Si lavora su cambio di gioco, terzo uomo e uscita dalla pressione.",
+      "regole": [
+        "Due tocchi, uno obbligato ogni tre passaggi",
+        "Il difensore che recupera palla cambia con chi l'ha persa"
+      ],
+      "rpe_atteso": 4,
+      "obiettivo_osservabile": {
+        "descrizione": "Cambi di gioco riusciti",
+        "conteggio_target": "almeno 5 per gruppo"
+      },
+      "tag": [
+        "rondo",
+        "possesso",
+        "terzo-uomo"
+      ]
+    },
+    {
+      "id": "esp_ron_03",
+      "nome": "Rondo 6 contro 3 con transizione",
+      "fase": "rondo",
+      "durata_tipica_min": 15,
+      "spazio": "12x12 m",
+      "giocatori": "9 per gruppo",
+      "descrizione": "Rondo con tre difensori. Alla perdita palla scatta la riaggressione dei sei entro cinque secondi.",
+      "regole": [
+        "Alla perdita: pressione immediata, conteggio dei 5 secondi ad alta voce",
+        "Se la palla si recupera entro 5 secondi i difensori restano nel gruppo"
+      ],
+      "rpe_atteso": 5,
+      "obiettivo_osservabile": {
+        "descrizione": "Palle riconquistate entro 5 secondi dalla perdita",
+        "conteggio_target": "almeno 50% delle perse"
+      },
+      "tag": [
+        "rondo",
+        "riaggressione",
+        "transizione"
+      ]
+    },
+    {
+      "id": "esp_pos_01",
+      "nome": "Gioco di posizione 4 contro 4 più 3 jolly",
+      "fase": "posizione",
+      "durata_tipica_min": 20,
+      "spazio": "30x25 m, 3 zone",
+      "giocatori": "11",
+      "descrizione": "Quattro contro quattro con tre jolly neutri sempre in superiorità. Il campo è diviso in tre zone con regole di occupazione.",
+      "regole": [
+        "Massimo due giocatori per squadra in ogni zona",
+        "I jolly giocano con la squadra in possesso, massimo due tocchi"
+      ],
+      "rpe_atteso": 5,
+      "obiettivo_osservabile": {
+        "descrizione": "Cambi di zona con palla al piede o con passaggio",
+        "conteggio_target": "almeno 8 per squadra"
+      },
+      "tag": [
+        "posizione",
+        "zone",
+        "superiorita"
+      ]
+    },
+    {
+      "id": "esp_pos_02",
+      "nome": "Gioco di posizione 5 contro 5 più 3 con porte",
+      "fase": "posizione",
+      "durata_tipica_min": 20,
+      "spazio": "40x30 m",
+      "giocatori": "13",
+      "descrizione": "Gioco di posizione che si chiude con la conclusione in porta. Si cerca la superiorità numerica nella zona di costruzione.",
+      "regole": [
+        "Si segna solo dopo aver attraversato almeno due zone",
+        "I jolly non possono segnare"
+      ],
+      "rpe_atteso": 6,
+      "obiettivo_osservabile": {
+        "descrizione": "Azioni completate con conclusione dopo due zone",
+        "conteggio_target": "almeno 4 per squadra"
+      },
+      "tag": [
+        "posizione",
+        "superiorita",
+        "conclusione"
+      ]
+    },
+    {
+      "id": "esp_usc_01",
+      "nome": "Uscita palla: portiere più 4 contro 3",
+      "fase": "uscita-palla",
+      "durata_tipica_min": 15,
+      "spazio": "metà campo",
+      "giocatori": "8",
+      "descrizione": "Il portiere e quattro difensori escono dal basso contro tre attaccanti che pressano. Si cerca di superare la prima linea di pressione.",
+      "regole": [
+        "Il portiere deve partecipare alla costruzione",
+        "Gol valido solo se la palla supera la linea di centrocampo giocata"
+      ],
+      "rpe_atteso": 5,
+      "obiettivo_osservabile": {
+        "descrizione": "Uscite pulite oltre la prima pressione",
+        "conteggio_target": "almeno 6 su 10"
+      },
+      "tag": [
+        "uscita-palla",
+        "portiere",
+        "pressione"
+      ]
+    },
+    {
+      "id": "esp_usc_02",
+      "nome": "Uscita palla 7 contro 5 a corsie",
+      "fase": "uscita-palla",
+      "durata_tipica_min": 25,
+      "spazio": "metà campo, 3 corsie",
+      "giocatori": "12",
+      "descrizione": "Sette giocatori di costruzione contro cinque di pressione. Il campo è diviso in corsie: si attira la pressione da un lato per girare sul lato libero.",
+      "regole": [
+        "Attirare con il portatore, cambiare con la sponda",
+        "Un giocatore per corsia in zona di rifinitura"
+      ],
+      "rpe_atteso": 6,
+      "obiettivo_osservabile": {
+        "descrizione": "Cambi di lato riusciti dopo avere attirato la pressione",
+        "conteggio_target": "almeno 5 per serie"
+      },
+      "tag": [
+        "uscita-palla",
+        "corsie",
+        "cambio-lato"
+      ]
+    },
+    {
+      "id": "esp_sup_01",
+      "nome": "Superiorità tra le linee",
+      "fase": "superiorita",
+      "durata_tipica_min": 25,
+      "spazio": "metà campo",
+      "giocatori": "14",
+      "descrizione": "Si cerca la ricezione tra le linee avversarie con il terzo uomo. Si lavora sul timing dello smarcamento dell'interno.",
+      "regole": [
+        "Un attaccante tra le linee per avviare la rifinitura",
+        "Dopo l'appoggio, il terzo uomo attacca lo spazio"
+      ],
+      "rpe_atteso": 6,
+      "obiettivo_osservabile": {
+        "descrizione": "Ricezioni tra le linee seguite da terzo uomo",
+        "conteggio_target": "almeno 6 per squadra"
+      },
+      "tag": [
+        "superiorita",
+        "terzo-uomo",
+        "tra-le-linee"
+      ]
+    },
+    {
+      "id": "esp_fin_01",
+      "nome": "Rifinitura con terzo uomo e tiro",
+      "fase": "finalizzazione",
+      "durata_tipica_min": 20,
+      "spazio": "3/4 campo",
+      "giocatori": "12 più portiere",
+      "descrizione": "Sequenza di passaggi con sponda e inserimento del terzo uomo che conclude. Si alternano i lati.",
+      "regole": [
+        "Massimo tre tocchi nella sequenza",
+        "Il tiro parte entro due secondi dalla ricezione"
+      ],
+      "rpe_atteso": 5,
+      "obiettivo_osservabile": {
+        "descrizione": "Tiri in porta dopo la sequenza",
+        "conteggio_target": "almeno 10 per giocatore"
+      },
+      "tag": [
+        "finalizzazione",
+        "terzo-uomo",
+        "tiro"
+      ]
+    },
+    {
+      "id": "esp_pre_01",
+      "nome": "Riaggressione 6 contro 4",
+      "fase": "pressing",
+      "durata_tipica_min": 25,
+      "spazio": "30x25 m",
+      "giocatori": "10",
+      "descrizione": "Alla perdita palla i sei in possesso pressano subito per riconquistare. Si lavora su vicinanza, orientamento della pressione e chiusura delle linee di passaggio.",
+      "regole": [
+        "Chi perde la palla pressa per primo",
+        "Gli altri chiudono la linea di passaggio più vicina"
+      ],
+      "rpe_atteso": 7,
+      "obiettivo_osservabile": {
+        "descrizione": "Riconquiste entro 5 secondi dalla perdita",
+        "conteggio_target": "almeno 4 per serie"
+      },
+      "tag": [
+        "pressing",
+        "riaggressione",
+        "transizione"
+      ]
+    },
+    {
+      "id": "esp_pre_02",
+      "nome": "Pressing in zona dopo perdita",
+      "fase": "pressing",
+      "durata_tipica_min": 25,
+      "spazio": "metà campo",
+      "giocatori": "14",
+      "descrizione": "Squadra in fase di possesso contro squadra che difende alta. Si lavora su pressing di zona e scalate dopo la riconquista.",
+      "regole": [
+        "Tutta la squadra sale con la palla in zona di pressione",
+        "Dopo la riconquista si cerca subito la profondità"
+      ],
+      "rpe_atteso": 7,
+      "obiettivo_osservabile": {
+        "descrizione": "Riconquiste seguite da conclusione o passaggio in profondità",
+        "conteggio_target": "almeno 3 per tempo"
+      },
+      "tag": [
+        "pressing",
+        "zona",
+        "transizione"
+      ]
+    },
+    {
+      "id": "esp_par_01",
+      "nome": "Partita a tema 8 contro 8",
+      "fase": "partita",
+      "durata_tipica_min": 20,
+      "spazio": "60x40 m",
+      "giocatori": "16 più portieri",
+      "descrizione": "Partita ridotta con regole che richiamano i principi del blocco: occupazione degli spazi, uscita dal basso e riaggressione.",
+      "regole": [
+        "Bonus di un punto per ogni uscita completata dalla linea di porta",
+        "Bonus di un punto per ogni riconquista entro 5 secondi"
+      ],
+      "rpe_atteso": 6,
+      "obiettivo_osservabile": {
+        "descrizione": "Punti bonus conquistati",
+        "conteggio_target": "almeno 3 per squadra"
+      },
+      "tag": [
+        "partita",
+        "tema",
+        "principi"
+      ]
+    },
+    {
+      "id": "esp_par_02",
+      "nome": "Partita a tema 11 contro 11",
+      "fase": "partita",
+      "durata_tipica_min": 30,
+      "spazio": "campo intero",
+      "giocatori": "22",
+      "descrizione": "Partita a campo intero con consegne tattiche sul tema del blocco. Lo staff ferma il gioco per correzioni brevi.",
+      "regole": [
+        "Massimo due interruzioni per tempo",
+        "Un obiettivo osservabile per squadra"
+      ],
+      "rpe_atteso": 7,
+      "obiettivo_osservabile": {
+        "descrizione": "Azioni sviluppate secondo la consegna del blocco",
+        "conteggio_target": "almeno 5 per tempo"
+      },
+      "tag": [
+        "partita",
+        "tema",
+        "integrazione"
+      ]
+    }
+  ],
+  "settimane_totali": 26
+}
