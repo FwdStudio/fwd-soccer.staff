@@ -124,7 +124,7 @@
     {
       "numero": 2,
       "nome": "Uscita palla dal basso",
-      "settimane": 5,
+      "settimane": 6,
       "principio": "Attirare la pressione e girare sul lato libero",
       "sedute": [
         {
@@ -186,7 +186,7 @@
     {
       "numero": 3,
       "nome": "Gioco di posizione e superiorità",
-      "settimane": 5,
+      "settimane": 6,
       "principio": "Occupare le zone e creare superiorità numerica",
       "sedute": [
         {
@@ -248,7 +248,7 @@
     {
       "numero": 4,
       "nome": "Terzo uomo e ricezione tra le linee",
-      "settimane": 4,
+      "settimane": 5,
       "principio": "Smarcarsi tra le linee e attaccare lo spazio con il terzo uomo",
       "sedute": [
         {
@@ -310,7 +310,7 @@
     {
       "numero": 5,
       "nome": "Riaggressione e pressing dopo perdita",
-      "settimane": 4,
+      "settimane": 5,
       "principio": "Alla perdita, pressare subito e chiudere le linee di passaggio",
       "sedute": [
         {
@@ -372,7 +372,7 @@
     {
       "numero": 6,
       "nome": "Integrazione e consolidamento",
-      "settimane": 4,
+      "settimane": 6,
       "principio": "Unire uscita, posizione e riaggressione in partita",
       "sedute": [
         {
@@ -802,5 +802,5 @@
       ]
     }
   ],
-  "settimane_totali": 26
+  "settimane_totali": 32
 }
