@@ -1,0 +1,735 @@
+{
+  "formato": 1,
+  "tipo": "stagione",
+  "id": "rondo-spazi-ridotti-u13-u14",
+  "nome": "Rondo e Spazi Ridotti Under 13/14",
+  "descrizione": "Stagione tematica su rondo e small sided games: torello, superiorità con jolly, finalizzazione in spazi ridotti e transizioni, per Giovanissimi Under 13 e Under 14. Da Rondo Possesso Spazi Ridotti e Small Side Games.",
+  "tag": {
+    "metodologia": [
+      "rondo",
+      "small-sided"
+    ],
+    "categoria": [
+      "U13",
+      "U14"
+    ],
+    "modulo": [
+      "4-3-3",
+      "4-2-3-1"
+    ],
+    "tema": [
+      "rondo",
+      "spazi-ridotti",
+      "small-sided",
+      "superiorita",
+      "transizioni"
+    ]
+  },
+  "calendario": {
+    "data_inizio": null,
+    "settimana_tipo": [
+      {
+        "giorno_tipo": "MD-4",
+        "note": "Seduta principale, intensità media-alta"
+      },
+      {
+        "giorno_tipo": "MD-2",
+        "note": "Seduta breve, qualità e velocità, volume ridotto"
+      },
+      {
+        "giorno_tipo": "MD",
+        "note": "Partita"
+      }
+    ],
+    "nota": "La data di inizio e i giorni reali si impostano al caricamento nella PWA."
+  },
+  "obiettivi_stagione": [
+    "Migliorare ricezione orientata e circolazione veloce",
+    "Creare superiorità con jolly e terzo uomo",
+    "Finalizzare in spazi ridotti",
+    "Riaggredire entro 5 secondi"
+  ],
+  "principi_di_gioco": [
+    "Possesso con scopo",
+    "Superiorità numerica",
+    "Terzo uomo",
+    "Riaggressione",
+    "Decisioni rapide"
+  ],
+  "blocchi": [
+    {
+      "numero": 1,
+      "nome": "Fondamenti: torello e rondo base",
+      "settimane": 4,
+      "principio": "Passare, ricevere orientati, muovere la palla",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "media-alta",
+          "esercizi": [
+            {
+              "rif": "ron_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_02",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_ssg_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 20
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "ron_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_ssg_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 2,
+      "nome": "Small sided games 3 contro 3 e 4 contro 4",
+      "settimane": 5,
+      "principio": "Tanti tocchi, tanti duelli, decisioni rapide",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "media-alta",
+          "esercizi": [
+            {
+              "rif": "ron_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_ssg_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_ssg_02",
+              "durata_min": 25
+            },
+            {
+              "rif": "ron_02",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 20
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "ron_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_ssg_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_ssg_02",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_03",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 3,
+      "nome": "Superiorità e jolly",
+      "settimane": 5,
+      "principio": "Creare superiorità dove c'è la palla",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "media-alta",
+          "esercizi": [
+            {
+              "rif": "ron_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_02",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_sup_01",
+              "durata_min": 25
+            },
+            {
+              "rif": "ron_ssg_02",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 20
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "ron_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_sup_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_ssg_03",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_02",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 15
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 4,
+      "nome": "Spazi ridotti e finalizzazione",
+      "settimane": 5,
+      "principio": "Ricevere e tirare in pochi metri",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "media-alta",
+          "esercizi": [
+            {
+              "rif": "ron_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_ssg_03",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_fin_01",
+              "durata_min": 25
+            },
+            {
+              "rif": "ron_sup_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 20
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "ron_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_fin_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_ssg_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_sup_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 5,
+      "nome": "Transizioni nei giochi ridotti",
+      "settimane": 4,
+      "principio": "Persa palla si riaggredisce, recuperata si attacca",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "media-alta",
+          "esercizi": [
+            {
+              "rif": "ron_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_03",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_tra_01",
+              "durata_min": 25
+            },
+            {
+              "rif": "ron_ssg_03",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 20
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "ron_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_tra_01",
+              "durata_min": 20
+            },
+            {
+              "rif": "ron_03",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_ssg_02",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_par_01",
+              "durata_min": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "numero": 6,
+      "nome": "Giochi a tema e partita",
+      "settimane": 5,
+      "principio": "Unire rondo, superiorità e transizioni in partita",
+      "sedute": [
+        {
+          "giorno_tipo": "MD-4",
+          "durata_min": 90,
+          "intensita": "media-alta",
+          "esercizi": [
+            {
+              "rif": "ron_att_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_03",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_sup_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_fin_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_par_02",
+              "durata_min": 40
+            }
+          ]
+        },
+        {
+          "giorno_tipo": "MD-2",
+          "durata_min": 75,
+          "intensita": "media",
+          "esercizi": [
+            {
+              "rif": "ron_md2_01",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_02",
+              "durata_min": 10
+            },
+            {
+              "rif": "ron_tra_01",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_ssg_03",
+              "durata_min": 15
+            },
+            {
+              "rif": "ron_par_02",
+              "durata_min": 25
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "esercizi": [
+    {
+      "id": "ron_att_01",
+      "nome": "Attivazione con palla in spazi ridotti",
+      "fase": "attivazione",
+      "durata_tipica_min": 10,
+      "spazio": "15x15 m",
+      "giocatori": "tutti",
+      "descrizione": "Conduzione e passaggio in spazio stretto, con cambi di direzione e controlli orientati.",
+      "regole": [
+        "Un tocco o due tocchi, mai fermi",
+        "Prima di ricevere guardare e scegliere il lato"
+      ],
+      "rpe_atteso": 3,
+      "obiettivo_osservabile": {
+        "descrizione": "Controlli orientati riusciti",
+        "conteggio_target": "almeno 20 per giocatore"
+      },
+      "tag": [
+        "attivazione",
+        "tecnica",
+        "spazi-ridotti"
+      ]
+    },
+    {
+      "id": "ron_md2_01",
+      "nome": "Attivazione reattiva MD-2",
+      "fase": "attivazione",
+      "durata_tipica_min": 10,
+      "spazio": "15x10 m",
+      "giocatori": "tutti",
+      "descrizione": "Scatti brevi su segnale con palla, volume basso e qualità alta.",
+      "regole": [
+        "Recupero completo tra le ripetizioni",
+        "Massima velocità solo su 5-8 metri"
+      ],
+      "rpe_atteso": 3,
+      "obiettivo_osservabile": {
+        "descrizione": "Ripetizioni a velocità massima",
+        "conteggio_target": "6 per giocatore"
+      },
+      "tag": [
+        "attivazione",
+        "velocita",
+        "md-2"
+      ]
+    },
+    {
+      "id": "ron_01",
+      "nome": "Rondo 4 contro 1",
+      "fase": "rondo",
+      "durata_tipica_min": 15,
+      "spazio": "8x8 m",
+      "giocatori": "5 per gruppo",
+      "descrizione": "Quattro mantengono palla contro uno. Distanze, angoli di passaggio e velocità di circolazione.",
+      "regole": [
+        "Massimo due tocchi",
+        "Chi perde palla va al centro"
+      ],
+      "rpe_atteso": 3,
+      "obiettivo_osservabile": {
+        "descrizione": "Passaggi consecutivi senza perdita",
+        "conteggio_target": "10 di fila"
+      },
+      "tag": [
+        "rondo",
+        "possesso",
+        "angoli"
+      ]
+    },
+    {
+      "id": "ron_02",
+      "nome": "Rondo 5 contro 2",
+      "fase": "rondo",
+      "durata_tipica_min": 15,
+      "spazio": "10x10 m",
+      "giocatori": "7 per gruppo",
+      "descrizione": "Cinque in possesso contro due. Cambio di gioco, terzo uomo e uscita dalla pressione.",
+      "regole": [
+        "Due tocchi, uno obbligato ogni tre passaggi",
+        "Chi recupera cambia con chi ha perso palla"
+      ],
+      "rpe_atteso": 4,
+      "obiettivo_osservabile": {
+        "descrizione": "Cambi di gioco riusciti",
+        "conteggio_target": "almeno 5 per gruppo"
+      },
+      "tag": [
+        "rondo",
+        "possesso",
+        "terzo-uomo"
+      ]
+    },
+    {
+      "id": "ron_03",
+      "nome": "Rondo 6 contro 3 con transizione",
+      "fase": "rondo",
+      "durata_tipica_min": 15,
+      "spazio": "12x12 m",
+      "giocatori": "9 per gruppo",
+      "descrizione": "Rondo con tre difensori. Alla perdita scatta la riaggressione dei sei entro cinque secondi.",
+      "regole": [
+        "Alla perdita: pressione immediata, 5 secondi ad alta voce",
+        "Se si recupera entro 5 secondi i difensori restano"
+      ],
+      "rpe_atteso": 5,
+      "obiettivo_osservabile": {
+        "descrizione": "Palle riconquistate entro 5 secondi",
+        "conteggio_target": "almeno 50% delle perse"
+      },
+      "tag": [
+        "rondo",
+        "riaggressione",
+        "transizione"
+      ]
+    },
+    {
+      "id": "ron_ssg_01",
+      "nome": "Small sided game 3 contro 3",
+      "fase": "small-sided",
+      "durata_tipica_min": 20,
+      "spazio": "20x15 m",
+      "giocatori": "6 più portieri",
+      "descrizione": "Partitella 3 contro 3 con porte piccole. Tanti tocchi, tanti duelli, decisioni rapide.",
+      "regole": [
+        "Si gioca sempre in avanti se c'è spazio",
+        "Dopo il gol si riparte subito"
+      ],
+      "rpe_atteso": 6,
+      "obiettivo_osservabile": {
+        "descrizione": "Tiri in porta per giocatore",
+        "conteggio_target": "almeno 5 per giocatore"
+      },
+      "tag": [
+        "small-sided",
+        "3-contro-3",
+        "duello"
+      ]
+    },
+    {
+      "id": "ron_ssg_02",
+      "nome": "Small sided game 4 contro 4 più jolly",
+      "fase": "small-sided",
+      "durata_tipica_min": 20,
+      "spazio": "25x20 m",
+      "giocatori": "9",
+      "descrizione": "Quattro contro quattro con un jolly sempre in superiorità. Si cerca la superiorità numerica in zona palla.",
+      "regole": [
+        "Il jolly gioca con chi ha palla, massimo due tocchi",
+        "Si segna solo dopo 5 passaggi consecutivi"
+      ],
+      "rpe_atteso": 6,
+      "obiettivo_osservabile": {
+        "descrizione": "Azioni con 5 passaggi e tiro",
+        "conteggio_target": "almeno 4 per squadra"
+      },
+      "tag": [
+        "small-sided",
+        "superiorita",
+        "jolly"
+      ]
+    },
+    {
+      "id": "ron_ssg_03",
+      "nome": "Small sided game 5 contro 5 a due porte",
+      "fase": "small-sided",
+      "durata_tipica_min": 20,
+      "spazio": "30x20 m",
+      "giocatori": "10 più portieri",
+      "descrizione": "Partitella 5 contro 5 con porte regolari piccole. Transizioni continue, difesa e attacco in pochi metri.",
+      "regole": [
+        "Alla perdita si pressa subito",
+        "Si attacca la porta in massimo 4 passaggi"
+      ],
+      "rpe_atteso": 6,
+      "obiettivo_osservabile": {
+        "descrizione": "Transizioni concluse con tiro",
+        "conteggio_target": "almeno 4 per squadra"
+      },
+      "tag": [
+        "small-sided",
+        "transizione",
+        "finalizzazione"
+      ]
+    },
+    {
+      "id": "ron_sup_01",
+      "nome": "Superiorità 4 contro 3 con jolly",
+      "fase": "superiorita",
+      "durata_tipica_min": 20,
+      "spazio": "25x20 m",
+      "giocatori": "8",
+      "descrizione": "Superiorità numerica in zona palla con jolly. Si lavora su appoggio, terzo uomo e cambio lato.",
+      "regole": [
+        "Il jolly non può segnare",
+        "Si cerca sempre l'uomo libero"
+      ],
+      "rpe_atteso": 5,
+      "obiettivo_osservabile": {
+        "descrizione": "Cambi lato riusciti",
+        "conteggio_target": "almeno 5 per serie"
+      },
+      "tag": [
+        "superiorita",
+        "jolly",
+        "terzo-uomo"
+      ]
+    },
+    {
+      "id": "ron_fin_01",
+      "nome": "Finalizzazione in spazi ridotti",
+      "fase": "finalizzazione",
+      "durata_tipica_min": 20,
+      "spazio": "25x20 m",
+      "giocatori": "8 più portiere",
+      "descrizione": "Ricezione in area piccola e tiro rapido, con difensore che pressa. Si alternano i lati.",
+      "regole": [
+        "Tiro entro due secondi dalla ricezione",
+        "Se pressati, appoggio e inserimento"
+      ],
+      "rpe_atteso": 5,
+      "obiettivo_osservabile": {
+        "descrizione": "Tiri in porta dopo ricezione",
+        "conteggio_target": "almeno 10 per giocatore"
+      },
+      "tag": [
+        "finalizzazione",
+        "spazi-ridotti",
+        "tiro"
+      ]
+    },
+    {
+      "id": "ron_tra_01",
+      "nome": "Transizione nei giochi ridotti",
+      "fase": "transizione",
+      "durata_tipica_min": 20,
+      "spazio": "25x20 m",
+      "giocatori": "8",
+      "descrizione": "Alla perdita palla riaggressione immediata, alla riconquista attacco rapido alla porta.",
+      "regole": [
+        "Chi perde palla pressa per primo",
+        "Dopo il recupero, massimo 3 passaggi"
+      ],
+      "rpe_atteso": 6,
+      "obiettivo_osservabile": {
+        "descrizione": "Riconquiste entro 5 secondi",
+        "conteggio_target": "almeno 4 per serie"
+      },
+      "tag": [
+        "transizione",
+        "riaggressione",
+        "small-sided"
+      ]
+    },
+    {
+      "id": "ron_par_01",
+      "nome": "Partita a tema 7 contro 7",
+      "fase": "partita",
+      "durata_tipica_min": 20,
+      "spazio": "50x35 m",
+      "giocatori": "14 più portieri",
+      "descrizione": "Partita ridotta con bonus per rondo riuscito e per superiorità creata.",
+      "regole": [
+        "Bonus per 10 passaggi consecutivi",
+        "Bonus per gol dopo superiorità"
+      ],
+      "rpe_atteso": 6,
+      "obiettivo_osservabile": {
+        "descrizione": "Punti bonus conquistati",
+        "conteggio_target": "almeno 3 per squadra"
+      },
+      "tag": [
+        "partita",
+        "tema",
+        "principi"
+      ]
+    },
+    {
+      "id": "ron_par_02",
+      "nome": "Partita a tema 9 contro 9",
+      "fase": "partita",
+      "durata_tipica_min": 25,
+      "spazio": "campo ridotto",
+      "giocatori": "18",
+      "descrizione": "Partita a campo ridotto con consegne sui temi del blocco.",
+      "regole": [
+        "Massimo due interruzioni per tempo",
+        "Un obiettivo osservabile per squadra"
+      ],
+      "rpe_atteso": 7,
+      "obiettivo_osservabile": {
+        "descrizione": "Azioni secondo la consegna del blocco",
+        "conteggio_target": "almeno 5 per tempo"
+      },
+      "tag": [
+        "partita",
+        "tema",
+        "integrazione"
+      ]
+    }
+  ],
+  "settimane_totali": 28
+}
