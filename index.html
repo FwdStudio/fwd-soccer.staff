@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Soccer Staff">
+<meta name="theme-color" content="#1F5C3A">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Fwd Soccer Staff</title>
+<style>
+:root{--bg:#F1F3F0;--card:#fff;--ink:#14231B;--mut:#5C6B62;--g:#1F5C3A;--gi:#fff;--o:#E8642C;--line:#D9DFDA;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#0F1713;--card:#18231D;--ink:#E8EFEA;--mut:#93A39A;--g:#5FBF8A;--gi:#0F1713;--line:#27362D}}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,"SF Pro Text",system-ui,sans-serif}
+body{padding:env(safe-area-inset-top) 0 calc(64px + env(safe-area-inset-bottom))}
+h1{font:700 28px/1.1 "Avenir Next Condensed","Arial Narrow",sans-serif;letter-spacing:.2px}
+h2{font:600 17px/1.2 "Avenir Next Condensed","Arial Narrow",sans-serif;margin:22px 0 8px;color:var(--mut)}
+header,main{padding:0 16px;max-width:640px;margin:0 auto}
+header{padding-top:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0}
+.card p{color:var(--mut);font-size:14px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+button,.btn{font:inherit;font-size:15px;padding:9px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button.p,.btn.p{background:var(--g);color:var(--gi);border-color:var(--g);font-weight:600}
+button.d{color:#C0392B}
+.chip{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mut);margin:2px 4px 0 0}
+.on-tag{background:var(--g);color:var(--gi);border-color:var(--g)}
+.next{border-left:4px solid var(--o)}
+.it{display:flex;gap:12px;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line);width:100%;text-align:left;border-radius:0;border-width:0 0 1px;background:none}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.list .it:last-child{border-bottom:0}
+.dt{min-width:84px;font-weight:600}
+.sub{color:var(--mut);font-size:13px}
+details{border-bottom:1px solid var(--line);padding:12px 14px}
+details:last-child{border-bottom:0}
+summary{font-weight:600;cursor:pointer}
+details ul{margin:8px 0 0 18px;color:var(--mut);font-size:14px}
+details p{margin-top:8px;font-size:14px}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;border-radius:0;background:none;padding:14px;color:var(--mut)}
+nav button.on{color:var(--g);font-weight:700}
+dialog{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);color:var(--ink);width:min(92vw,420px)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+label{display:block;margin-top:12px;font-size:14px;color:var(--mut)}
+input,select{font:inherit;width:100%;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;display:none;font-size:14px}
+</style>
+</head>
+<body>
+<header><h1 id="t">Stagioni</h1></header>
+<main id="main"></main>
+<nav><button data-v="stagioni">Stagioni</button><button data-v="piano">Piano</button></nav>
+<div id="toast"></div>
+<dialog id="dlg"><form method="dialog" id="frm">
+<h2 style="margin-top:0;color:var(--ink)" id="dn">Nuova stagione</h2>
+<label>Data di inizio<input type="date" id="ds" required></label>
+<label>Giorno seduta MD-4<select id="d4"></select></label>
+<label>Giorno seduta MD-2<select id="d2"></select></label>
+<div class="row"><button type="button" id="no">Annulla</button><button class="p" id="si" value="ok">Crea stagione</button></div>
+</form></dialog>
+<script>
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GG=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
+let S={rows:[],view:'stagioni',active:null,sel:null,cat:null,pending:null};
+try{S.active=localStorage.getItem('attiva')}catch(e){}
+
+const DB={
+ open(){return new Promise((ok,ko)=>{const r=indexedDB.open('fwd-stagioni',1);r.onupgradeneeded=()=>r.result.createObjectStore('s',{keyPath:'key'});r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error)})},
+ async all(){const d=await this.open();return new Promise(ok=>{const q=d.transaction('s').objectStore('s').getAll();q.onsuccess=()=>ok(q.result)})},
+ async put(v){const d=await this.open();return new Promise(ok=>{const t=d.transaction('s','readwrite');t.objectStore('s').put(v);t.oncomplete=ok})},
+ async del(k){const d=await this.open();return new Promise(ok=>{const t=d.transaction('s','readwrite');t.objectStore('s').delete(k);t.oncomplete=ok})}
+};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3500)}
+function act(){return S.rows.find(r=>r.key===S.active)||S.rows[0]||null}
+function plan(r){
+ const s=r.season,[y,m,d]=r.start.split('-').map(Number);
+ const mon=new Date(y,m-1,d);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
+ let w=0;const out=[];
+ for(const b of s.blocchi){for(let i=0;i<b.settimane;i++,w++){for(const se of b.sedute){
+  const wd=r.days[se.giorno_tipo];if(wd==null)continue;
+  const dt=new Date(mon);dt.setDate(mon.getDate()+7*w+(wd-1));
+  out.push({w:w+1,b,se,dt,i:i+1})}}}
+ return out.sort((a,b)=>a.dt-b.dt);
+}
+const fd=d=>d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
+const tags=t=>Object.values(t||{}).flat().map(x=>`<span class="chip">${esc(x)}</span>`).join('');
+
+function vStagioni(m){
+ let h='<h2>Le mie stagioni</h2>';
+ if(!S.rows.length)h+='<div class="card"><p>Nessuna stagione. Aggiungine una dal catalogo o importa un file.</p></div>';
+ const a=act();
+ for(const r of S.rows){const s=r.season;
+  h+=`<div class="card"><b>${esc(s.nome)}</b> ${a&&a.key===r.key?'<span class="chip on-tag">attiva</span>':''}
+  <p>${esc(s.descrizione)}</p><div>${tags(s.tag)}</div>
+  <p style="margin-top:6px">Inizio ${esc(r.start)} · ${s.settimane_totali||''} settimane</p>
+  <div class="row"><button class="p" data-a="apri" data-k="${esc(r.key)}">Apri piano</button>
+  <button data-a="exp" data-k="${esc(r.key)}">Esporta</button>
+  <button class="d" data-a="del" data-k="${esc(r.key)}">Elimina</button></div></div>`}
+ h+='<h2>Catalogo</h2>';
+ if(S.cat===null)h+='<div class="card"><p>Caricamento…</p></div>';
+ else if(S.cat==='err')h+='<div class="card"><p>Catalogo non raggiungibile. Serve la connessione, oppure usa Importa da file.</p></div>';
+ else if(!S.cat.length)h+='<div class="card"><p>Il catalogo è vuoto.</p></div>';
+ else S.cat.forEach((c,i)=>{h+=`<div class="card"><b>${esc(c.nome)}</b><p>${esc(c.descrizione)}</p><div>${tags(c.tag)}</div>
+  <div class="row"><button class="p" data-a="add" data-i="${i}">Aggiungi</button></div></div>`});
+ h+=`<h2>Da file</h2><div class="card"><p>Carica un file stagione (.json) dal telefono.</p>
+ <div class="row"><label class="btn p" style="margin:0;color:var(--gi)">Importa da file<input type="file" id="fi" accept=".json,application/json" hidden></label></div></div>`;
+ m.innerHTML=h;
+ $('#fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{ask(JSON.parse(await f.text()))}catch(x){toast('Il file non è un JSON valido.')}};
+}
+function vPiano(m){
+ const r=act();
+ if(!r){m.innerHTML='<div class="card"><p>Scegli prima una stagione dalla scheda Stagioni.</p></div>';return}
+ const p=plan(r),t0=new Date();t0.setHours(0,0,0,0);
+ const nx=p.findIndex(x=>x.dt>=t0);
+ let h=`<h2>${esc(r.season.nome)}</h2>`;
+ if(nx>=0){const x=p[nx];h+=`<div class="card next"><p>Prossima seduta</p><b>${fd(x.dt)} · ${esc(x.se.giorno_tipo)}</b>
+  <p>${esc(x.b.nome)}</p><div class="row"><button class="p" data-a="sed" data-i="${nx}">Apri seduta</button></div></div>`}
+ let last=0;
+ p.forEach((x,i)=>{
+  if(x.w!==last){if(last)h+='</div>';last=x.w;
+   h+=`<h2>Settimana ${x.w} · Blocco ${x.b.numero}: ${esc(x.b.nome)}</h2><div class="list">`}
+  h+=`<button class="it" data-a="sed" data-i="${i}"><span class="dt">${fd(x.dt)}</span><span style="flex:1"><b>${esc(x.se.giorno_tipo)}</b><span class="sub"> · ${x.se.durata_min} min · ${esc(x.se.intensita)}</span></span></button>`});
+ if(last)h+='</div>';
+ m.innerHTML=h;
+}
+function vSeduta(m){
+ const r=act(),p=r&&plan(r),x=p&&p[S.sel];
+ if(!x){S.view='piano';return render()}
+ const mp=Object.fromEntries(r.season.esercizi.map(e=>[e.id,e]));
+ let h=`<div class="row" style="margin:14px 0 0"><button data-a="back">‹ Piano</button></div>
+ <h2 style="color:var(--ink);font-size:22px">${fd(x.dt)} · ${esc(x.se.giorno_tipo)}</h2>
+ <p class="sub">${esc(x.b.nome)} · settimana ${x.w} · ${x.se.durata_min} min</p>
+ <div class="card"><p>Principio del blocco</p><b>${esc(x.b.principio)}</b></div><div class="list" style="margin-top:12px">`;
+ for(const l of x.se.esercizi){const e=mp[l.rif];
+  if(!e){h+=`<details><summary>${esc(l.rif)} · ${l.durata_min} min</summary><p>Esercizio non presente nel file.</p></details>`;continue}
+  h+=`<details><summary>${l.durata_min} min · ${esc(e.nome)}</summary>
+  <p>${esc(e.descrizione)}</p><p class="sub">${esc(e.spazio)} · ${esc(e.giocatori)} · RPE atteso ${esc(e.rpe_atteso)}</p>
+  <ul>${(e.regole||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
+  <p><b>Da osservare:</b> ${esc(e.obiettivo_osservabile?.descrizione)} (${esc(e.obiettivo_osservabile?.conteggio_target)})</p></details>`}
+ m.innerHTML=h+'</div>';
+}
+function render(){
+ ({stagioni:vStagioni,piano:vPiano,seduta:vSeduta})[S.view]($('#main'));
+ $('#t').textContent=S.view==='stagioni'?'Stagioni':'Piano';
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(S.view==='seduta'?'piano':S.view)));
+}
+function valid(j){return j&&j.formato===1&&Array.isArray(j.blocchi)&&Array.isArray(j.esercizi)&&j.id&&j.nome}
+function ask(j){
+ if(!valid(j))return toast('File non riconosciuto: manca il formato stagione 1.');
+ S.pending=j;$('#dn').textContent=j.nome;
+ $('#ds').value=new Date().toISOString().slice(0,10);
+ render();$('#dlg').showModal();
+}
+async function load(){S.rows=(await DB.all()).sort((a,b)=>a.key<b.key?1:-1);render()}
+async function loadCat(){try{const r=await fetch('indice.json',{cache:'no-cache'});if(!r.ok)throw 0;S.cat=(await r.json()).stagioni||[]}catch(e){S.cat='err'}render()}
+function opts(sel,v){sel.innerHTML=GG.map((g,i)=>`<option value="${i+1}"${i+1===v?' selected':''}>${g}</option>`).join('')}
+opts($('#d4'),2);opts($('#d2'),4);
+
+$('#no').onclick=()=>$('#dlg').close();
+$('#frm').onsubmit=async e=>{
+ if(e.submitter&&e.submitter.value!=='ok')return;
+ const j=S.pending;if(!j||!$('#ds').value)return;
+ const key=j.id+'-'+Date.now();
+ await DB.put({key,season:j,start:$('#ds').value,days:{'MD-4':+$('#d4').value,'MD-2':+$('#d2').value}});
+ S.active=key;try{localStorage.setItem('attiva',key)}catch(x){}
+ S.pending=null;S.view='piano';await load();toast('Stagione creata.');
+};
+document.addEventListener('click',async e=>{
+ const n=e.target.closest('nav button');
+ if(n){S.view=n.dataset.v;return render()}
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,k=b.dataset.k;
+ if(a==='apri'){S.active=k;try{localStorage.setItem('attiva',k)}catch(x){}S.view='piano';render()}
+ else if(a==='sed'){S.sel=+b.dataset.i;S.view='seduta';render();scrollTo(0,0)}
+ else if(a==='back'){S.view='piano';render()}
+ else if(a==='del'){if(confirm('Eliminare questa stagione dal telefono?')){await DB.del(k);if(S.active===k)S.active=null;await load()}}
+ else if(a==='exp'){const r=S.rows.find(x=>x.key===k);const u=URL.createObjectURL(new Blob([JSON.stringify(r.season,null,2)],{type:'application/json'}));
+  const l=document.createElement('a');l.href=u;l.download=r.season.id+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+ else if(a==='add'){const c=S.cat[+b.dataset.i];
+  try{const r=await fetch(c.file);if(!r.ok)throw 0;ask(await r.json())}catch(x){toast('Non riesco a scaricare il file della stagione.')}}
+});
+load();loadCat();
+if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+</script>
+</body>
+</html>
