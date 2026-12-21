@@ -24,5 +24,5 @@ function view(){
  m.querySelector('[data-a=txt]').onclick=()=>imp($('#ta').value);
  $('#fi2').onchange=async e=>{const f=e.target.files[0];if(f)imp(await f.text());e.target.value=''};
 }
-App.reg({id:'impost',label:'Impostazioni',short:'Opzioni',show(){App.mark('impost');view()}});
+App.reg({id:'impost',label:'Impostazioni',short:'Opzioni',icon:'⚙️',show(){App.mark('impost');view()}});
 })();

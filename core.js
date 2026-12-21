@@ -33,7 +33,7 @@ window.App={mods:[],
  show(id){const m=this.mods.find(x=>x.id===id);if(m){m.show();scrollTo(0,0)}},
  async start(){
   await Store.init();this.theme();
-  $('#nav').innerHTML=this.mods.map(m=>`<button data-v="${m.id}">${esc(m.short||m.label)}</button>`).join('');
+  $('#nav').innerHTML=this.mods.filter(m=>m.bar).map(m=>`<button data-v="${m.id}">${esc(m.short||m.label)}</button>`).join('');
   $('#nav').onclick=e=>{const b=e.target.closest('button');if(b)this.show(b.dataset.v)};
   this.mods.forEach(m=>m.init&&m.init());
   this.show(this.mods[0].id);

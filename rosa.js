@@ -69,5 +69,5 @@ window.Rosa={presenze(key,el){
   else if(b.dataset.q)gs.forEach(g=>cur[g.id]=b.dataset.q==='1');
   else return;save();draw()};
  draw()}};
-App.reg({id:'rosa',label:'Rosa',show(){App.mark('rosa');view()}});
+App.reg({id:'rosa',label:'Rosa',icon:'👥',bar:true,show(){App.mark('rosa');view()}});
 })();

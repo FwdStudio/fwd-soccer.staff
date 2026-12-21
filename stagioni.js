@@ -89,7 +89,7 @@ function vSeduta(m){
  m.innerHTML=h+'</div><div id="pres"></div>'+(x.ex?`<div class="row"><button class="d" data-a="xdel" data-id="${esc(x.ex.id)}">Elimina allenamento extra</button></div>`:'');
  if(window.Rosa)Rosa.presenze(r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),$('#pres'));
 }
-function render(){({stagioni:vStagioni,piano:vPiano,seduta:vSeduta})[S.view]($('#main'));App.mark(S.view==='seduta'?'piano':S.view)}
+function render(){if(!['stagioni','piano'].includes(App.cur)){if(App.cur==='home')App.show('home');return}({stagioni:vStagioni,piano:vPiano,seduta:vSeduta})[S.view]($('#main'));App.mark(S.view==='seduta'?'piano':S.view)}
 function valid(j){return j&&j.formato===1&&Array.isArray(j.blocchi)&&Array.isArray(j.esercizi)&&j.id&&j.nome}
 function ask(j){
  if(!valid(j))return toast('File non riconosciuto: manca il formato stagione 1.');
@@ -141,8 +141,8 @@ document.addEventListener('click',async e=>{
  else if(a==='add'){const c=S.cat[+b.dataset.i];
   try{const r=await fetch(c.file);if(!r.ok)throw 0;ask(await r.json())}catch(x){toast('Non riesco a scaricare il file della stagione.')}}
 });
-App.reg({id:'stagioni',label:'Stagioni',init(){load();loadCat()},show(){S.view='stagioni';render()}});
-App.reg({id:'piano',label:'Piano',show(){S.view='piano';render()}});
+App.reg({id:'stagioni',label:'Stagioni',icon:'📚',init(){load();loadCat()},show(){S.view='stagioni';App.cur='stagioni';render()}});
+App.reg({id:'piano',label:'Piano',icon:'📋',show(){S.view='piano';App.cur='piano';render()}});
 
-window.Stagioni={eventi(){const r=act();return r?plan(r).map((x,i)=>({d:isoD(x.dt),i,t:x.ex?(x.ex.nota||'Extra'):x.se.giorno_tipo,min:x.se.durata_min})):[]},apri(i){S.sel=i;S.view='seduta';render()}};
+window.Stagioni={eventi(){const r=act();return r?plan(r).map((x,i)=>({d:isoD(x.dt),i,t:x.ex?(x.ex.nota||'Extra'):x.se.giorno_tipo,min:x.se.durata_min})):[]},apri(i){S.sel=i;S.view='seduta';App.cur='piano';render()}};
 })();

@@ -86,5 +86,6 @@ function view(){
   else if(D.a==='all'){sel=null;view()}
   else if(D.m){det=D.m;view()}
   else if(D.s!==undefined)Stagioni.apri(+D.s)}}
-App.reg({id:'calendario',label:'Calendario',show(){view()}});
+window.Calendario={apri(id){det=id;App.show('calendario')}};
+App.reg({id:'calendario',label:'Calendario',icon:'📅',bar:true,show(){view()}});
 })();
