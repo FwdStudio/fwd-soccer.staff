@@ -49,6 +49,7 @@ input,select{font:inherit;width:100%;padding:9px;border-radius:8px;border:1px so
 #pl .chip{margin:4px 6px 0 0;padding:4px 10px}#pl .chip button{padding:0 4px;border:0;background:none;font-size:16px}
 #toast{position:fixed;left:16px;right:16px;bottom:calc(76px + env(safe-area-inset-bottom));background:var(--ink);color:var(--bg);padding:12px 14px;border-radius:10px;display:none;font-size:14px}
 nav{overflow-x:auto}nav button{flex:1 0 auto;min-width:78px;white-space:nowrap}textarea{font:inherit;font-size:14px;width:100%;min-height:90px;padding:9px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin-top:4px}input[type=color]{height:44px;padding:3px}</style>
+<script>window.ERR=[];addEventListener('error',function(e){var t=e.target;ERR.push(t&&t.src?'File non trovato o non caricato: '+t.src.split('/').pop():e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')')},true)</script>
 </head>
 <body>
 <header><h1 id="t"></h1><p class="sub" id="sub" style="margin:2px 0 0"></p></header>
@@ -61,6 +62,17 @@ nav{overflow-x:auto}nav button{flex:1 0 auto;min-width:78px;white-space:nowrap}t
 <label>Giorno seduta MD-2<select id="d2"></select></label>
 <div class="row"><button type="button" id="no">Annulla</button><button class="p" id="si" value="ok">Crea stagione</button></div>
 </form></dialog>
+<dialog id="dx"><form method="dialog" id="fx"><h2 style="margin-top:0;color:var(--ink)">Allenamento extra</h2>
+<label>Data<input type="date" id="xd" required></label>
+<label>Nota<input type="text" id="xn" placeholder="Es. recupero, seduta in più"></label>
+<label>Durata in minuti<input type="number" id="xm" value="60" min="10" max="240"></label>
+<label>Esercizi (facoltativo)</label><div id="xe"></div>
+<div class="row"><button type="button" id="xno">Annulla</button><button class="p" value="ok">Aggiungi</button></div></form></dialog>
+<dialog id="dp"><h2 style="margin-top:0;color:var(--ink)">Settimane di pausa</h2>
+<p class="sub">Il piano salta queste settimane e slitta in avanti.</p><div id="pl"></div>
+<label>Una data qualsiasi della settimana<input type="date" id="pd"></label>
+<div class="row"><button class="p" type="button" data-a="padd">Aggiungi pausa</button><button type="button" id="pno">Chiudi</button></div></dialog>
+<div id="toast"></div>
 <script src="core.js"></script>
 <script src="stagioni.js"></script>
 <script src="calendario.js"></script>

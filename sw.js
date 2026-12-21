@@ -1,4 +1,4 @@
-const V = 'fwd-soccer-staff-v5';
+const V = 'fwd-soccer-staff-v7';
 const SHELL = ['./', './index.html', './core.js', './stagioni.js', './calendario.js', './rosa.js', './impostazioni.js', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
