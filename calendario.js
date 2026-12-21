@@ -15,23 +15,23 @@ const H=t=>`<h2 style="margin-top:0;color:var(--ink)">${t}</h2>`;
 function form(p,data){
  const d=dlg();p=p||{ct:'casa',data:data||iso(new Date()),ora:'15:00'};
  d.innerHTML=H((p.id?'Modifica':'Nuova')+' partita')+`
- <label>Data<input id="pd" type="date" value="${p.data||''}"></label>
- <label>Ora di inizio<input id="po" type="time" value="${p.ora||''}"></label>
- <label>Ritrovo<input id="pr" type="time" value="${p.ritrovo||''}"></label>
- <label>Avversario<input id="pa" value="${esc(p.avv||'')}"></label>
- <label>Casa o trasferta<select id="pc"><option value="casa"${p.ct==='casa'?' selected':''}>Casa</option><option value="trasferta"${p.ct==='trasferta'?' selected':''}>Trasferta</option></select></label>
- <label>Luogo<input id="pl" value="${esc(p.luogo||'')}"></label>
- <label>Note<input id="pn" value="${esc(p.note||'')}"></label>
- <label>Gol fatti<input id="pg" type="number" inputmode="numeric" value="${p.gf??''}"></label>
- <label>Gol subiti<input id="ps" type="number" inputmode="numeric" value="${p.gs??''}"></label>
- <div class="row"><button id="px">Annulla</button>${p.id?'<button class="d" id="pe">Elimina</button>':''}<button class="p" id="pv">Salva</button></div>`;
- $('#px').onclick=()=>d.close();
- $('#pv').onclick=async()=>{
-  if(!$('#pd').value)return toast('Scegli la data.');
+ <label>Data<input id="mdt" type="date" value="${p.data||''}"></label>
+ <label>Ora di inizio<input id="mor" type="time" value="${p.ora||''}"></label>
+ <label>Ritrovo<input id="mri" type="time" value="${p.ritrovo||''}"></label>
+ <label>Avversario<input id="mav" value="${esc(p.avv||'')}"></label>
+ <label>Casa o trasferta<select id="mct"><option value="casa"${p.ct==='casa'?' selected':''}>Casa</option><option value="trasferta"${p.ct==='trasferta'?' selected':''}>Trasferta</option></select></label>
+ <label>Luogo<input id="mlu" value="${esc(p.luogo||'')}"></label>
+ <label>Note<input id="mno" value="${esc(p.note||'')}"></label>
+ <label>Gol fatti<input id="mgf" type="number" inputmode="numeric" value="${p.gf??''}"></label>
+ <label>Gol subiti<input id="mgs" type="number" inputmode="numeric" value="${p.gs??''}"></label>
+ <div class="row"><button id="mxa">Annulla</button>${p.id?'<button class="d" id="mel">Elimina</button>':''}<button class="p" id="msv">Salva</button></div>`;
+ $('#mxa').onclick=()=>d.close();
+ $('#msv').onclick=async()=>{
+  if(!$('#mdt').value)return toast('Scegli la data.');
   const n=v=>v===''?null:+v;
-  const o={id:p.id||uid(),data:$('#pd').value,ora:$('#po').value,ritrovo:$('#pr').value,avv:$('#pa').value.trim(),ct:$('#pc').value,luogo:$('#pl').value.trim(),note:$('#pn').value.trim(),gf:n($('#pg').value),gs:n($('#ps').value)};
+  const o={id:p.id||uid(),data:$('#mdt').value,ora:$('#mor').value,ritrovo:$('#mri').value,avv:$('#mav').value.trim(),ct:$('#mct').value,luogo:$('#mlu').value.trim(),note:$('#mno').value.trim(),gf:n($('#mgf').value),gs:n($('#mgs').value)};
   await Store.set('partite',[...P().filter(x=>x.id!==o.id),o]);d.close();view()};
- if(p.id)$('#pe').onclick=async()=>{if(confirm('Eliminare questa partita?')){await Store.set('partite',P().filter(x=>x.id!==p.id));det=null;d.close();view()}};
+ if(p.id)$('#mel').onclick=async()=>{if(confirm('Eliminare questa partita?')){await Store.set('partite',P().filter(x=>x.id!==p.id));det=null;d.close();view()}};
  d.showModal()}
 function conv(p){
  const gs=(Store.get('giocatori',[])),pr=Store.get('presenze',{})['m|'+p.id]||{};

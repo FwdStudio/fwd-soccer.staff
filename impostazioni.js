@@ -1,9 +1,10 @@
 (()=>{
 const D={primary:'#1F5C3A',accent:'#E8642C'};
 async function imp(txt){try{toast(await App.importAny(JSON.parse(txt)))}catch(e){toast('Il testo non è un JSON valido.')}}
+function problems(){const e=window.ERR||[];return e.length?'<h2>Problemi rilevati</h2><div class="card">'+e.map(x=>'<p>'+esc(x)+'</p>').join('')+'</div>':''}
 function view(){
  const m=$('#main'),s=Store.get('settings',{});
- m.innerHTML=`<h2>Squadra</h2><div class="card">
+ m.innerHTML=problems()+`<h2>Squadra</h2><div class="card">
  <label>Nome squadra<input data-k="team" value="${esc(s.team||'')}" placeholder="Es. Juniores"></label>
  <label>Stagione<input data-k="season" value="${esc(s.season||'')}" placeholder="2026/27"></label>
  <label>Categoria<input data-k="cat" value="${esc(s.cat||'')}" placeholder="Es. Under 15"></label></div>
@@ -23,5 +24,5 @@ function view(){
  m.querySelector('[data-a=txt]').onclick=()=>imp($('#ta').value);
  $('#fi2').onchange=async e=>{const f=e.target.files[0];if(f)imp(await f.text());e.target.value=''};
 }
-App.reg({id:'impost',label:'Impostazioni',show(){App.mark('impost');view()}});
+App.reg({id:'impost',label:'Impostazioni',short:'Opzioni',show(){App.mark('impost');view()}});
 })();
