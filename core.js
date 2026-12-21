@@ -29,7 +29,7 @@ window.App={mods:[],
   s.accent?r.setProperty('--o',s.accent):r.removeProperty('--o');
   $('#sub').textContent=[s.team,s.season,s.cat].filter(Boolean).join(' · ');
   const t=document.querySelector('meta[name=theme-color]');if(t)t.content=s.primary||'#1F5C3A'},
- mark(id){const m=this.mods.find(x=>x.id===id);$('#t').textContent=m?m.label:'';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===id))},
+ mark(id){this.cur=id;const m=this.mods.find(x=>x.id===id);$('#t').textContent=m?m.label:'';document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===id))},
  show(id){const m=this.mods.find(x=>x.id===id);if(m){m.show();scrollTo(0,0)}},
  async start(){
   await Store.init();this.theme();

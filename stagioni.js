@@ -122,6 +122,7 @@ $('#frm').onsubmit=async e=>{
  S.pending=null;S.view='piano';await load();toast('Stagione creata.');
 };
 document.addEventListener('click',async e=>{
+ if(!['stagioni','piano'].includes(App.cur))return;
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,k=b.dataset.k;
  if(a==='apri'){S.active=k;try{localStorage.setItem('attiva',k)}catch(x){}S.view='piano';render()}
@@ -143,4 +144,5 @@ document.addEventListener('click',async e=>{
 App.reg({id:'stagioni',label:'Stagioni',init(){load();loadCat()},show(){S.view='stagioni';render()}});
 App.reg({id:'piano',label:'Piano',show(){S.view='piano';render()}});
 
+window.Stagioni={eventi(){const r=act();return r?plan(r).map((x,i)=>({d:isoD(x.dt),i,t:x.ex?(x.ex.nota||'Extra'):x.se.giorno_tipo,min:x.se.durata_min})):[]},apri(i){S.sel=i;S.view='seduta';render()}};
 })();
