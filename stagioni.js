@@ -23,7 +23,7 @@ function plan(r){
  for(const e of r.extra||[]){
   const[a,bm,c]=e.date.split('-').map(Number);
   out.push({ex:e,dt:new Date(a,bm-1,c),se:{giorno_tipo:'Extra',durata_min:e.durata,intensita:'',
-   esercizi:e.esercizi.map(id=>({rif:id,durata_min:(s.esercizi.find(z=>z.id===id)||{}).durata_tipica_min||0}))}})}
+   esercizi:e.esercizi.map(id=>{const L=window.Esercizi?Esercizi.lista():[],z=L.find(q=>q.id===id)||L.find(q=>q.id==='s:'+s.id+':'+id),sd=s.esercizi.find(q=>q.id===id);return{rif:id,durata_min:+(z&&z.duration)||(sd&&sd.durata_tipica_min)||0}})}})}
  return out.sort((a,b)=>a.dt-b.dt);
 }
 const fd=d=>d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
@@ -80,12 +80,14 @@ function vSeduta(m){
  <h2 style="color:var(--ink);font-size:22px">${fd(x.dt)} · ${esc(x.se.giorno_tipo)}</h2>
  <p class="sub">${x.b?esc(x.b.nome)+' · settimana '+x.w+' · ':esc(x.ex.nota||'')+(x.ex.nota?' · ':'')}${x.se.durata_min} min</p>
  ${x.b?`<div class="card"><p>Principio del blocco</p><b>${esc(x.b.principio)}</b></div>`:''}<div class="list" style="margin-top:12px">`;
- for(const l of x.se.esercizi){const e=mp[l.rif];
-  if(!e){h+=`<details><summary>${esc(l.rif)} · ${l.durata_min} min</summary><p>Esercizio non presente nel file.</p></details>`;continue}
-  h+=`<details><summary>${l.durata_min} min · ${esc(e.nome)}</summary>
-  <p>${esc(e.descrizione)}</p><p class="sub">${esc(e.spazio)} · ${esc(e.giocatori)} · RPE atteso ${esc(e.rpe_atteso)}</p>
-  <ul>${(e.regole||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>
-  <p><b>Da osservare:</b> ${esc(e.obiettivo_osservabile?.descrizione)} (${esc(e.obiettivo_osservabile?.conteggio_target)})</p></details>`}
+ if(window.Esercizi)Esercizi.importa(r.season);
+ const L=window.Esercizi?Esercizi.lista():[],fl=rif=>L.find(q=>q.id===rif)||L.find(q=>q.id==='s:'+r.season.id+':'+rif);
+ for(const l of x.se.esercizi){const e=mp[l.rif],z=fl(l.rif);
+  if(!e&&!z){h+=`<details><summary>${esc(l.rif)} · ${l.durata_min} min</summary><p>Esercizio non trovato.</p></details>`;continue}
+  const dis=z&&(((z.field||{}).symbols||[]).length+((z.field||{}).strokes||[]).length)>0;
+  const body=z?`<p style="white-space:pre-line">${esc(z.description)}</p>${z.notes?`<p class="sub" style="white-space:pre-line">${esc(z.notes)}</p>`:''}`
+   :`<p>${esc(e.descrizione)}</p><p class="sub">${esc(e.spazio)} · ${esc(e.giocatori)} · RPE atteso ${esc(e.rpe_atteso)}</p><ul>${(e.regole||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`;
+  h+=`<details><summary>${l.durata_min} min · ${esc(z?z.title:e.nome)}</summary>${dis?`<div style="aspect-ratio:2/3;max-width:240px;margin:10px auto;background:#1E3324;border-radius:8px;overflow:hidden">${Esercizi.thumb(z)}</div>`:''}${body}${z?`<div class="row"><button data-a="edx" data-id="${esc(z.id)}">${dis?'Modifica disegno':'Disegna'}</button></div>`:''}</details>`}
  m.innerHTML=h+'</div><div id="pres"></div>'+(x.ex?`<div class="row"><button class="d" data-a="xdel" data-id="${esc(x.ex.id)}">Elimina allenamento extra</button></div>`:'');
  if(window.Rosa)Rosa.presenze(r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),$('#pres'));
 }
@@ -97,7 +99,7 @@ function ask(j){
  $('#ds').value=new Date().toISOString().slice(0,10);
  render();$('#dlg').showModal();
 }
-async function load(){S.rows=(await DB.all()).sort((a,b)=>a.key<b.key?1:-1);render()}
+async function load(){S.rows=(await DB.all()).sort((a,b)=>a.key<b.key?1:-1);if(window.Esercizi)S.rows.forEach(r=>Esercizi.importa(r.season));render()}
 async function loadCat(){try{const r=await fetch('indice.json',{cache:'no-cache'});if(!r.ok)throw 0;S.cat=(await r.json()).stagioni||[]}catch(e){S.cat='err'}render()}
 function opts(sel,v){sel.innerHTML=GG.map((g,i)=>`<option value="${i+1}"${i+1===v?' selected':''}>${g}</option>`).join('')}
 opts($('#d4'),2);opts($('#d2'),4);
@@ -118,6 +120,7 @@ $('#frm').onsubmit=async e=>{
  const j=S.pending;if(!j||!$('#ds').value)return;
  const key=j.id+'-'+Date.now();
  await DB.put({key,season:j,start:$('#ds').value,days:{'MD-4':+$('#d4').value,'MD-2':+$('#d2').value}});
+ if(window.Esercizi)Esercizi.importa(j);
  S.active=key;try{localStorage.setItem('attiva',key)}catch(x){}
  S.pending=null;S.view='piano';await load();toast('Stagione creata.');
 };
@@ -128,8 +131,9 @@ document.addEventListener('click',async e=>{
  if(a==='apri'){S.active=k;try{localStorage.setItem('attiva',k)}catch(x){}S.view='piano';render()}
  else if(a==='sed'){S.sel=+b.dataset.i;S.view='seduta';render();scrollTo(0,0)}
  else if(a==='back'){S.view='piano';render()}
+ else if(a==='edx'){Esercizi.apri(b.dataset.id,()=>{App.cur='piano';render()})}
  else if(a==='xnew'){const r=act();$('#xd').value=isoD(new Date());$('#xn').value='';$('#xm').value=60;
-  $('#xe').innerHTML=r.season.esercizi.map(z=>`<label><input type="checkbox" value="${esc(z.id)}">${esc(z.nome)}</label>`).join('');$('#dx').showModal()}
+  if(window.Esercizi)Esercizi.importa(r.season);$('#xe').innerHTML=(window.Esercizi?Esercizi.lista():[]).map(z=>`<label><input type="checkbox" value="${esc(z.id)}">${esc(z.title)}</label>`).join('');$('#dx').showModal()}
  else if(a==='pnew'){drawPause();$('#dp').showModal()}
  else if(a==='padd'){const r=act(),v=$('#pd').value;if(!v)return toast('Scegli una data.');
   const d=mondayIso(v);r.pause=[...new Set([...(r.pause||[]),d])];await DB.put(r);await load();drawPause();$('#pd').value=''}

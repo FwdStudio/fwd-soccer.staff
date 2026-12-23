@@ -27,10 +27,12 @@ const SY={
 };
 const PL='<g fill="none" stroke="#4A6B52" stroke-width="1.5"><rect x="10" y="10" width="380" height="580"/><line x1="10" y1="300" x2="390" y2="300"/><circle cx="200" cy="300" r="55"/><rect x="110" y="10" width="180" height="70"/><rect x="110" y="520" width="180" height="70"/><rect x="155" y="10" width="90" height="25"/><rect x="155" y="565" width="90" height="25"/></g>';
 const st=document.createElement('style');
-st.textContent='.gx{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ex{text-align:left;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink)}.ex .th{aspect-ratio:2/3;background:#1E3324;width:100%}.ex .in{padding:10px;display:flex;flex-direction:column;gap:2px}.ex .ct{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--o);font-weight:700}.tb{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}.sb{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;background:#F0E9D8;color:#4a4236;border:2px solid transparent}.sb.on{border-color:var(--o)}.sb svg{width:26px;height:26px}.sb span{font-size:9px;font-weight:700;text-transform:uppercase}#cr{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;align-items:center}#cr:empty{display:none}.sw{flex:none;width:30px;height:30px;border-radius:50%;padding:0;border:3px solid transparent}.sw.on{border-color:var(--ink)}.sm{flex:none;min-width:36px;padding:6px 10px}#pt{width:100%;height:auto;max-height:54vh;display:block;touch-action:none;background:#1E3324;border-radius:10px;border:1px solid var(--line)}';
+st.textContent='.gx{display:grid;grid-template-columns:1fr 1fr;gap:12px}.ex{text-align:left;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink)}.ex .th{aspect-ratio:2/3;background:#1E3324;width:100%}.ex .in{padding:10px;display:flex;flex-direction:column;gap:2px}svg.th{width:100%;height:100%;display:block}.ex .ct{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--o);font-weight:700}.tb{display:flex;gap:8px;overflow-x:auto;padding:6px 0 10px}.sb{flex:none;width:58px;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 2px;background:#F0E9D8;color:#4a4236;border:2px solid transparent}.sb.on{border-color:var(--o)}.sb svg{width:26px;height:26px}.sb span{font-size:9px;font-weight:700;text-transform:uppercase}#cr{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;align-items:center}#cr:empty{display:none}.sw{flex:none;width:30px;height:30px;border-radius:50%;padding:0;border:3px solid transparent}.sw.on{border-color:var(--ink)}.sm{flex:none;min-width:36px;padding:6px 10px}#pt{width:100%;height:auto;max-height:54vh;display:block;touch-action:none;background:#1E3324;border-radius:10px;border:1px solid var(--line)}';
 document.head.appendChild(st);
-let cat='Tutti',ed=null,tab='d',mode='select',sel=null,drag=null,cur=null,col=PAL[0],dash=false,dg='1',lt='A',n=1;
+let ret=null,cat='Tutti',ed=null,tab='d',mode='select',sel=null,drag=null,cur=null,col=PAL[0],dash=false,dg='1',lt='A',n=1;
 const EX=()=>Store.get('esercizi',[]);
+const CM={attivazione:'Riscaldamento',tecnica:'Tecnica individuale',rondo:'Rondo',posizione:'Possesso palla','uscita-palla':'Uscita palla',superiorita:'Tattica',finalizzazione:'Finalizzazione',pressing:'Pressing',partita:'Partita a tema'};
+const done=()=>{ed=null;if(ret){const f=ret;ret=null;f()}else list()};
 const nid=p=>p+'_'+Date.now()+'_'+(n++);
 const sym=(s,hit)=>{const d=SY[s.type];if(!d)return'';const c=s.color||DC[s.type]||W;
  const t=(s.type==='numero'||s.type==='lettera')?`<text x="0" y="1" text-anchor="middle" dominant-baseline="central" font-size="15" font-weight="800" fill="#fff" font-family="sans-serif">${esc(s.label||(s.type==='lettera'?'A':'1'))}</text>`:'';
@@ -52,11 +54,11 @@ function editor(){
  m.innerHTML=`<div class="row" style="margin:8px 0"><button data-a="x">Annulla</button><button data-t="d" class="${tab==='d'?'p':''}">Disegno</button><button data-t="t" class="${tab==='t'?'p':''}">Dettagli</button><button class="p" data-a="s">Salva</button></div><div id="edv"></div>`;
  m.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.t){tab=b.dataset.t;editor()}
-  else if(b.dataset.a==='x'){ed=null;list()}
+  else if(b.dataset.a==='x')done()
   else if(b.dataset.a==='s'){
    if(!(ed.title||'').trim()){tab='t';editor();return toast('Dai un titolo all\'esercizio.')}
    const a=EX().filter(x=>x.id!==ed.id);if(!ed.id)ed.id=nid('ex');a.push(ed);
-   await Store.set('esercizi',a);ed=null;list()}};
+   await Store.set('esercizi',a);done()}};
  tab==='d'?draw():det()}
 function det(){
  const v=$('#edv');
@@ -69,7 +71,7 @@ function det(){
  const f=(id,k)=>$('#'+id).oninput=e=>ed[k]=e.target.value;
  f('et','title');f('ec','category');f('ed','duration');f('ei','description');f('en','notes');
  $('#ec').onchange=e=>ed.category=e.target.value;
- if(ed.id)$('#edl').onclick=async()=>{if(confirm('Eliminare questo esercizio?')){await Store.set('esercizi',EX().filter(x=>x.id!==ed.id));ed=null;list()}}}
+ if(ed.id)$('#edl').onclick=async()=>{if(confirm('Eliminare questo esercizio?')){await Store.set('esercizi',EX().filter(x=>x.id!==ed.id));done()}}}
 const curS=()=>ed.field.symbols.find(s=>s.id===sel);
 const curT=()=>mode.startsWith('place:')?mode.slice(6):(sel&&curS()?curS().type:null);
 function paint(){
@@ -113,6 +115,14 @@ function draw(){
   else if(D.k==='clr'){if(confirm('Svuotare il campo?')){ed.field.symbols=[];ed.field.strokes=[];sel=null}}
   paint();opts()};
  paint();opts()}
-window.Esercizi={lista:EX,thumb};
+window.Esercizi={lista:EX,thumb,
+ apri(id,f){const o=EX().find(x=>x.id===id);if(!o)return;ed=JSON.parse(JSON.stringify(o));ed.field=ed.field||{symbols:[],strokes:[]};tab='d';mode='select';sel=null;ret=f||null;list()},
+ importa(se){const L=EX(),have=new Set(L.map(x=>x.id));let n=0;
+  (se.esercizi||[]).forEach(x=>{const id='s:'+se.id+':'+x.id;if(have.has(id))return;
+   L.push({id,title:x.nome,category:CM[x.fase]||'Tattica',duration:String(x.durata_tipica_min||''),
+    description:[x.descrizione,[x.spazio,x.giocatori&&x.giocatori+' giocatori'].filter(Boolean).join(' · ')].filter(Boolean).join('\n'),
+    notes:[(x.regole||[]).map(g=>'• '+g).join('\n'),x.obiettivo_osservabile?'Da osservare: '+x.obiettivo_osservabile.descrizione+' ('+x.obiettivo_osservabile.conteggio_target+')':'',x.rpe_atteso?'RPE atteso: '+x.rpe_atteso:''].filter(Boolean).join('\n'),
+    field:{symbols:[],strokes:[]},fonte:se.id});n++});
+  if(n)Store.set('esercizi',L)}};
 App.reg({id:'esercizi',label:'Esercizi',icon:'✏️',bar:true,show:list});
 })();
