@@ -148,5 +148,7 @@ document.addEventListener('click',async e=>{
 App.reg({id:'stagioni',label:'Stagioni',icon:'📚',init(){load();loadCat()},show(){S.view='stagioni';App.cur='stagioni';render()}});
 App.reg({id:'piano',label:'Piano',icon:'📋',show(){S.view='piano';App.cur='piano';render()}});
 
-window.Stagioni={eventi(){const r=act();return r?plan(r).map((x,i)=>({d:isoD(x.dt),i,t:x.ex?(x.ex.nota||'Extra'):x.se.giorno_tipo,min:x.se.durata_min})):[]},apri(i){S.sel=i;S.view='seduta';App.cur='piano';render()}};
+window.Stagioni={eventi(){const r=act();if(!r)return[];const L=window.Esercizi?Esercizi.lista():[];
+ return plan(r).map((x,i)=>{const cats={};(x.se.esercizi||[]).forEach(l=>{const z=L.find(q=>q.id===l.rif)||L.find(q=>q.id==='s:'+r.season.id+':'+l.rif),c=z?z.category:'Altro';cats[c]=(cats[c]||0)+(l.durata_min||0)});
+  return{d:isoD(x.dt),i,t:x.ex?(x.ex.nota||'Extra'):x.se.giorno_tipo,min:x.se.durata_min,k:r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),g:x.ex?'Extra':x.se.giorno_tipo,cats}})},apri(i){S.sel=i;S.view='seduta';App.cur='piano';render()}};
 })();
