@@ -125,7 +125,8 @@ function stampaSeduta(modo){
  const L=window.Esercizi?Esercizi.lista():[],fl=rif=>L.find(q=>q.id===rif)||L.find(q=>q.id==='s:'+r.season.id+':'+rif);
  const fdl=d=>d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const titolo=esc(r.season.nome)+' — '+fdl(x.dt)+' · '+esc(x.se.giorno_tipo);
- let h='<!doctype html><html lang="it"><head><meta charset="utf-8"><title>'+titolo+'</title><style>body{font:14px/1.5 system-ui,sans-serif;color:#000;margin:24px}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px;border-bottom:1px solid #999;padding-bottom:4px}p{margin:4px 0}ul{margin:4px 0 4px 18px}ol{margin:4px 0 4px 18px}.sub{color:#555}.ex{margin:0 0 14px}.th{width:220px;max-width:100%;height:auto;display:block;margin:8px 0}.num{font-weight:700}</style></head><body>';
+ let h='<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+titolo+'</title><style>body{font:14px/1.5 system-ui,sans-serif;color:#000;margin:24px}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px;border-bottom:1px solid #999;padding-bottom:4px}p{margin:4px 0}ul{margin:4px 0 4px 18px}ol{margin:4px 0 4px 18px}.sub{color:#555}.ex{margin:0 0 14px}.th{width:220px;max-width:100%;height:auto;display:block;margin:8px 0}.num{font-weight:700}.barra-stampa{position:sticky;top:0;background:#1F5C3A;color:#fff;padding:12px 16px;margin:-24px -24px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.barra-stampa button{font:inherit;font-size:16px;font-weight:600;padding:12px 18px;border-radius:10px;border:0;cursor:pointer}.barra-stampa .btn-stampa{background:#fff;color:#1F5C3A}.barra-stampa .btn-chiudi{background:transparent;color:#fff;border:1px solid #fff}.barra-stampa span{font-size:14px}@media print{.barra-stampa{display:none!important}}</style></head><body>';
+ h+='<div class="barra-stampa"><button class="btn-stampa" onclick="window.print()">Stampa</button><button class="btn-chiudi" onclick="window.close()">Chiudi</button><span>Se la finestra di stampa non si apre da sola, tocca Stampa.</span></div>';
  h+='<h1>'+titolo+'</h1><p class="sub">'+esc(x.b?x.b.nome+' · settimana '+x.w+' · ':'')+x.se.durata_min+' min'+(x.se.intensita?' · '+esc(x.se.intensita):'')+'</p>';
  if(x.b&&x.b.principio)h+='<p><b>Principio del blocco:</b> '+esc(x.b.principio)+'</p>';
  if(modo==='c'){
@@ -144,10 +145,13 @@ function stampaSeduta(modo){
    if(dis)h+=Esercizi.thumb(z);
    h+='</div>'}
  }
- h+='</body></html>';
+ // Stampa automatica sull'evento di caricamento della pagina (non su un timeout
+ // arbitrario): su iOS il print() fuori dal gesto dell'utente viene ignorato,
+ // quindi la barra in alto con il pulsante "Stampa" resta il modo sicuro.
+ h+='<script>window.addEventListener(\'load\',function(){setTimeout(function(){try{window.print()}catch(e){}},300)});</script></body></html>';
  const w=window.open('','_blank');
  if(!w){toast('Il browser ha bloccato la finestra di stampa.');return}
- w.document.write(h);w.document.close();w.focus();setTimeout(()=>w.print(),300);
+ w.document.write(h);w.document.close();w.focus();
 }
 function render(){if(!['stagioni','piano'].includes(App.cur)){if(App.cur==='home')App.show('home');return}({stagioni:vStagioni,piano:vPiano,seduta:vSeduta})[S.view]($('#main'));App.mark(S.view==='seduta'?'piano':S.view)}
 function valid(j){return j&&j.formato===1&&Array.isArray(j.blocchi)&&Array.isArray(j.esercizi)&&j.id&&j.nome}
