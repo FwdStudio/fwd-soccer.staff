@@ -100,7 +100,7 @@ function vSeduta(m){
  const r=act(),p=r&&plan(r),x=p&&p[S.sel];
  if(!x){S.view='piano';return render()}
  const mp=Object.fromEntries(r.season.esercizi.map(e=>[e.id,e]));
- let h=`<div class="row" style="margin:14px 0 0"><button data-a="back">‹ Piano</button><button data-a="prt" data-m="c">Stampa compatta</button><button data-a="prt" data-m="f">Stampa completa</button></div>
+ let h=`<div class="row" style="margin:14px 0 0"><button data-a="back">‹ Piano</button><button data-a="prt" data-m="c">PDF compatto</button><button data-a="prt" data-m="f">PDF completo</button></div>
  <h2 style="color:var(--ink);font-size:22px">${fd(x.dt)} · ${esc(x.se.giorno_tipo)}</h2>
  <p class="sub">${x.b?esc(x.b.nome)+' · settimana '+x.w+' · ':esc(x.ex.nota||'')+(x.ex.nota?' · ':'')}${x.se.durata_min} min</p>
  ${x.b?`<div class="card"><p>Principio del blocco</p><b>${esc(x.b.principio)}</b></div>`:''}<div class="list" style="margin-top:12px">`;
@@ -115,43 +115,248 @@ function vSeduta(m){
  m.innerHTML=h+'</div><div id="pres"></div>'+(x.ex?`<div class="row"><button class="d" data-a="xdel" data-id="${esc(x.ex.id)}">Elimina allenamento extra</button></div>`:'');
  if(window.Rosa)Rosa.presenze(r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),$('#pres'));
 }
-// Stampa della singola seduta aperta: 'c' = compatta (solo titoli e minuti),
-// 'f' = completa (descrizione, regole, RPE, obiettivo e disegno quando c'è).
-function stampaSeduta(modo){
- const r=act();if(!r)return;
- const p=plan(r),x=p&&p[S.sel];if(!x)return;
- const mp=Object.fromEntries(r.season.esercizi.map(e=>[e.id,e]));
- if(window.Esercizi)Esercizi.importa(r.season);
- const L=window.Esercizi?Esercizi.lista():[],fl=rif=>L.find(q=>q.id===rif)||L.find(q=>q.id==='s:'+r.season.id+':'+rif);
- const fdl=d=>d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
- const titolo=esc(r.season.nome)+' — '+fdl(x.dt)+' · '+esc(x.se.giorno_tipo);
- let h='<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>'+titolo+'</title><style>body{font:14px/1.5 system-ui,sans-serif;color:#000;margin:24px}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px;border-bottom:1px solid #999;padding-bottom:4px}p{margin:4px 0}ul{margin:4px 0 4px 18px}ol{margin:4px 0 4px 18px}.sub{color:#555}.ex{margin:0 0 14px}.th{width:220px;max-width:100%;height:auto;display:block;margin:8px 0}.num{font-weight:700}.barra-stampa{position:sticky;top:0;background:#1F5C3A;color:#fff;padding:12px 16px;margin:-24px -24px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}.barra-stampa button{font:inherit;font-size:16px;font-weight:600;padding:12px 18px;border-radius:10px;border:0;cursor:pointer}.barra-stampa .btn-stampa{background:#fff;color:#1F5C3A}.barra-stampa .btn-chiudi{background:transparent;color:#fff;border:1px solid #fff}.barra-stampa span{font-size:14px}@media print{.barra-stampa{display:none!important}}</style></head><body>';
- h+='<div class="barra-stampa"><button class="btn-stampa" onclick="window.print()">Stampa</button><button class="btn-chiudi" onclick="window.close()">Chiudi</button><span>Se la finestra di stampa non si apre da sola, tocca Stampa.</span></div>';
- h+='<h1>'+titolo+'</h1><p class="sub">'+esc(x.b?x.b.nome+' · settimana '+x.w+' · ':'')+x.se.durata_min+' min'+(x.se.intensita?' · '+esc(x.se.intensita):'')+'</p>';
- if(x.b&&x.b.principio)h+='<p><b>Principio del blocco:</b> '+esc(x.b.principio)+'</p>';
- if(modo==='c'){
-  h+='<ol>';
-  for(const l of x.se.esercizi){const e=mp[l.rif],z=fl(l.rif);h+='<li><span class="num">'+l.durata_min+' min</span> · '+esc(z?z.title:(e?e.nome:l.rif))+'</li>'}
-  h+='</ol>';
- }else{
-  for(const l of x.se.esercizi){const e=mp[l.rif],z=fl(l.rif);
-   const dis=z&&(((z.field||{}).symbols||[]).length+((z.field||{}).strokes||[]).length)>0;
-   h+='<div class="ex"><h2>'+l.durata_min+' min · '+esc(z?z.title:(e?e.nome:l.rif))+'</h2>';
-   if(z){h+='<p style="white-space:pre-line">'+esc(z.description)+'</p>';if(z.notes)h+='<p class="sub" style="white-space:pre-line">'+esc(z.notes)+'</p>'}
-   else if(e){h+='<p>'+esc(e.descrizione)+'</p><p class="sub">'+esc(e.spazio)+' · '+esc(e.giocatori)+' · RPE atteso '+esc(e.rpe_atteso)+'</p>';
-    if(e.regole&&e.regole.length)h+='<ul>'+e.regole.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>';
-    if(e.obiettivo_osservabile)h+='<p><b>Da osservare:</b> '+esc(e.obiettivo_osservabile.descrizione)+' ('+esc(e.obiettivo_osservabile.conteggio_target)+')</p>'}
-   else h+='<p>Esercizio non trovato.</p>';
-   if(dis)h+=Esercizi.thumb(z);
-   h+='</div>'}
- }
- // Stampa automatica sull'evento di caricamento della pagina (non su un timeout
- // arbitrario): su iOS il print() fuori dal gesto dell'utente viene ignorato,
- // quindi la barra in alto con il pulsante "Stampa" resta il modo sicuro.
- h+='<script>window.addEventListener(\'load\',function(){setTimeout(function(){try{window.print()}catch(e){}},300)});</script></body></html>';
- const w=window.open('','_blank');
- if(!w){toast('Il browser ha bloccato la finestra di stampa.');return}
- w.document.write(h);w.document.close();w.focus();
+// PDF della singola seduta aperta con jsPDF (stesso metodo di Coach Draw):
+// 'c' = compatto (solo titoli e minuti), 'f' = completo (descrizione, regole,
+// RPE, obiettivo e disegno del campo quando c'è). Niente finestre nuove:
+// doc.save() scarica il PDF e da lì si stampa o si condivide.
+const PITCH_W = 400, PITCH_H = 600;
+const SYMBOL_DEFAULT_COLOR = { manichino:'#7FA870', casacca:'#5B8FC9', cono:'#C97A3D', cerchio:'#5B8FC9', cinesino:'#B55A48', materassino:'#7FA870', numero:'#C97A3D', lettera:'#5B8FC9', quadrato:'#5B8FC9', rettangolo:'#5B8FC9', rombo:'#5B8FC9', cerchio_zona:'#5B8FC9' };
+function hex2rgb(hex){
+  const n = parseInt((hex||'#F3EFE6').replace('#',''), 16);
+  return [(n>>16)&255, (n>>8)&255, n&255];
+}
+function drawSymbolPDF(doc, s, fx, fy, u){
+  const color = s.color || SYMBOL_DEFAULT_COLOR[s.type] || '#F3EFE6';
+  const [r,g,b] = hex2rgb(color);
+  const cx = fx(s.x), cy = fy(s.y);
+  switch(s.type){
+    case 'cono':
+      doc.setFillColor(r,g,b);
+      doc.triangle(cx, cy-15*u, cx+13*u, cy+15*u, cx-13*u, cy+15*u, 'F');
+      break;
+    case 'cinesino':
+      doc.setFillColor(r,g,b);
+      doc.circle(cx, cy, 11*u, 'F');
+      break;
+    case 'cerchio':
+      doc.setDrawColor(r,g,b); doc.setLineWidth(1.4*u);
+      doc.circle(cx, cy, 14*u, 'S');
+      break;
+    case 'pallone':
+      doc.setFillColor(243,239,230); doc.setDrawColor(18,16,13); doc.setLineWidth(0.6);
+      doc.circle(cx, cy, 10*u, 'FD');
+      break;
+    case 'manichino':
+      doc.setFillColor(r,g,b);
+      doc.circle(cx, cy-13*u, 4.5*u, 'F');
+      doc.setDrawColor(r,g,b); doc.setLineWidth(2*u);
+      doc.line(cx, cy-9*u, cx, cy+7*u);
+      doc.line(cx-8*u, cy-1*u, cx+8*u, cy-1*u);
+      doc.line(cx, cy+7*u, cx-7*u, cy+17*u);
+      doc.line(cx, cy+7*u, cx+7*u, cy+17*u);
+      break;
+    case 'casacca':
+      doc.setFillColor(r,g,b);
+      doc.rect(cx-6*u, cy-13*u, 12*u, 26*u, 'F');
+      break;
+    case 'porta_p':
+      doc.setDrawColor(243,239,230); doc.setLineWidth(1.6*u);
+      doc.rect(cx-19*u, cy-13*u, 38*u, 26*u, 'S');
+      break;
+    case 'porta_g':
+      doc.setDrawColor(243,239,230); doc.setLineWidth(1.8*u);
+      doc.rect(cx-27*u, cy-17*u, 54*u, 34*u, 'S');
+      break;
+    case 'scaletta':
+      doc.setDrawColor(201,122,61); doc.setLineWidth(1.3*u);
+      doc.rect(cx-25*u, cy-8*u, 50*u, 16*u, 'S');
+      doc.line(cx-13*u, cy-8*u, cx-13*u, cy+8*u);
+      doc.line(cx, cy-8*u, cx, cy+8*u);
+      doc.line(cx+13*u, cy-8*u, cx+13*u, cy+8*u);
+      break;
+    case 'ostacolo':
+      doc.setDrawColor(243,239,230); doc.setLineWidth(2*u);
+      doc.line(cx-15*u, cy, cx+15*u, cy);
+      doc.setLineWidth(1.5*u);
+      doc.line(cx-11*u, cy, cx-11*u, cy+11*u);
+      doc.line(cx+11*u, cy, cx+11*u, cy+11*u);
+      break;
+    case 'bandierina':
+      doc.setDrawColor(243,239,230); doc.setLineWidth(1.6*u);
+      doc.line(cx-9*u, cy-13*u, cx-9*u, cy+13*u);
+      doc.setFillColor(181,90,72);
+      doc.triangle(cx-9*u, cy-13*u, cx+11*u, cy-7*u, cx-9*u, cy-1*u, 'F');
+      break;
+    case 'paletto':
+      doc.setFillColor(224,178,61);
+      doc.circle(cx, cy, 4*u, 'F');
+      doc.setDrawColor(224,178,61); doc.setLineWidth(1.3*u);
+      doc.circle(cx, cy, 9*u, 'S');
+      break;
+    case 'materassino':
+      doc.setFillColor(r,g,b);
+      doc.roundedRect ? doc.roundedRect(cx-16*u, cy-9*u, 32*u, 18*u, 2*u, 2*u, 'F') : doc.rect(cx-16*u, cy-9*u, 32*u, 18*u, 'F');
+      break;
+    case 'torretta':
+      doc.setFillColor(201,122,61);
+      doc.triangle(cx, cy-16*u, cx+13*u, cy+16*u, cx-13*u, cy+16*u, 'F');
+      break;
+    case 'numero':
+      doc.setFillColor(r,g,b);
+      doc.circle(cx, cy, 14*u, 'F');
+      doc.setFont('helvetica','bold'); doc.setFontSize(11*u*2.2); doc.setTextColor(255,255,255);
+      doc.text(String(s.label||'1'), cx, cy, {align:'center', baseline:'middle'});
+      doc.setTextColor(20,20,20);
+      break;
+    case 'lettera':
+      doc.setFillColor(r,g,b);
+      doc.circle(cx, cy, 14*u, 'F');
+      doc.setFont('helvetica','bold'); doc.setFontSize(11*u*2.2); doc.setTextColor(255,255,255);
+      doc.text(String(s.label||'A'), cx, cy, {align:'center', baseline:'middle'});
+      doc.setTextColor(20,20,20);
+      break;
+    case 'quadrato': {
+      const sc = (s.scale||1)*16*u;
+      doc.setDrawColor(r,g,b); doc.setLineWidth(1.8*u);
+      doc.rect(cx-sc, cy-sc, sc*2, sc*2, 'S');
+      break;
+    }
+    case 'rettangolo': {
+      const sc = s.scale||1;
+      doc.setDrawColor(r,g,b); doc.setLineWidth(1.8*u);
+      doc.rect(cx-20*u*sc, cy-12*u*sc, 40*u*sc, 24*u*sc, 'S');
+      break;
+    }
+    case 'rombo': {
+      const sc = (s.scale||1)*18*u;
+      doc.setDrawColor(r,g,b); doc.setLineWidth(1.8*u);
+      doc.triangle(cx, cy-sc, cx+sc, cy, cx, cy+sc, 'S');
+      doc.triangle(cx, cy+sc, cx-sc, cy, cx, cy-sc, 'S');
+      break;
+    }
+    case 'cerchio_zona': {
+      const sc = (s.scale||1)*18*u;
+      doc.setDrawColor(r,g,b); doc.setLineWidth(1.8*u);
+      doc.circle(cx, cy, sc, 'S');
+      break;
+    }
+  }
+}
+function drawFieldPDF(doc, field, x0, y0, w, h){
+  const u = w / PITCH_W;
+  const fx = (px) => x0 + px*u;
+  const fy = (py) => y0 + py*u;
+  doc.setFillColor(231,241,233);
+  doc.rect(x0, y0, w, h, 'F');
+  doc.setDrawColor(62,90,69); doc.setLineWidth(1*u);
+  doc.rect(fx(10), fy(10), 380*u, 580*u, 'S');
+  doc.line(fx(10), fy(300), fx(390), fy(300));
+  doc.circle(fx(200), fy(300), 55*u, 'S');
+  doc.rect(fx(110), fy(10), 180*u, 70*u, 'S');
+  doc.rect(fx(110), fy(520), 180*u, 70*u, 'S');
+  doc.rect(fx(155), fy(10), 90*u, 25*u, 'S');
+  doc.rect(fx(155), fy(565), 90*u, 25*u, 'S');
+  (field.strokes||[]).forEach(s => {
+    const [r,g,b] = hex2rgb(s.color);
+    doc.setDrawColor(r,g,b); doc.setLineWidth((s.width||3)*u);
+    for (let i=0; i<s.points.length-1; i++){
+      doc.line(fx(s.points[i].x), fy(s.points[i].y), fx(s.points[i+1].x), fy(s.points[i+1].y));
+    }
+  });
+  (field.symbols||[]).forEach(s => drawSymbolPDF(doc, s, fx, fy, u));
+}
+function generaPDFSeduta(modo){
+  if (!window.jspdf || !window.jspdf.jsPDF){
+    alert('La libreria per generare il PDF non si è caricata. Controlla la connessione e riprova.');
+    return;
+  }
+  const r=act();if(!r)return;
+  const p=plan(r),x=p&&p[S.sel];if(!x)return;
+  const mp=Object.fromEntries(r.season.esercizi.map(e=>[e.id,e]));
+  if(window.Esercizi)Esercizi.importa(r.season);
+  const L=window.Esercizi?Esercizi.lista():[],fl=rif=>L.find(q=>q.id===rif)||L.find(q=>q.id==='s:'+r.season.id+':'+rif);
+  try{
+    const { jsPDF } = window.jspdf;
+    const doc = new jsPDF({ unit:'pt', format:'a4' });
+    const pageWidth = doc.internal.pageSize.getWidth();
+    const pageHeight = doc.internal.pageSize.getHeight();
+    const ML = 40, CW = pageWidth - 80;
+    const fdl=d=>d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+    let y = 44;
+    function nuovaPaginaSeServe(spazio){
+      if(y + spazio > pageHeight - 40){ doc.addPage(); y = 44; }
+    }
+    function scriviRighe(righe, x0, lineHeight){
+      righe.forEach(rg=>{ nuovaPaginaSeServe(lineHeight); doc.text(rg, x0, y); y += lineHeight; });
+    }
+    function paragrafo(testo, fontSize, lineHeight){
+      doc.setFont('helvetica','normal'); doc.setFontSize(fontSize); doc.setTextColor(20,20,20);
+      scriviRighe(doc.splitTextToSize(testo, CW), ML, lineHeight);
+    }
+    function titoloSezione(testo){
+      doc.setFont('helvetica','bold'); doc.setFontSize(12); doc.setTextColor(20,20,20);
+      scriviRighe(doc.splitTextToSize(testo, CW), ML, 16);
+    }
+    // Intestazione
+    const titolo = r.season.nome + ' - ' + fdl(x.dt) + ' - ' + x.se.giorno_tipo;
+    doc.setFont('helvetica','bold'); doc.setFontSize(16); doc.setTextColor(20,20,20);
+    scriviRighe(doc.splitTextToSize(titolo, CW), ML, 20);
+    y += 4;
+    doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.setTextColor(100,100,100);
+    const meta = (x.b ? x.b.nome + ' - settimana ' + x.w + ' - ' : '') + x.se.durata_min + ' min' + (x.se.intensita ? ' - ' + x.se.intensita : '');
+    scriviRighe(doc.splitTextToSize(meta, CW), ML, 14);
+    y += 6;
+    doc.setTextColor(20,20,20);
+    if(x.b && x.b.principio){
+      titoloSezione('Principio del blocco');
+      paragrafo(x.b.principio, 11, 14);
+      y += 8;
+    }
+    if(modo==='c'){
+      x.se.esercizi.forEach((l,i)=>{
+        const e=mp[l.rif],z=fl(l.rif);
+        const nome = z ? z.title : (e ? e.nome : l.rif);
+        const riga = (i+1) + '. ' + l.durata_min + ' min - ' + nome;
+        doc.setFont('helvetica','normal'); doc.setFontSize(11); doc.setTextColor(20,20,20);
+        const righe = doc.splitTextToSize(riga, CW);
+        righe.forEach((rg,j)=>{ nuovaPaginaSeServe(14); doc.text(rg, ML + (j===0 ? 0 : 18), y); y += 14; });
+      });
+    }else{
+      x.se.esercizi.forEach((l,i)=>{
+        const e=mp[l.rif],z=fl(l.rif);
+        const dis=z&&(((z.field||{}).symbols||[]).length+((z.field||{}).strokes||[]).length)>0;
+        if(i>0) y += 10;
+        titoloSezione(l.durata_min + ' min - ' + (z ? z.title : (e ? e.nome : l.rif)));
+        if(z){
+          if(z.description) paragrafo(z.description, 11, 14);
+          if(z.notes){ y += 4; paragrafo('Note: ' + z.notes, 11, 14); }
+        }else if(e){
+          paragrafo(e.descrizione, 11, 14);
+          doc.setFont('helvetica','normal'); doc.setFontSize(10); doc.setTextColor(100,100,100);
+          scriviRighe(doc.splitTextToSize(e.spazio + ' - ' + e.giocatori + ' - RPE atteso ' + e.rpe_atteso, CW), ML, 13);
+          doc.setTextColor(20,20,20);
+          (e.regole||[]).forEach(g=>{ paragrafo('- ' + g, 11, 14); });
+          if(e.obiettivo_osservabile) paragrafo('Da osservare: ' + e.obiettivo_osservabile.descrizione + ' (' + e.obiettivo_osservabile.conteggio_target + ')', 11, 14);
+        }else{
+          paragrafo('Esercizio non trovato.', 11, 14);
+        }
+        if(dis){
+          const imgWidth = 260, imgHeight = 390;
+          nuovaPaginaSeServe(imgHeight + 10);
+          const imgX = (pageWidth - imgWidth) / 2;
+          drawFieldPDF(doc, z.field || {symbols:[],strokes:[]}, imgX, y, imgWidth, imgHeight);
+          y += imgHeight + 10;
+        }
+      });
+    }
+    const tipoFile = x.se.giorno_tipo.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'') || 'seduta';
+    const nomefile = 'seduta-' + isoD(x.dt) + '-' + tipoFile + '.pdf';
+    doc.save(nomefile);
+    toast('PDF esportato');
+  }catch(err){
+    console.error(err);
+    alert('Non sono riuscito a generare il PDF: ' + (err && err.message ? err.message : err));
+  }
 }
 function render(){if(!['stagioni','piano'].includes(App.cur)){if(App.cur==='home')App.show('home');return}({stagioni:vStagioni,piano:vPiano,seduta:vSeduta})[S.view]($('#main'));App.mark(S.view==='seduta'?'piano':S.view)}
 function valid(j){return j&&j.formato===1&&Array.isArray(j.blocchi)&&Array.isArray(j.esercizi)&&j.id&&j.nome}
@@ -194,7 +399,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,k=b.dataset.k;
  if(a==='apri'){S.active=k;try{localStorage.setItem('attiva',k)}catch(x){}S.view='piano';render()}
- else if(a==='prt'){stampaSeduta(b.dataset.m)}
+ else if(a==='prt'){generaPDFSeduta(b.dataset.m)}
  else if(a==='sed'){S.sel=+b.dataset.i;S.view='seduta';render();scrollTo(0,0)}
  else if(a==='back'){S.view='piano';render()}
  else if(a==='edx'){Esercizi.apri(b.dataset.id,()=>{App.cur='piano';render()})}
