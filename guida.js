@@ -1,0 +1,38 @@
+(()=>{
+function view(){
+ App.mark('guida');const m=$('#main');
+ m.innerHTML=`<h2 style="margin-top:0;color:var(--ink)">Guida all'utilizzo</h2>
+ <div class="card"><h2>1. Impostare i giorni di allenamento</h2>
+ <p>Vai in Opzioni (Impostazioni) → Giorni di allenamento e spunta i giorni in cui alleni, per esempio martedì e giovedì. Si impostano una volta sola e valgono per tutte le stagioni, per tutto l'anno.</p>
+ <p>Se una settimana ha più sedute dei giorni fissi, l'app aggiunge giorni in automatico: prima il giorno subito prima del primo giorno fisso, poi il giorno subito dopo l'ultimo, poi gli altri giorni in ordine. Se ne ha di meno, usa solo i primi giorni fissi. Non serve reimportare la stagione: cambi i giorni e il piano si aggiorna da solo.</p></div>
+ <div class="card"><h2>2. Caricare una stagione</h2>
+ <p>Vai in Stagioni. Dal Catalogo tocca Aggiungi, oppure usa Importa da file e scegli un file .json di stagione (formato 1). Scegli la data di inizio e tocca Crea stagione.</p>
+ <p>Puoi caricare una sola stagione alla volta: se ne carichi un'altra, l'app ti chiede se sostituire quella presente. Il catalogo resta sempre disponibile. Sostituire la stagione elimina solo la stagione dal telefono: rosa, carico, esercizi e test non vengono cancellati.</p>
+ <p>Con Pause puoi saltare una settimana (il piano slitta in avanti); con + Allenamento extra aggiungi una seduta in una data a scelta.</p></div>
+ <div class="card"><h2>3. Leggere Piano e Seduta</h2>
+ <p>In Piano trovi le settimane divise per blocco, con la prossima seduta in alto. Tocca una seduta per aprirla: vedi il principio del blocco, gli esercizi con i minuti, la descrizione, le regole, il RPE atteso e il disegno quando c'è. In fondo alla seduta segni le presenze.</p></div>
+ <div class="card"><h2>4. Stampare una seduta</h2>
+ <p>Apri una seduta e tocca Stampa compatta oppure Stampa completa.</p>
+ <p><b>Compatta:</b> solo i titoli degli esercizi con i minuti, uno per riga.</p>
+ <p><b>Completa:</b> per ogni esercizio descrizione, spazio, giocatori, RPE atteso, regole, obiettivo da osservare e disegno quando c'è.</p>
+ <p>Si apre la pagina di stampa: da lì usa Stampa o Condividi del telefono.</p></div>
+ <div class="card"><h2>5. Carico RPE e Test</h2>
+ <p><b>Carico:</b> dopo ogni seduta registra i voti RPE (da 1 a 10) per giocatore, oppure il RPE medio della squadra. L'app calcola le UA (RPE × minuti) e le confronta con le fasce di riferimento per quel tipo di giorno (MD-4, MD-2, partita, ecc.).</p>
+ <p><b>Test:</b> sprint 20 m, slalom e Cooper 12 minuti. Inserisci i risultati per giocatore: l'app confronta le prove e propone il voto di velocità o resistenza da usare in Formazioni.</p></div>
+ <div class="card"><h2>6. Le altre sezioni</h2>
+ <p><b>Rosa:</b> giocatori, numeri e presenze.</p>
+ <p><b>Lavagna:</b> disegna schemi ed esercizi sul campo.</p>
+ <p><b>Formazioni:</b> l'undici in campo con i voti dei giocatori.</p>
+ <p><b>Calendario:</b> sedute e partite viste sul mese.</p>
+ <p><b>Esercizi:</b> l'archivio degli esercizi, anche con disegno; quelli di una stagione importata entrano qui in automatico.</p></div>
+ <div class="card"><h2>7. Backup e ripristino</h2>
+ <p>Vai in Opzioni → Esporta backup e salva il file: contiene stagioni, rosa, carico, esercizi e tutto il resto. Fallo ogni tanto: Safari può cancellare i dati del sito. Per ripristinare usa Importa da file oppure incolla il testo del backup.</p></div>
+ <div class="card"><h2>8. Domande frequenti</h2>
+ <p><b>Perché una settimana non si vede?</b> Controlla le Pause: una settimana in pausa salta e il piano slitta. Controlla anche i giorni in Opzioni: serve almeno un giorno spuntato.</p>
+ <p><b>Come cambio i giorni di allenamento?</b> In Opzioni → Giorni di allenamento. Il piano si aggiorna da solo, senza reimportare la stagione.</p>
+ <p><b>Cosa succede se sostituisco la stagione?</b> La vecchia stagione viene eliminata dal telefono e la nuova diventa quella attiva. Rosa, carico, esercizi e test restano.</p>
+ <p><b>Ho aggiornato l'app ma vedo la versione vecchia?</b> Chiudi l'app e riaprila: dopo un aggiornamento il telefono deve scaricare i file nuovi.</p>
+ <p><b>Il catalogo non si carica?</b> Serve la connessione. Senza connessione puoi comunque importare una stagione da file.</p></div>`;
+}
+App.reg({id:'guida',label:'Guida',icon:'📖',show:view});
+})();

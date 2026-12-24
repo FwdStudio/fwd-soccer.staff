@@ -8,6 +8,29 @@ const DB={async all(){return[...Store.get('stagioni',[])]},async put(v){await St
 function act(){return S.rows.find(r=>r.key===S.active)||S.rows[0]||null}
 const isoD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const mondayIso=s=>{const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d);x.setDate(x.getDate()-((x.getDay()+6)%7));return isoD(x)};
+// Giorni di allenamento fissi (si impostano in Impostazioni e valgono per tutte le stagioni).
+// Regola di adattamento automatico alle sedute di una settimana (n = numero di sedute del blocco):
+// - se n <= giorni fissi: si usano i primi n giorni fissi (in ordine);
+// - se n > giorni fissi: si aggiungono giorni liberi in questo ordine: prima il giorno subito prima
+//   del primo giorno fisso, poi il giorno subito dopo l'ultimo giorno fisso, poi gli altri giorni
+//   liberi in ordine crescente (lun-sab prima, domenica solo se serve ancora).
+// Esempi con fissi [2,4] (mar, gio): n=2 -> [2,4]; n=3 -> [1,2,4]; n=4 -> [1,2,4,5].
+// Le sedute del template vengono assegnate in ordine ai giorni finali ordinati in modo crescente.
+function giorniFissi(){
+ const g=(Store.get('settings',{})||{}).giorni_allenamento;
+ const a=Array.isArray(g)?g.filter(x=>x>=1&&x<=7):[];
+ return a.length?[...new Set(a)].sort((x,y)=>x-y):[2,4];
+}
+function giorniSettimana(n){
+ const f=giorniFissi();
+ if(n<=f.length)return f.slice(0,n);
+ const out=[...f],liberi=[];
+ if(f[0]>1)liberi.push(f[0]-1);
+ if(f[f.length-1]<7)liberi.push(f[f.length-1]+1);
+ for(let d=1;d<=7;d++)if(!out.includes(d)&&!liberi.includes(d))liberi.push(d);
+ for(const d of liberi){if(out.length>=n)break;out.push(d)}
+ return out.sort((a,b)=>a-b);
+}
 function plan(r){
  const s=r.season,[y,m,d]=r.start.split('-').map(Number);
  const mon=new Date(y,m-1,d);mon.setDate(mon.getDate()-((mon.getDay()+6)%7));
@@ -16,10 +39,11 @@ function plan(r){
  for(const b of s.blocchi){for(let i=0;i<b.settimane;i++,w++){
   let wk;for(;;){wk=new Date(mon);wk.setDate(mon.getDate()+7*cal);if(!ps.has(isoD(wk)))break;cal++}
   cal++;
-  for(const se of b.sedute){
-   const wd=r.days[se.giorno_tipo];if(wd==null)continue;
+  const wdSet=giorniSettimana(b.sedute.length);
+  b.sedute.forEach((se,si)=>{
+   const wd=wdSet[si];if(wd==null)return;
    const dt=new Date(wk);dt.setDate(wk.getDate()+wd-1);
-   out.push({w:w+1,b,se,dt,i:i+1})}}}
+   out.push({w:w+1,b,se,dt,i:i+1})})}}
  for(const e of r.extra||[]){
   const[a,bm,c]=e.date.split('-').map(Number);
   out.push({ex:e,dt:new Date(a,bm-1,c),se:{giorno_tipo:'Extra',durata_min:e.durata,intensita:'',
@@ -30,7 +54,7 @@ const fd=d=>d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'s
 const tags=t=>Object.values(t||{}).flat().map(x=>`<span class="chip">${esc(x)}</span>`).join('');
 
 function vStagioni(m){
- let h='<h2>Le mie stagioni</h2>';
+ let h='<h2>Le mie stagioni</h2><p class="sub">Puoi caricare una sola stagione alla volta: il catalogo resta disponibile, ma sul telefono ne è attiva una sola.</p>';
  if(!S.rows.length)h+='<div class="card"><p>Nessuna stagione. Aggiungine una dal catalogo o importa un file.</p></div>';
  const a=act();
  for(const r of S.rows){const s=r.season;
@@ -76,7 +100,7 @@ function vSeduta(m){
  const r=act(),p=r&&plan(r),x=p&&p[S.sel];
  if(!x){S.view='piano';return render()}
  const mp=Object.fromEntries(r.season.esercizi.map(e=>[e.id,e]));
- let h=`<div class="row" style="margin:14px 0 0"><button data-a="back">‹ Piano</button></div>
+ let h=`<div class="row" style="margin:14px 0 0"><button data-a="back">‹ Piano</button><button data-a="prt" data-m="c">Stampa compatta</button><button data-a="prt" data-m="f">Stampa completa</button></div>
  <h2 style="color:var(--ink);font-size:22px">${fd(x.dt)} · ${esc(x.se.giorno_tipo)}</h2>
  <p class="sub">${x.b?esc(x.b.nome)+' · settimana '+x.w+' · ':esc(x.ex.nota||'')+(x.ex.nota?' · ':'')}${x.se.durata_min} min</p>
  ${x.b?`<div class="card"><p>Principio del blocco</p><b>${esc(x.b.principio)}</b></div>`:''}<div class="list" style="margin-top:12px">`;
@@ -91,18 +115,54 @@ function vSeduta(m){
  m.innerHTML=h+'</div><div id="pres"></div>'+(x.ex?`<div class="row"><button class="d" data-a="xdel" data-id="${esc(x.ex.id)}">Elimina allenamento extra</button></div>`:'');
  if(window.Rosa)Rosa.presenze(r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),$('#pres'));
 }
+// Stampa della singola seduta aperta: 'c' = compatta (solo titoli e minuti),
+// 'f' = completa (descrizione, regole, RPE, obiettivo e disegno quando c'è).
+function stampaSeduta(modo){
+ const r=act();if(!r)return;
+ const p=plan(r),x=p&&p[S.sel];if(!x)return;
+ const mp=Object.fromEntries(r.season.esercizi.map(e=>[e.id,e]));
+ if(window.Esercizi)Esercizi.importa(r.season);
+ const L=window.Esercizi?Esercizi.lista():[],fl=rif=>L.find(q=>q.id===rif)||L.find(q=>q.id==='s:'+r.season.id+':'+rif);
+ const fdl=d=>d.toLocaleDateString('it-IT',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const titolo=esc(r.season.nome)+' — '+fdl(x.dt)+' · '+esc(x.se.giorno_tipo);
+ let h='<!doctype html><html lang="it"><head><meta charset="utf-8"><title>'+titolo+'</title><style>body{font:14px/1.5 system-ui,sans-serif;color:#000;margin:24px}h1{font-size:20px;margin:0 0 4px}h2{font-size:16px;margin:18px 0 6px;border-bottom:1px solid #999;padding-bottom:4px}p{margin:4px 0}ul{margin:4px 0 4px 18px}ol{margin:4px 0 4px 18px}.sub{color:#555}.ex{margin:0 0 14px}.th{width:220px;max-width:100%;height:auto;display:block;margin:8px 0}.num{font-weight:700}</style></head><body>';
+ h+='<h1>'+titolo+'</h1><p class="sub">'+esc(x.b?x.b.nome+' · settimana '+x.w+' · ':'')+x.se.durata_min+' min'+(x.se.intensita?' · '+esc(x.se.intensita):'')+'</p>';
+ if(x.b&&x.b.principio)h+='<p><b>Principio del blocco:</b> '+esc(x.b.principio)+'</p>';
+ if(modo==='c'){
+  h+='<ol>';
+  for(const l of x.se.esercizi){const e=mp[l.rif],z=fl(l.rif);h+='<li><span class="num">'+l.durata_min+' min</span> · '+esc(z?z.title:(e?e.nome:l.rif))+'</li>'}
+  h+='</ol>';
+ }else{
+  for(const l of x.se.esercizi){const e=mp[l.rif],z=fl(l.rif);
+   const dis=z&&(((z.field||{}).symbols||[]).length+((z.field||{}).strokes||[]).length)>0;
+   h+='<div class="ex"><h2>'+l.durata_min+' min · '+esc(z?z.title:(e?e.nome:l.rif))+'</h2>';
+   if(z){h+='<p style="white-space:pre-line">'+esc(z.description)+'</p>';if(z.notes)h+='<p class="sub" style="white-space:pre-line">'+esc(z.notes)+'</p>'}
+   else if(e){h+='<p>'+esc(e.descrizione)+'</p><p class="sub">'+esc(e.spazio)+' · '+esc(e.giocatori)+' · RPE atteso '+esc(e.rpe_atteso)+'</p>';
+    if(e.regole&&e.regole.length)h+='<ul>'+e.regole.map(g=>'<li>'+esc(g)+'</li>').join('')+'</ul>';
+    if(e.obiettivo_osservabile)h+='<p><b>Da osservare:</b> '+esc(e.obiettivo_osservabile.descrizione)+' ('+esc(e.obiettivo_osservabile.conteggio_target)+')</p>'}
+   else h+='<p>Esercizio non trovato.</p>';
+   if(dis)h+=Esercizi.thumb(z);
+   h+='</div>'}
+ }
+ h+='</body></html>';
+ const w=window.open('','_blank');
+ if(!w){toast('Il browser ha bloccato la finestra di stampa.');return}
+ w.document.write(h);w.document.close();w.focus();setTimeout(()=>w.print(),300);
+}
 function render(){if(!['stagioni','piano'].includes(App.cur)){if(App.cur==='home')App.show('home');return}({stagioni:vStagioni,piano:vPiano,seduta:vSeduta})[S.view]($('#main'));App.mark(S.view==='seduta'?'piano':S.view)}
 function valid(j){return j&&j.formato===1&&Array.isArray(j.blocchi)&&Array.isArray(j.esercizi)&&j.id&&j.nome}
 function ask(j){
  if(!valid(j))return toast('File non riconosciuto: manca il formato stagione 1.');
+ if(S.rows.length>=1){
+  const cur=act()?act().season.nome:S.rows[0].season.nome;
+  if(!confirm('Sul telefono c\'è già la stagione "'+cur+'". Vuoi sostituirla con "'+j.nome+'"? Il catalogo resta disponibile, ma ne resta caricata una sola.'))return;
+ }
  S.pending=j;$('#dn').textContent=j.nome;
  $('#ds').value=new Date().toISOString().slice(0,10);
  render();$('#dlg').showModal();
 }
 async function load(){S.rows=(await DB.all()).sort((a,b)=>a.key<b.key?1:-1);if(window.Esercizi)S.rows.forEach(r=>Esercizi.importa(r.season));render()}
 async function loadCat(){try{const r=await fetch('indice.json',{cache:'no-cache'});if(!r.ok)throw 0;S.cat=(await r.json()).stagioni||[]}catch(e){S.cat='err'}render()}
-function opts(sel,v){sel.innerHTML=GG.map((g,i)=>`<option value="${i+1}"${i+1===v?' selected':''}>${g}</option>`).join('')}
-opts($('#d4'),2);opts($('#d2'),4);
 
 $('#no').onclick=()=>$('#dlg').close();
 $('#xno').onclick=()=>$('#dx').close();
@@ -119,7 +179,8 @@ $('#frm').onsubmit=async e=>{
  if(e.submitter&&e.submitter.value!=='ok')return;
  const j=S.pending;if(!j||!$('#ds').value)return;
  const key=j.id+'-'+Date.now();
- await DB.put({key,season:j,start:$('#ds').value,days:{'MD-4':+$('#d4').value,'MD-2':+$('#d2').value}});
+ for(const old of await DB.all())await DB.del(old.key);
+ await DB.put({key,season:j,start:$('#ds').value});
  if(window.Esercizi)Esercizi.importa(j);
  S.active=key;try{localStorage.setItem('attiva',key)}catch(x){}
  S.pending=null;S.view='piano';await load();toast('Stagione creata.');
@@ -129,6 +190,7 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-a]');if(!b)return;
  const a=b.dataset.a,k=b.dataset.k;
  if(a==='apri'){S.active=k;try{localStorage.setItem('attiva',k)}catch(x){}S.view='piano';render()}
+ else if(a==='prt'){stampaSeduta(b.dataset.m)}
  else if(a==='sed'){S.sel=+b.dataset.i;S.view='seduta';render();scrollTo(0,0)}
  else if(a==='back'){S.view='piano';render()}
  else if(a==='edx'){Esercizi.apri(b.dataset.id,()=>{App.cur='piano';render()})}
