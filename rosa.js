@@ -1,21 +1,10 @@
-// Patch v21 — la v20 non ha bastato: sul telefono di Carlo il dialogo si spostava
-// ancora (screenshot 25 dic 20:26, dialogo quasi a tutta larghezza e contenuto
-// tagliato a sinistra). Base: rosa.js v20. Cambiamenti v21, solo questi:
-//  1) lockScroll() ora azzera anche lo scroll orizzontale della pagina prima di
-//     aprire il dialogo (scrollLeft=0 su html e body): se la pagina era gia scivolata
-//     di lato prima del tocco, il dialogo non eredita piu quello spostamento.
-//  2) index.html (stessa patch): il dialogo non si affida piu al centramento
-//     automatico del browser (margin:auto), che su Safari iOS si appoggia alla
-//     larghezza del documento e non a quella dello schermo quando la pagina e piu
-//     larga della viewport. Ora e ancorato alla viewport: position:fixed, left:50%,
-//     top:50%, transform:translate(-50%,-50%), margin:0. Vale per tutti i dialog.
-//  3) Diagnostica temporanea: quando si apre la scheda Rosa, se la pagina risulta
-//     piu larga dello schermo, compare un avviso che dice di quanti pixel e quale
-//     elemento la allarga (serve a trovare il colpevole vero; va tolta quando il
-//     bug e confermato chiuso). Se la pagina non e larga, non compare nulla.
-// Restano le correzioni v20: min-width:0 + overflow:hidden + overflow-wrap:anywhere
-// sulle righe Rosa e Presenze, lockScroll con ripristino sull'evento 'close'.
-// Niente altro cambia: stessi campi, stessi pulsanti, stessa logica di salvataggio.
+// Patch v22 — base: rosa.js v21. Cambiamenti:
+//  1) scheda giocatore e importa nomi: il cursore non va piu da solo sul primo campo
+//     (autofocus su Annulla), cosi l'iPhone non zooma all'apertura.
+//     In index.html i campi sono ora a 16px.
+//  2) Presenze: i pulsanti "Tutti" e "Nessuno" ora funzionano.
+// v20/v21: righe che vanno a capo, blocco dello scroll con il dialogo aperto,
+// diagnostica temporanea sulla larghezza della pagina.
 (()=>{
 const RU={P:'Portieri',D:'Difensori',C:'Centrocampisti',A:'Attaccanti'},RS={P:'Portiere',D:'Difensore',C:'Centrocampista',A:'Attaccante'},OR=['P','D','C','A'];
 
@@ -66,7 +55,7 @@ function form(g){
  <label>Piede<select id="gp"><option value="">–</option><option value="D"${g.piede==='D'?' selected':''}>Destro</option><option value="S"${g.piede==='S'?' selected':''}>Sinistro</option></select></label>
  <label>Note<input id="gt" value="${esc(g.note||'')}"></label>
  <label style="display:flex;gap:8px;align-items:center"><input id="go" type="checkbox" style="width:auto;margin:0"${g.out?' checked':''}>Indisponibile</label>
- <div class="row"><button id="gx">Annulla</button>${g.id?'<button class="d" id="gd">Elimina</button>':''}<button class="p" id="gs">Salva</button></div>`;
+ <div class="row"><button id="gx" autofocus>Annulla</button>${g.id?'<button class="d" id="gd">Elimina</button>':''}<button class="p" id="gs">Salva</button></div>`;
  $('#gx').onclick=()=>d.close();
  $('#gs').onclick=async()=>{
   const o={id:g.id||uid(),nome:$('#gn').value.trim(),cognome:$('#gc').value.trim(),numero:+$('#gu').value||null,ruolo:$('#gr').value,anno:+$('#ga').value||null,piede:$('#gp').value,note:$('#gt').value.trim(),out:$('#go').checked};
@@ -78,7 +67,7 @@ function form(g){
 
 function impNames(){
  const d=dlg();
- d.innerHTML=H('Importa nomi')+`<p class="sub">Un nome per riga, nel formato "Nome Cognome". Ruolo e numero si sistemano dopo.</p><textarea id="gl" placeholder="Marco Rossi&#10;Luca Bianchi"></textarea><div class="row"><button id="gx">Annulla</button><button class="p" id="gs">Importa</button></div>`;
+ d.innerHTML=H('Importa nomi')+`<p class="sub">Un nome per riga, nel formato "Nome Cognome". Ruolo e numero si sistemano dopo.</p><textarea id="gl" placeholder="Marco Rossi&#10;Luca Bianchi"></textarea><div class="row"><button id="gx" autofocus>Annulla</button><button class="p" id="gs">Importa</button></div>`;
  $('#gx').onclick=()=>d.close();
  $('#gs').onclick=async()=>{const n=await addNames($('#gl').value.split('\n'));d.close();toast(n+' giocatori aggiunti.');view()};
  lockScroll();
@@ -113,7 +102,7 @@ window.Rosa={presenze(key,el){
   el.innerHTML=`<h2>Presenze · ${n}/${gs.length}</h2><div class="list">`+gs.map(g=>`<button class="it" data-p="${g.id}"><span style="width:22px;height:22px;border-radius:6px;border:2px solid var(--g);display:grid;place-items:center;${cur[g.id]?'background:var(--g);color:var(--gi)':''}">${cur[g.id]?'✓':''}</span><span style="flex:1;min-width:0;overflow:hidden;overflow-wrap:anywhere">${esc(nome(g))}${g.out?' <span class="sub">(indisponibile)</span>':''}</span></button>`).join('')+'</div><div class="row"><button data-q="1">Tutti</button><button data-q="0">Nessuno</button></div>'};
  el.onclick=e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.p)cur[b.dataset.p]=!cur[b.dataset.p];
-  else if(b.dataset.q)gs.forEach(g=>cur[b.dataset.q==='1']);
+  else if(b.dataset.q)gs.forEach(g=>cur[g.id]=b.dataset.q==='1');
   else return;save();draw()};
  draw()}};
 
