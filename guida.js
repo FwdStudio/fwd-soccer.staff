@@ -6,9 +6,9 @@ function view(){
  <p>Vai in Opzioni (Impostazioni) → Giorni di allenamento e spunta i giorni in cui alleni, per esempio martedì e giovedì. Si impostano una volta sola e valgono per tutte le stagioni, per tutto l'anno.</p>
  <p>Se una settimana ha più sedute dei giorni fissi, l'app aggiunge giorni in automatico: prima il giorno subito prima del primo giorno fisso, poi il giorno subito dopo l'ultimo, poi gli altri giorni in ordine. Se ne ha di meno, usa solo i primi giorni fissi. Non serve reimportare la stagione: cambi i giorni e il piano si aggiorna da solo.</p></div>
  <div class="card"><h2>2. Caricare una stagione</h2>
- <p>Vai in Stagioni. Dal Catalogo tocca Aggiungi, oppure usa Importa da file e scegli un file .json di stagione (formato 1). Scegli la data di inizio e tocca Crea stagione.</p>
- <p>Puoi caricare una sola stagione alla volta: se ne carichi un'altra, l'app ti chiede se sostituire quella presente. Il catalogo resta sempre disponibile. Sostituire la stagione elimina solo la stagione dal telefono: rosa, carico, esercizi e test non vengono cancellati.</p>
- <p><b>La mia libreria:</b> le stagioni importate da file restano salvate in libreria, nella scheda Stagioni. Puoi ricaricarle quando vuoi, anche dopo averne attivata un'altra, senza reimportare il file. Le stagioni del catalogo online restano separate e non finiscono in libreria.</p>
+ <p>Vai in Stagioni e usa Importa da file: scegli un file .json di stagione (formato 1). Scegli la data di inizio e tocca Crea stagione. Oppure, se la stagione è già in libreria, tocca Aggiungi accanto al suo nome.</p>
+ <p>Puoi caricare una sola stagione alla volta: se ne carichi un'altra, l'app ti chiede se sostituire quella presente. Sostituire la stagione elimina solo la stagione dal telefono: rosa, carico, esercizi e test non vengono cancellati.</p>
+ <p><b>La mia libreria:</b> le stagioni importate da file restano salvate in libreria, nella scheda Stagioni. Puoi ricaricarle quando vuoi, anche dopo averne attivata un'altra, senza reimportare il file.</p>
  <p>Con Pause puoi saltare una settimana (il piano slitta in avanti); con + Allenamento extra aggiungi una seduta in una data a scelta.</p></div>
  <div class="card"><h2>3. Leggere Piano e Seduta</h2>
  <p>In Piano trovi le settimane divise per blocco, con la prossima seduta in alto. Tocca una seduta per aprirla: vedi il principio del blocco, gli esercizi con i minuti, la descrizione, le regole, il RPE atteso e il disegno quando c'è. In fondo alla seduta segni le presenze.</p></div>
@@ -33,7 +33,7 @@ function view(){
  <p><b>Come cambio i giorni di allenamento?</b> In Opzioni → Giorni di allenamento. Il piano si aggiorna da solo, senza reimportare la stagione.</p>
  <p><b>Cosa succede se sostituisco la stagione?</b> La vecchia stagione viene eliminata dal telefono e la nuova diventa quella attiva. Rosa, carico, esercizi e test restano. Se la vecchia era stata importata da file, resta in "La mia libreria" e la puoi ricaricare quando vuoi.</p>
  <p><b>Ho aggiornato l'app ma vedo la versione vecchia?</b> Chiudi l'app e riaprila: dopo un aggiornamento il telefono deve scaricare i file nuovi.</p>
- <p><b>Il catalogo non si carica?</b> Serve la connessione. Senza connessione puoi comunque importare una stagione da file.</p></div>`;
+ <p><b>Non ho connessione, posso caricare una stagione?</b> Sì: importa un file stagione dal telefono oppure aggiungi una stagione già salvata in libreria.</p></div>`;
 }
 App.reg({id:'guida',label:'Guida',icon:'📖',show:view});
 })();

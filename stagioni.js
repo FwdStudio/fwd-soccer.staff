@@ -1,7 +1,7 @@
 (()=>{
 
 const GG=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
-let S={rows:[],lib:[],view:'stagioni',active:null,sel:null,cat:null,pending:null,daFile:false};
+let S={rows:[],lib:[],view:'stagioni',active:null,sel:null,pending:null,daFile:false};
 try{S.active=localStorage.getItem('attiva')}catch(e){}
 
 const DB={async all(){return[...Store.get('stagioni',[])]},async put(v){await Store.set('stagioni',[...Store.get('stagioni',[]).filter(x=>x.key!==v.key),v])},async del(k){await Store.set('stagioni',Store.get('stagioni',[]).filter(x=>x.key!==k))}};
@@ -9,7 +9,8 @@ const DB={async all(){return[...Store.get('stagioni',[])]},async put(v){await St
 // È separata dai record della stagione attiva (DB / Store 'stagioni'): cancellare
 // o sostituire la stagione attiva non tocca mai la libreria, e cancellare una
 // voce dalla libreria non tocca mai la stagione attiva. Chiave: id della stagione.
-// La libreria si alimenta SOLO con l'import da file, mai dal catalogo online.
+// La libreria si alimenta SOLO con l'import da file: il catalogo online è stato
+// tolto dalla schermata nella v18 (il catalogo è diventato la libreria).
 const LIB={all(){return[...Store.get('libreria_stagioni',[])]},
  async put(j){const voce={id:j.id,nome:j.nome,descrizione:j.descrizione||'',tag:j.tag||[],settimane_totali:j.settimane_totali||'',aggiunta:isoD(new Date()),season:j};
   const lib=LIB.all().filter(x=>x.id!==j.id);lib.push(voce);await Store.set('libreria_stagioni',lib);S.lib=lib},
@@ -63,8 +64,8 @@ const fd=d=>d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'s
 const tags=t=>Object.values(t||{}).flat().map(x=>`<span class="chip">${esc(x)}</span>`).join('');
 
 function vStagioni(m){
- let h='<h2>Le mie stagioni</h2><p class="sub">Puoi caricare una sola stagione alla volta: il catalogo resta disponibile, ma sul telefono ne è attiva una sola.</p>';
- if(!S.rows.length)h+='<div class="card"><p>Nessuna stagione. Aggiungine una dal catalogo o importa un file.</p></div>';
+ let h='<h2>Stagione attiva</h2><p class="sub">Puoi caricare una sola stagione alla volta: sul telefono ne è attiva una sola. Le altre restano in libreria.</p>';
+ if(!S.rows.length)h+='<div class="card"><p>Nessuna stagione attiva. Importa un file stagione qui sotto oppure aggiungine una dalla libreria.</p></div>';
  const a=act();
  for(const r of S.rows){const s=r.season;
   h+=`<div class="card"><b>${esc(s.nome)}</b> ${a&&a.key===r.key?'<span class="chip on-tag">attiva</span>':''}
@@ -82,12 +83,6 @@ function vStagioni(m){
   <p style="margin-top:6px">${v.settimane_totali||s.settimane_totali||''} settimane · aggiunta il ${esc(v.aggiunta||'')}</p>
   <div class="row"><button class="p" data-a="libadd" data-k="${esc(v.id)}">Aggiungi</button>
   <button class="d" data-a="libdel" data-k="${esc(v.id)}">Elimina</button></div></div>`});
- h+='<h2>Catalogo</h2>';
- if(S.cat===null)h+='<div class="card"><p>Caricamento…</p></div>';
- else if(S.cat==='err')h+='<div class="card"><p>Catalogo non raggiungibile. Serve la connessione, oppure usa Importa da file.</p></div>';
- else if(!S.cat.length)h+='<div class="card"><p>Il catalogo è vuoto.</p></div>';
- else S.cat.forEach((c,i)=>{h+=`<div class="card"><b>${esc(c.nome)}</b><p>${esc(c.descrizione)}</p><div>${tags(c.tag)}</div>
-  <div class="row"><button class="p" data-a="add" data-i="${i}">Aggiungi</button></div></div>`});
  h+=`<h2>Da file</h2><div class="card"><p>Carica un file stagione (.json) dal telefono.</p>
  <div class="row"><label class="btn p" style="margin:0;color:var(--gi)">Importa da file<input type="file" id="fi" accept=".json,application/json" hidden></label></div></div>`;
  m.innerHTML=h;
@@ -382,14 +377,13 @@ function ask(j,daFile){
  if(!valid(j))return toast('File non riconosciuto: manca il formato stagione 1.');
  if(S.rows.length>=1){
   const cur=act()?act().season.nome:S.rows[0].season.nome;
-  if(!confirm('Sul telefono c\'è già la stagione "'+cur+'". Vuoi sostituirla con "'+j.nome+'"? Il catalogo resta disponibile, ma ne resta caricata una sola.'))return;
+  if(!confirm('Sul telefono c\'è già la stagione "'+cur+'". Vuoi sostituirla con "'+j.nome+'"? Sul telefono ne resta caricata una sola.'))return;
  }
  S.pending=j;S.daFile=!!daFile;$('#dn').textContent=j.nome;
  $('#ds').value=new Date().toISOString().slice(0,10);
  render();$('#dlg').showModal();
 }
 async function load(){S.rows=(await DB.all()).sort((a,b)=>a.key<b.key?1:-1);S.lib=LIB.all();if(window.Esercizi)S.rows.forEach(r=>Esercizi.importa(r.season));render()}
-async function loadCat(){try{const r=await fetch('indice.json',{cache:'no-cache'});if(!r.ok)throw 0;S.cat=(await r.json()).stagioni||[]}catch(e){S.cat='err'}render()}
 
 $('#no').onclick=()=>$('#dlg').close();
 $('#xno').onclick=()=>$('#dx').close();
@@ -433,13 +427,11 @@ document.addEventListener('click',async e=>{
  else if(a==='del'){if(confirm('Eliminare questa stagione dal telefono?')){await DB.del(k);if(S.active===k)S.active=null;await load()}}
  else if(a==='exp'){const r=S.rows.find(x=>x.key===k);const u=URL.createObjectURL(new Blob([JSON.stringify(r.season,null,2)],{type:'application/json'}));
   const l=document.createElement('a');l.href=u;l.download=r.season.id+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
- else if(a==='add'){const c=S.cat[+b.dataset.i];
-  try{const r=await fetch(c.file);if(!r.ok)throw 0;ask(await r.json())}catch(x){toast('Non riesco a scaricare il file della stagione.')}}
  else if(a==='libadd'){const v=(S.lib||[]).find(x=>x.id===k);if(v&&v.season)ask(v.season)}
  else if(a==='libdel'){const v=(S.lib||[]).find(x=>x.id===k);
   if(v&&confirm('Eliminare "'+v.nome+'" dalla libreria? La stagione attiva non cambia.')){await LIB.del(k);render()}}
 });
-App.reg({id:'stagioni',label:'Stagioni',icon:'📚',init(){load();loadCat()},show(){S.view='stagioni';App.cur='stagioni';render()}});
+App.reg({id:'stagioni',label:'Stagioni',icon:'📚',init(){load()},show(){S.view='stagioni';App.cur='stagioni';render()}});
 App.reg({id:'piano',label:'Piano',icon:'📋',show(){S.view='piano';App.cur='piano';render()}});
 
 window.Stagioni={eventi(){const r=act();if(!r)return[];const L=window.Esercizi?Esercizi.lista():[];
