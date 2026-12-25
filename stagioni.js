@@ -1,10 +1,19 @@
 (()=>{
 
 const GG=['Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato','Domenica'];
-let S={rows:[],view:'stagioni',active:null,sel:null,cat:null,pending:null};
+let S={rows:[],lib:[],view:'stagioni',active:null,sel:null,cat:null,pending:null,daFile:false};
 try{S.active=localStorage.getItem('attiva')}catch(e){}
 
 const DB={async all(){return[...Store.get('stagioni',[])]},async put(v){await Store.set('stagioni',[...Store.get('stagioni',[]).filter(x=>x.key!==v.key),v])},async del(k){await Store.set('stagioni',Store.get('stagioni',[]).filter(x=>x.key!==k))}};
+// Libreria locale delle stagioni importate da file (Store 'libreria_stagioni').
+// È separata dai record della stagione attiva (DB / Store 'stagioni'): cancellare
+// o sostituire la stagione attiva non tocca mai la libreria, e cancellare una
+// voce dalla libreria non tocca mai la stagione attiva. Chiave: id della stagione.
+// La libreria si alimenta SOLO con l'import da file, mai dal catalogo online.
+const LIB={all(){return[...Store.get('libreria_stagioni',[])]},
+ async put(j){const voce={id:j.id,nome:j.nome,descrizione:j.descrizione||'',tag:j.tag||[],settimane_totali:j.settimane_totali||'',aggiunta:isoD(new Date()),season:j};
+  const lib=LIB.all().filter(x=>x.id!==j.id);lib.push(voce);await Store.set('libreria_stagioni',lib);S.lib=lib},
+ async del(id){const lib=LIB.all().filter(x=>x.id!==id);await Store.set('libreria_stagioni',lib);S.lib=lib}};
 function act(){return S.rows.find(r=>r.key===S.active)||S.rows[0]||null}
 const isoD=x=>x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 const mondayIso=s=>{const[y,m,d]=s.split('-').map(Number);const x=new Date(y,m-1,d);x.setDate(x.getDate()-((x.getDay()+6)%7));return isoD(x)};
@@ -64,6 +73,15 @@ function vStagioni(m){
   <div class="row"><button class="p" data-a="apri" data-k="${esc(r.key)}">Apri piano</button>
   <button data-a="exp" data-k="${esc(r.key)}">Esporta</button>
   <button class="d" data-a="del" data-k="${esc(r.key)}">Elimina</button></div></div>`}
+ h+='<h2>La mia libreria</h2><p class="sub">Le stagioni importate da file restano qui: puoi ricaricarle quando vuoi, anche dopo averne attivata un\'altra.</p>';
+ const lib=S.lib||[];
+ if(!lib.length)h+='<div class="card"><p>Nessuna stagione in libreria. Importa un file stagione qui sotto.</p></div>';
+ else lib.forEach(v=>{const s=v.season||{};
+  h+=`<div class="card"><b>${esc(v.nome)}</b> ${a&&a.season&&a.season.id===v.id?'<span class="chip on-tag">attiva</span>':''}
+  <p>${esc(v.descrizione||s.descrizione||'')}</p><div>${tags(v.tag||s.tag||[])}</div>
+  <p style="margin-top:6px">${v.settimane_totali||s.settimane_totali||''} settimane · aggiunta il ${esc(v.aggiunta||'')}</p>
+  <div class="row"><button class="p" data-a="libadd" data-k="${esc(v.id)}">Aggiungi</button>
+  <button class="d" data-a="libdel" data-k="${esc(v.id)}">Elimina</button></div></div>`});
  h+='<h2>Catalogo</h2>';
  if(S.cat===null)h+='<div class="card"><p>Caricamento…</p></div>';
  else if(S.cat==='err')h+='<div class="card"><p>Catalogo non raggiungibile. Serve la connessione, oppure usa Importa da file.</p></div>';
@@ -73,7 +91,7 @@ function vStagioni(m){
  h+=`<h2>Da file</h2><div class="card"><p>Carica un file stagione (.json) dal telefono.</p>
  <div class="row"><label class="btn p" style="margin:0;color:var(--gi)">Importa da file<input type="file" id="fi" accept=".json,application/json" hidden></label></div></div>`;
  m.innerHTML=h;
- $('#fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{ask(JSON.parse(await f.text()))}catch(x){toast('Il file non è un JSON valido.')}};
+ $('#fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{ask(JSON.parse(await f.text()),true)}catch(x){toast('Il file non è un JSON valido.')}};
 }
 function vPiano(m){
  const r=act();
@@ -360,17 +378,17 @@ function generaPDFSeduta(modo){
 }
 function render(){if(!['stagioni','piano'].includes(App.cur)){if(App.cur==='home')App.show('home');return}({stagioni:vStagioni,piano:vPiano,seduta:vSeduta})[S.view]($('#main'));App.mark(S.view==='seduta'?'piano':S.view)}
 function valid(j){return j&&j.formato===1&&Array.isArray(j.blocchi)&&Array.isArray(j.esercizi)&&j.id&&j.nome}
-function ask(j){
+function ask(j,daFile){
  if(!valid(j))return toast('File non riconosciuto: manca il formato stagione 1.');
  if(S.rows.length>=1){
   const cur=act()?act().season.nome:S.rows[0].season.nome;
   if(!confirm('Sul telefono c\'è già la stagione "'+cur+'". Vuoi sostituirla con "'+j.nome+'"? Il catalogo resta disponibile, ma ne resta caricata una sola.'))return;
  }
- S.pending=j;$('#dn').textContent=j.nome;
+ S.pending=j;S.daFile=!!daFile;$('#dn').textContent=j.nome;
  $('#ds').value=new Date().toISOString().slice(0,10);
  render();$('#dlg').showModal();
 }
-async function load(){S.rows=(await DB.all()).sort((a,b)=>a.key<b.key?1:-1);if(window.Esercizi)S.rows.forEach(r=>Esercizi.importa(r.season));render()}
+async function load(){S.rows=(await DB.all()).sort((a,b)=>a.key<b.key?1:-1);S.lib=LIB.all();if(window.Esercizi)S.rows.forEach(r=>Esercizi.importa(r.season));render()}
 async function loadCat(){try{const r=await fetch('indice.json',{cache:'no-cache'});if(!r.ok)throw 0;S.cat=(await r.json()).stagioni||[]}catch(e){S.cat='err'}render()}
 
 $('#no').onclick=()=>$('#dlg').close();
@@ -390,6 +408,8 @@ $('#frm').onsubmit=async e=>{
  const key=j.id+'-'+Date.now();
  for(const old of await DB.all())await DB.del(old.key);
  await DB.put({key,season:j,start:$('#ds').value});
+ if(S.daFile)await LIB.put(j);
+ S.daFile=false;
  if(window.Esercizi)Esercizi.importa(j);
  S.active=key;try{localStorage.setItem('attiva',key)}catch(x){}
  S.pending=null;S.view='piano';await load();toast('Stagione creata.');
@@ -415,6 +435,9 @@ document.addEventListener('click',async e=>{
   const l=document.createElement('a');l.href=u;l.download=r.season.id+'.json';l.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
  else if(a==='add'){const c=S.cat[+b.dataset.i];
   try{const r=await fetch(c.file);if(!r.ok)throw 0;ask(await r.json())}catch(x){toast('Non riesco a scaricare il file della stagione.')}}
+ else if(a==='libadd'){const v=(S.lib||[]).find(x=>x.id===k);if(v&&v.season)ask(v.season)}
+ else if(a==='libdel'){const v=(S.lib||[]).find(x=>x.id===k);
+  if(v&&confirm('Eliminare "'+v.nome+'" dalla libreria? La stagione attiva non cambia.')){await LIB.del(k);render()}}
 });
 App.reg({id:'stagioni',label:'Stagioni',icon:'📚',init(){load();loadCat()},show(){S.view='stagioni';App.cur='stagioni';render()}});
 App.reg({id:'piano',label:'Piano',icon:'📋',show(){S.view='piano';App.cur='piano';render()}});
