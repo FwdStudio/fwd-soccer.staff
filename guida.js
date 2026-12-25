@@ -5,6 +5,9 @@ function view(){
  <div class="card"><h2>1. Impostare i giorni di allenamento</h2>
  <p>Vai in Opzioni (Impostazioni) → Giorni di allenamento e spunta i giorni in cui alleni, per esempio martedì e giovedì. Si impostano una volta sola e valgono per tutte le stagioni, per tutto l'anno.</p>
  <p>Se una settimana ha più sedute dei giorni fissi, l'app aggiunge giorni in automatico: prima il giorno subito prima del primo giorno fisso, poi il giorno subito dopo l'ultimo, poi gli altri giorni in ordine. Se ne ha di meno, usa solo i primi giorni fissi. Non serve reimportare la stagione: cambi i giorni e il piano si aggiorna da solo.</p></div>
+ <div class="card"><h2>Riepilogo in Home</h2>
+ <p>Nella Home, sotto al prossimo impegno, trovi il Riepilogo: le presenze medie per seduta (presenti su giocatori in rosa, in percentuale), la stessa media sulle ultime 4 settimane, i 3 giocatori con più presenze, i 3 con meno presenze, e quanti giocatori hai in rosa con quanti indisponibili.</p>
+ <p>I numeri vengono dalle presenze che segni in fondo a ogni seduta e dalla Rosa: le partite non contano nelle medie. Se non hai ancora segnato presenze, il Riepilogo te lo dice e si riempie da solo man mano. Tocca la riga Rosa per aprire la scheda Rosa.</p></div>
  <div class="card"><h2>2. Caricare una stagione</h2>
  <p>Vai in Stagioni e usa Importa da file: scegli un file .json di stagione (formato 1). Scegli la data di inizio e tocca Crea stagione. Oppure, se la stagione è già in libreria, tocca Aggiungi accanto al suo nome.</p>
  <p>Puoi caricare una sola stagione alla volta: se ne carichi un'altra, l'app ti chiede se sostituire quella presente. Sostituire la stagione elimina solo la stagione dal telefono: rosa, carico, esercizi e test non vengono cancellati.</p>
