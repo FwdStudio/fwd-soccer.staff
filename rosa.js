@@ -1,17 +1,20 @@
-// Patch v20 — correzione allargamento sezione Rosa quando si apre "Modifica giocatore".
-// Base: rosa.js del repo main (letto il 25 dic 2026). Cambiamenti v20, solo questi:
-//  1) Le righe giocatore (.it) avevano lo span centrale con flex:1 ma senza min-width:0:
-//     per il flexbox il min-width:auto e la larghezza minima del contenuto (nome lungo),
-//     cosi una riga poteva spingere la larghezza di scroll del documento oltre la viewport.
-//     Ora lo span ha min-width:0 + overflow:hidden + overflow-wrap:anywhere (righe Rosa
-//     e righe Presenze).
-//  2) Il dialog #dg creato al volo non bloccava lo scroll della pagina dietro: all'apertura
-//     (showModal + focus sul primo campo) il documento poteva scivolare orizzontalmente
-//     e la sezione Rosa, centrata con margin:auto, veniva tagliata a sinistra.
-//     Ora lockScroll() blocca lo scroll di body e html all'apertura e l'evento 'close'
-//     del dialog lo ripristina in tutti i casi (Annulla, Salva, Elimina, Importa, Esc).
-//  3) index.html (stessa patch): dialog con max-width:calc(100vw - 32px), .it>span con
-//     min-width:0 e overflow-x:clip su html/body (dove supportato, altrimenti resta hidden).
+// Patch v21 — la v20 non ha bastato: sul telefono di Carlo il dialogo si spostava
+// ancora (screenshot 25 dic 20:26, dialogo quasi a tutta larghezza e contenuto
+// tagliato a sinistra). Base: rosa.js v20. Cambiamenti v21, solo questi:
+//  1) lockScroll() ora azzera anche lo scroll orizzontale della pagina prima di
+//     aprire il dialogo (scrollLeft=0 su html e body): se la pagina era gia scivolata
+//     di lato prima del tocco, il dialogo non eredita piu quello spostamento.
+//  2) index.html (stessa patch): il dialogo non si affida piu al centramento
+//     automatico del browser (margin:auto), che su Safari iOS si appoggia alla
+//     larghezza del documento e non a quella dello schermo quando la pagina e piu
+//     larga della viewport. Ora e ancorato alla viewport: position:fixed, left:50%,
+//     top:50%, transform:translate(-50%,-50%), margin:0. Vale per tutti i dialog.
+//  3) Diagnostica temporanea: quando si apre la scheda Rosa, se la pagina risulta
+//     piu larga dello schermo, compare un avviso che dice di quanti pixel e quale
+//     elemento la allarga (serve a trovare il colpevole vero; va tolta quando il
+//     bug e confermato chiuso). Se la pagina non e larga, non compare nulla.
+// Restano le correzioni v20: min-width:0 + overflow:hidden + overflow-wrap:anywhere
+// sulle righe Rosa e Presenze, lockScroll con ripristino sull'evento 'close'.
 // Niente altro cambia: stessi campi, stessi pulsanti, stessa logica di salvataggio.
 (()=>{
 const RU={P:'Portieri',D:'Difensori',C:'Centrocampisti',A:'Attaccanti'},RS={P:'Portiere',D:'Difensore',C:'Centrocampista',A:'Attaccante'},OR=['P','D','C','A'];
@@ -31,8 +34,14 @@ function stats(){const P=Store.get('presenze',{}),ks=Object.keys(P);return id=>{
 // v20: blocco/sblocco dello scroll della pagina mentre un dialog della Rosa e aperto.
 // Lo sblocco sta sull'evento 'close' del dialog, cosi avviene in ogni caso
 // (Annulla, Salva, Elimina, Importa, tasto Esc) e non dipende dal singolo pulsante.
-function lockScroll(){document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden'}
+// v21: lockScroll azzera anche lo scroll orizzontale gia presente prima dell'apertura,
+// cosi il dialogo non eredita uno spostamento laterale della pagina.
+function lockScroll(){document.documentElement.scrollLeft=0;document.body.scrollLeft=0;document.body.style.overflow='hidden';document.documentElement.style.overflow='hidden'}
 function unlockScroll(){document.body.style.overflow='';document.documentElement.style.overflow=''}
+
+// v21 — diagnostica temporanea: se la pagina e piu larga dello schermo, avvisa
+// dicendo di quanti pixel e quale elemento la allarga. Se non e larga, tace.
+function diagLarghezza(){try{const de=document.documentElement;if(!de||de.scrollWidth<=window.innerWidth)return;let worst=null,worstRight=0;document.querySelectorAll('*').forEach(el=>{const r=el.getBoundingClientRect&&el.getBoundingClientRect();if(r&&r.right>worstRight){worstRight=r.right;worst=el}});const chi=worst?(worst.tagName||'?')+((worst.id?'#'+worst.id:'')+(worst.className&&typeof worst.className==='string'?'.'+worst.className.trim().split(/\s+/).join('.'):'')):'';toast('Debug larghezza: pagina '+(de.scrollWidth-window.innerWidth)+' px oltre lo schermo — '+chi)}catch(e){}}
 
 function dlg(){let d=$('#dg');if(!d){d=document.createElement('dialog');d.id='dg';document.body.appendChild(d);d.addEventListener('close',unlockScroll)}return d}
 
@@ -86,6 +95,7 @@ function view(){
   h+=`<h2>${RU[r]}</h2><div class="list">`+a.map(g=>{const s=st(g.id);
    return`<button class="it" data-e="${g.id}"><span class="dt" style="min-width:34px">${g.numero||'–'}</span><span style="flex:1;min-width:0;overflow:hidden;overflow-wrap:anywhere"><b>${esc(nome(g))}</b><span class="sub">${g.out?' · indisponibile':''}${g.anno?' · '+g.anno:''}</span></span><span class="sub">${s?s.p+'%':''}</span></button>`}).join('')+'</div>'});
  m.innerHTML=h;
+ diagLarghezza();
  m.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.f){filt=b.dataset.f;view()}
   else if(b.dataset.e)form(G().find(g=>g.id===b.dataset.e));
