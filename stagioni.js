@@ -53,13 +53,47 @@ function plan(r){
   b.sedute.forEach((se,si)=>{
    const wd=wdSet[si];if(wd==null)return;
    const dt=new Date(wk);dt.setDate(wk.getDate()+wd-1);
-   out.push({w:w+1,b,se,dt,i:i+1})})}}
+   const id=(w+1)+':'+si,md=(r.mod||{})[id]||{};
+   const nd=md.d?new Date(md.d+'T00:00'):dt;
+   out.push({w:w+1,b,se,dt:nd,orig:dt,id,off:!!md.off,i:i+1})})}}
  for(const e of r.extra||[]){
   const[a,bm,c]=e.date.split('-').map(Number);
   out.push({ex:e,dt:new Date(a,bm-1,c),se:{giorno_tipo:'Extra',durata_min:e.durata,intensita:'',
    esercizi:e.esercizi.map(id=>{const L=window.Esercizi?Esercizi.lista():[],z=L.find(q=>q.id===id)||L.find(q=>q.id==='s:'+s.id+':'+id),sd=s.esercizi.find(q=>q.id===id);return{rif:id,durata_min:+(z&&z.duration)||(sd&&sd.durata_tipica_min)||0}})}})}
  return out.sort((a,b)=>a.dt-b.dt);
 }
+// Modifiche alle sedute: salvate in r.mod (quindi nel backup), il file stagione non cambia.
+// Presenze e RPE usano la chiave "stagione|data|tipo": quando si sposta o si annulla li portiamo con noi.
+const chiave=(r,dt,tipo)=>r.key+'|'+isoD(dt)+'|'+tipo;
+async function sposta(r,x,nuova){
+ if(isoD(nuova)===isoD(x.dt))return true;
+ const a=chiave(r,x.dt,x.se.giorno_tipo),b=chiave(r,nuova,x.se.giorno_tipo);
+ const P={...Store.get('presenze',{})},C=Store.get('carico',[]);
+ if(P[b]||C.some(c=>c.k===b)||plan(r).some(y=>!y.ex&&y.id!==x.id&&chiave(r,y.dt,y.se.giorno_tipo)===b)){toast('In quella data c\'è già una seduta '+x.se.giorno_tipo+'.');return false}
+ if(!x.off){
+  if(P[a]){P[b]=P[a];delete P[a];await Store.set('presenze',P)}
+  await Store.set('carico',C.map(c=>c.k===a?{...c,k:b,date:isoD(nuova)}:c))}
+ const mod={...(r.mod||{})},md={...(mod[x.id]||{})};
+ if(isoD(nuova)===isoD(x.orig))delete md.d;else md.d=isoD(nuova);
+ mod[x.id]=md;r.mod=mod;await DB.put(r);return true}
+async function annulla(r,x,off){
+ const k=chiave(r,x.dt,x.se.giorno_tipo),P={...Store.get('presenze',{})},C=Store.get('carico',[]);
+ const mod={...(r.mod||{})},md={...(mod[x.id]||{})};
+ if(off){md.off=true;md.p=P[k]||null;md.c=C.find(c=>c.k===k)||null;
+  delete P[k];await Store.set('presenze',P);await Store.set('carico',C.filter(c=>c.k!==k))}
+ else{if(md.p){P[k]=md.p;await Store.set('presenze',P)}
+  if(md.c)await Store.set('carico',[...C.filter(c=>c.k!==k),{...md.c,k,date:isoD(x.dt)}]);
+  delete md.off;delete md.p;delete md.c}
+ mod[x.id]=md;r.mod=mod;await DB.put(r)}
+function cambiaData(r,x){
+ let d=$('#ds2');if(!d){d=document.createElement('dialog');d.id='ds2';document.body.appendChild(d)}
+ d.innerHTML=`<h2 style="margin-top:0;color:var(--ink)">Cambia data</h2><label>Nuova data<input type="date" id="nd" value="${isoD(x.dt)}"></label>
+ <div class="row"><button id="ndx" autofocus>Chiudi</button>${isoD(x.dt)!==isoD(x.orig)?'<button id="ndo">Data originale</button>':''}<button class="p" id="nds">Salva</button></div>`;
+ const vai=async dt=>{if(!await sposta(r,x,dt))return;d.close();await load();S.sel=plan(act()).findIndex(y=>y.id===x.id);render();toast('Seduta spostata.')};
+ $('#ndx').onclick=()=>d.close();
+ $('#nds').onclick=()=>{const v=$('#nd').value;if(!v)return toast('Scegli la data.');vai(new Date(v+'T00:00'))};
+ if($('#ndo'))$('#ndo').onclick=()=>vai(x.orig);
+ d.showModal()}
 const fd=d=>d.toLocaleDateString('it-IT',{weekday:'short',day:'numeric',month:'short'});
 const tags=t=>Object.values(t||{}).flat().map(x=>`<span class="chip">${esc(x)}</span>`).join('');
 
@@ -92,7 +126,7 @@ function vPiano(m){
  const r=act();
  if(!r){m.innerHTML='<div class="card"><p>Scegli prima una stagione dalla scheda Stagioni.</p></div>';return}
  const p=plan(r),t0=new Date();t0.setHours(0,0,0,0);
- const nx=p.findIndex(x=>x.dt>=t0);
+ const nx=p.findIndex(x=>x.dt>=t0&&!x.off);
  const nm=x=>x.b?esc(x.b.nome):esc(x.ex.nota||'Allenamento extra');
  const np=(r.pause||[]).length;
  let h=`<h2>${esc(r.season.nome)}</h2><div class="row" style="margin-top:0"><button data-a="xnew">+ Allenamento extra</button><button data-a="pnew">Pause${np?' ('+np+')':''}</button></div>`;
@@ -101,11 +135,10 @@ function vPiano(m){
  const ex=p.map((x,i)=>[x,i]).filter(([x])=>x.ex);
  if(ex.length)h+='<h2>Allenamenti extra</h2><div class="list">'+ex.map(([x,i])=>`<button class="it" data-a="sed" data-i="${i}"><span class="dt">${fd(x.dt)}</span><span style="flex:1"><b>${esc(x.ex.nota||'Extra')}</b><span class="sub"> · ${x.se.durata_min} min</span></span></button>`).join('')+'</div>';
  let last=0;
- p.forEach((x,i)=>{
-  if(x.ex)return;
+ p.map((x,i)=>[x,i]).filter(([x])=>!x.ex).sort(([a],[b])=>a.w-b.w||a.dt-b.dt).forEach(([x,i])=>{
   if(x.w!==last){if(last)h+='</div>';last=x.w;
    h+=`<h2>Settimana ${x.w} · Blocco ${x.b.numero}: ${esc(x.b.nome)}</h2><div class="list">`}
-  h+=`<button class="it" data-a="sed" data-i="${i}"><span class="dt">${fd(x.dt)}</span><span style="flex:1"><b>${esc(x.se.giorno_tipo)}</b><span class="sub"> · ${x.se.durata_min} min · ${esc(x.se.intensita)}</span></span></button>`});
+  h+=`<button class="it" data-a="sed" data-i="${i}"${x.off?' style="opacity:.45"':''}><span class="dt">${fd(x.dt)}</span><span style="flex:1"><b>${esc(x.se.giorno_tipo)}</b><span class="sub"> · ${x.off?'annullata':x.se.durata_min+' min · '+esc(x.se.intensita)+(isoD(x.dt)!==isoD(x.orig)?' · spostata':'')}</span></span></button>`});
  if(last)h+='</div>';
  m.innerHTML=h;
 }
@@ -116,6 +149,7 @@ function vSeduta(m){
  let h=`<div class="row" style="margin:14px 0 0"><button data-a="back">‹ Piano</button><button data-a="prt" data-m="c">PDF compatto</button><button data-a="prt" data-m="f">PDF completo</button></div>
  <h2 style="color:var(--ink);font-size:22px">${fd(x.dt)} · ${esc(x.se.giorno_tipo)}</h2>
  <p class="sub">${x.b?esc(x.b.nome)+' · settimana '+x.w+' · ':esc(x.ex.nota||'')+(x.ex.nota?' · ':'')}${x.se.durata_min} min</p>
+ ${x.ex?'':`<div class="row" style="margin-bottom:10px">${x.off?'<button class="p" data-a="son">Ripristina seduta</button>':'<button data-a="sdata">Cambia data</button><button class="d" data-a="soff">Annulla seduta</button>'}</div>${x.off?'<p class="sub">Seduta annullata: non compare nel calendario e non conta nelle statistiche.</p>':''}`}
  ${x.b?`<div class="card"><p>Principio del blocco</p><b>${esc(x.b.principio)}</b></div>`:''}<div class="list" style="margin-top:12px">`;
  if(window.Esercizi)Esercizi.importa(r.season);
  const L=window.Esercizi?Esercizi.lista():[],fl=rif=>L.find(q=>q.id===rif)||L.find(q=>q.id==='s:'+r.season.id+':'+rif);
@@ -126,7 +160,7 @@ function vSeduta(m){
    :`<p>${esc(e.descrizione)}</p><p class="sub">${esc(e.spazio)} · ${esc(e.giocatori)} · RPE atteso ${esc(e.rpe_atteso)}</p><ul>${(e.regole||[]).map(g=>`<li>${esc(g)}</li>`).join('')}</ul>`;
   h+=`<details><summary>${l.durata_min} min · ${esc(z?z.title:e.nome)}</summary>${dis?`<div style="aspect-ratio:2/3;max-width:240px;margin:10px auto;background:#1E3324;border-radius:8px;overflow:hidden">${Esercizi.thumb(z)}</div>`:''}${body}${z?`<div class="row"><button data-a="edx" data-id="${esc(z.id)}">${dis?'Modifica disegno':'Disegna'}</button></div>`:''}</details>`}
  m.innerHTML=h+'</div><div id="pres"></div>'+(x.ex?`<div class="row"><button class="d" data-a="xdel" data-id="${esc(x.ex.id)}">Elimina allenamento extra</button></div>`:'');
- if(window.Rosa)Rosa.presenze(r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),$('#pres'));
+ if(window.Rosa&&!x.off)Rosa.presenze(r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),$('#pres'));
 }
 // PDF della singola seduta aperta con jsPDF (stesso metodo di Coach Draw):
 // 'c' = compatto (solo titoli e minuti), 'f' = completo (descrizione, regole,
@@ -417,6 +451,8 @@ document.addEventListener('click',async e=>{
  else if(a==='sed'){S.sel=+b.dataset.i;S.view='seduta';render();scrollTo(0,0)}
  else if(a==='back'){S.view='piano';render()}
  else if(a==='edx'){Esercizi.apri(b.dataset.id,()=>{App.cur='piano';render()})}
+ else if(a==='sdata'){const r=act();cambiaData(r,plan(r)[S.sel])}
+ else if(a==='soff'||a==='son'){const r=act(),x=plan(r)[S.sel];if(a==='soff'&&!confirm('Annullare questa seduta? Potrai ripristinarla.'))return;await annulla(r,x,a==='soff');await load()}
  else if(a==='xnew'){const r=act();$('#xd').value=isoD(new Date());$('#xn').value='';$('#xm').value=60;
   if(window.Esercizi)Esercizi.importa(r.season);$('#xe').innerHTML=(window.Esercizi?Esercizi.lista():[]).map(z=>`<label><input type="checkbox" value="${esc(z.id)}">${esc(z.title)}</label>`).join('');$('#dx').showModal()}
  else if(a==='pnew'){drawPause();$('#dp').showModal()}
@@ -435,8 +471,8 @@ App.reg({id:'stagioni',label:'Stagioni',icon:'📚',init(){load()},show(){S.view
 App.reg({id:'piano',label:'Piano',icon:'📋',show(){S.view='piano';App.cur='piano';render()}});
 
 window.Stagioni={eventi(){const r=act();if(!r)return[];const L=window.Esercizi?Esercizi.lista():[];
- return plan(r).map((x,i)=>{const cats={};(x.se.esercizi||[]).forEach(l=>{const z=L.find(q=>q.id===l.rif)||L.find(q=>q.id==='s:'+r.season.id+':'+l.rif),c=z?z.category:'Altro';cats[c]=(cats[c]||0)+(l.durata_min||0)});
+ return plan(r).map((x,i)=>{if(x.off)return null;const cats={};(x.se.esercizi||[]).forEach(l=>{const z=L.find(q=>q.id===l.rif)||L.find(q=>q.id==='s:'+r.season.id+':'+l.rif),c=z?z.category:'Altro';cats[c]=(cats[c]||0)+(l.durata_min||0)});
   // RPE atteso della seduta: media degli esercizi pesata sui minuti, al mezzo punto
   let su=0,mi=0;(x.se.esercizi||[]).forEach(l=>{const e=r.season.esercizi.find(q=>q.id===String(l.rif).replace('s:'+r.season.id+':',''));if(e&&e.rpe_atteso>0&&l.durata_min>0){su+=e.rpe_atteso*l.durata_min;mi+=l.durata_min}});
-  return{rpe:mi?Math.round(su/mi*2)/2:'',d:isoD(x.dt),i,t:x.ex?(x.ex.nota||'Extra'):x.se.giorno_tipo,min:x.se.durata_min,k:r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),g:x.ex?'Extra':x.se.giorno_tipo,cats}})},apri(i){S.sel=i;S.view='seduta';App.cur='piano';render()}};
+  return{rpe:mi?Math.round(su/mi*2)/2:'',d:isoD(x.dt),i,t:x.ex?(x.ex.nota||'Extra'):x.se.giorno_tipo,min:x.se.durata_min,k:r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),g:x.ex?'Extra':x.se.giorno_tipo,cats}}).filter(Boolean)},apri(i){S.sel=i;S.view='seduta';App.cur='piano';render()}};
 })();
