@@ -22,16 +22,24 @@ function view(){
  <p>Si scarica un file PDF: da lì usa Stampa o Condividi del telefono.</p></div>
  <div class="card"><h2>5. Carico RPE e Test</h2>
  <p><b>Carico:</b> dopo ogni seduta registra i voti RPE (da 1 a 10) per giocatore, oppure il RPE medio della squadra. L'app calcola le UA (RPE × minuti) e le confronta con le fasce di riferimento per quel tipo di giorno (MD-4, MD-2, partita, ecc.).</p>
+ <p>Nelle sedute della stagione il campo RPE atteso arriva già compilato, come media degli esercizi pesata sui minuti: puoi cambiarlo prima di salvare.</p>
  <p><b>Test:</b> sprint 20 m, slalom e Cooper 12 minuti. Inserisci i risultati per giocatore: l'app confronta le prove e propone il voto di velocità o resistenza da usare in Formazioni.</p></div>
- <div class="card"><h2>6. Le altre sezioni</h2>
+ <div class="card"><h2>6. Formazioni</h2>
+ <p>Parte dalla Rosa e dai voti che dai ai giocatori e propone l'undici migliore per il modulo scelto. Ha tre schede: Campo, Voti e Pesi.</p>
+ <p><b>1) Voti:</b> tocca un giocatore e dai i voti da 1 a 10. I portieri (ruolo Portiere in Rosa) hanno anche Parate, Uscite e presa, Gioco coi piedi. Per gli altri, Visione di gioco e Gioco aereo sono facoltativi: se vuoti non contano. Gli altri voti lasciati vuoti valgono 5.</p>
+ <p><b>2) Campo:</b> scegli il modulo (4-2-3-1, 4-3-3, 4-4-2, 4-3-1-2, 3-5-2, 3-4-3). Sul campo vedi per ogni giocatore il ruolo e il punteggio in quel ruolo: il colore va dal rosso (basso) al verde (alto). Sotto trovi totale, media e punto debole. I mancini vanno a sinistra quando due o più giocatori hanno lo stesso ruolo sulla stessa linea.</p>
+ <p><b>Confronto moduli:</b> mostra il totale di ogni modulo; la stella indica il migliore. Tocca una riga per vederlo in campo.</p>
+ <p><b>Disponibili:</b> tocca un nome per segnarlo indisponibile o di nuovo disponibile: cambia anche in Rosa. La formazione si ricalcola e il cerchio arancione mostra chi ha cambiato ruolo o è entrato. Servono almeno 11 disponibili.</p>
+ <p><b>3) Pesi:</b> decidono quanto conta ogni voto in ogni ruolo. Non serve che facciano 100. Con Ripristina pesi base torni ai valori iniziali.</p>
+ <p>Se hai dati di Formazioni in Fwd Coach, nella scheda Voti compare il pulsante per importare voti e pesi. La proposta è un aiuto: l'ultima parola è tua.</p></div>
+ <div class="card"><h2>7. Le altre sezioni</h2>
  <p><b>Rosa:</b> giocatori, numeri e presenze.</p>
  <p><b>Lavagna:</b> disegna schemi ed esercizi sul campo.</p>
- <p><b>Formazioni:</b> l'undici in campo con i voti dei giocatori.</p>
  <p><b>Calendario:</b> sedute e partite viste sul mese.</p>
  <p><b>Esercizi:</b> l'archivio degli esercizi, anche con disegno; quelli di una stagione importata entrano qui in automatico.</p></div>
- <div class="card"><h2>7. Backup e ripristino</h2>
+ <div class="card"><h2>8. Backup e ripristino</h2>
  <p>Vai in Opzioni → Esporta backup e salva il file: contiene stagioni, rosa, carico, esercizi e tutto il resto. Fallo ogni tanto: Safari può cancellare i dati del sito. Per ripristinare usa Importa da file oppure incolla il testo del backup.</p></div>
- <div class="card"><h2>8. Domande frequenti</h2>
+ <div class="card"><h2>9. Domande frequenti</h2>
  <p><b>Perché una settimana non si vede?</b> Controlla le Pause: una settimana in pausa salta e il piano slitta. Controlla anche i giorni in Opzioni: serve almeno un giorno spuntato.</p>
  <p><b>Come cambio i giorni di allenamento?</b> In Opzioni → Giorni di allenamento. Il piano si aggiorna da solo, senza reimportare la stagione.</p>
  <p><b>Cosa succede se sostituisco la stagione?</b> La vecchia stagione viene eliminata dal telefono e la nuova diventa quella attiva. Rosa, carico, esercizi e test restano. Se la vecchia era stata importata da file, resta in "La mia libreria" e la puoi ricaricare quando vuoi.</p>
