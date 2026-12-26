@@ -27,14 +27,14 @@ const C=()=>{const c=Store.get('cref');if(c)return c;const s=(Store.get('setting
 function ref(){const c=C(),k=c.cat;if(c.custom[k])return c.custom[k];const[o,w]=CATS[k],r={week:w.slice(),day:{}};for(const g in BASE)r.day[g]=[Math.max(1,BASE[g][0]+o),Math.max(2,BASE[g][1]+o)];return r}
 function sess(){
  const out=[];
- (window.Stagioni?Stagioni.eventi():[]).forEach(e=>out.push({k:e.k,d:e.d,g:e.g,dur:e.min,lab:e.t,cats:e.cats}));
+ (window.Stagioni?Stagioni.eventi():[]).forEach(e=>out.push({k:e.k,d:e.d,g:e.g,dur:e.min,lab:e.t,cats:e.cats,rpe:e.rpe}));
  Store.get('partite',[]).forEach(p=>out.push({k:'m|'+p.id,d:p.data,g:'Partita',dur:90,lab:'⚽ '+(p.avv||'Partita')}));
  RC().filter(r=>/^(l|old)\|/.test(r.k)).forEach(r=>out.push({k:r.k,d:r.date,g:r.giorno,dur:r.dur,lab:r.note||'Seduta libera',libera:true}));
  return out.sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)}
 function form(s){
  const d=dlg(),r0=rec(s.k)||{},gs=[...G()].sort(ord),pr=(Store.get('presenze',{}))[s.k]||{},q0=(ref().day[s.g]||[3,7]),anyP=Object.values(pr).some(Boolean);
  d.innerHTML=H(esc(fd(s.d)+' · '+s.lab))+`<label>Durata (minuti)<input id="cd" type="number" inputmode="numeric" value="${r0.dur||s.dur||''}"></label>
- <label>RPE atteso (facoltativo)<input id="ce" type="number" inputmode="decimal" min="1" max="10" step="0.5" placeholder="fascia ${q0[0]}–${q0[1]}" value="${esc(r0.exp||'')}"></label>`+
+ <label>RPE atteso (facoltativo)<input id="ce" type="number" inputmode="decimal" min="1" max="10" step="0.5" placeholder="fascia ${q0[0]}–${q0[1]}" value="${esc(r0.exp||s.rpe||'')}"></label>`+
  (gs.length?`<label>Imposta ${anyP?'i presenti':'tutti'} a<select id="cq"><option value="">—</option>${[1,2,3,4,5,6,7,8,9,10].map(n=>`<option>${n}</option>`).join('')}</select></label>
  <div>${gs.map(g=>`<div class="pl2"><span>${esc(nome(g))}${pr[g.id]?' ✓':''}</span><select data-p="${g.id}">${['assente',1,2,3,4,5,6,7,8,9,10].map((n,i)=>`<option value="${i}"${((r0.rpe||{})[g.id]||0)==i?' selected':''}>${n}</option>`).join('')}</select></div>`).join('')}</div>`
  :`<label>RPE medio della squadra<input id="cv" type="number" inputmode="decimal" min="1" max="10" step="0.5" value="${esc(r0.avg||'')}"></label><p class="sub">Per i voti singoli aggiungi i giocatori nella Rosa.</p>`)+

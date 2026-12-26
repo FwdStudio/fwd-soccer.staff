@@ -436,5 +436,7 @@ App.reg({id:'piano',label:'Piano',icon:'📋',show(){S.view='piano';App.cur='pia
 
 window.Stagioni={eventi(){const r=act();if(!r)return[];const L=window.Esercizi?Esercizi.lista():[];
  return plan(r).map((x,i)=>{const cats={};(x.se.esercizi||[]).forEach(l=>{const z=L.find(q=>q.id===l.rif)||L.find(q=>q.id==='s:'+r.season.id+':'+l.rif),c=z?z.category:'Altro';cats[c]=(cats[c]||0)+(l.durata_min||0)});
-  return{d:isoD(x.dt),i,t:x.ex?(x.ex.nota||'Extra'):x.se.giorno_tipo,min:x.se.durata_min,k:r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),g:x.ex?'Extra':x.se.giorno_tipo,cats}})},apri(i){S.sel=i;S.view='seduta';App.cur='piano';render()}};
+  // RPE atteso della seduta: media degli esercizi pesata sui minuti, al mezzo punto
+  let su=0,mi=0;(x.se.esercizi||[]).forEach(l=>{const e=r.season.esercizi.find(q=>q.id===String(l.rif).replace('s:'+r.season.id+':',''));if(e&&e.rpe_atteso>0&&l.durata_min>0){su+=e.rpe_atteso*l.durata_min;mi+=l.durata_min}});
+  return{rpe:mi?Math.round(su/mi*2)/2:'',d:isoD(x.dt),i,t:x.ex?(x.ex.nota||'Extra'):x.se.giorno_tipo,min:x.se.durata_min,k:r.key+'|'+isoD(x.dt)+'|'+(x.ex?x.ex.id:x.se.giorno_tipo),g:x.ex?'Extra':x.se.giorno_tipo,cats}})},apri(i){S.sel=i;S.view='seduta';App.cur='piano';render()}};
 })();
