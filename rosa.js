@@ -1,3 +1,4 @@
+// Patch v23: classifica presenze spostata qui dalla Home; le % contano le sole sedute.
 // Patch v22 — base: rosa.js v21. Cambiamenti:
 //  1) scheda giocatore e importa nomi: il cursore non va piu da solo sul primo campo
 //     (autofocus su Annulla), cosi l'iPhone non zooma all'apertura.
@@ -18,7 +19,7 @@ const uid=()=>'g'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
 const ord=(a,b)=>OR.indexOf(a.ruolo)-OR.indexOf(b.ruolo)||(a.numero||99)-(b.numero||99)||nome(a).localeCompare(nome(b));
 
-function stats(){const P=Store.get('presenze',{}),ks=Object.keys(P);return id=>{if(!ks.length)return null;const c=ks.filter(k=>P[k][id]).length;return{c,n:ks.length,p:Math.round(c/ks.length*100)}}}
+function stats(){const P=Store.get('presenze',{}),ks=Object.keys(P).filter(k=>/^\d{4}-\d{2}-\d{2}$/.test(k.split('|')[1]||''));return id=>{if(!ks.length)return null;const c=ks.filter(k=>P[k][id]).length;return{c,n:ks.length,p:Math.round(c/ks.length*100)}}}
 
 // v20: blocco/sblocco dello scroll della pagina mentre un dialog della Rosa e aperto.
 // Lo sblocco sta sull'evento 'close' del dialog, cosi avviene in ogni caso
@@ -73,12 +74,22 @@ function impNames(){
  lockScroll();
  d.showModal()}
 
+// v23: chi c'è sempre e chi manca più spesso (prima era in Home), solo sulle sedute.
+function classifica(gs,st){
+ const r=gs.map(g=>({g,s:st(g.id)})).filter(x=>x.s);if(!r.length)return'';
+ const az=(a,b)=>nome(a.g).localeCompare(nome(b.g));
+ const top=[...r].sort((a,b)=>b.s.p-a.s.p||az(a,b)).slice(0,3),ids=new Set(top.map(x=>x.g.id));
+ const bot=[...r].sort((a,b)=>a.s.p-b.s.p||az(a,b)).filter(x=>!ids.has(x.g.id)).slice(0,3);
+ const riga=x=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)"><span style="min-width:0;overflow-wrap:anywhere">${esc(nome(x.g))}</span><b>${x.s.p}%</b></div>`;
+ return`<div class="card"><h2 style="margin-top:0">Chi c'è sempre</h2>${top.map(riga).join('')}${bot.length?'<h2>Chi manca più spesso</h2>'+bot.map(riga).join(''):''}</div>`}
+
 function view(){
  const m=$('#main'),gs=G(),st=stats(),fc=((Store.get('fwdcoach')||{}).m||{}).list;
  const list=filt==='tutti'?gs:gs.filter(g=>g.ruolo===filt);
  let h=`<div class="row" style="margin:0"><button class="p" data-a="add">+ Giocatore</button><button data-a="imp">Importa nomi</button>${fc&&fc.length?'<button data-a="fc">Da Fwd Coach</button>':''}</div>
  <div class="row">${['tutti',...OR].map(r=>`<button class="${filt===r?'p':''}" data-f="${r}">${r==='tutti'?'Tutti':RU[r]}</button>`).join('')}</div>
  <p class="sub" style="margin:10px 0 0">${gs.length} giocatori · ${gs.filter(g=>g.out).length} indisponibili</p>`;
+ if(filt==='tutti')h+=classifica(gs,st);
  if(!list.length)h+='<div class="card"><p>Nessun giocatore: aggiungine uno o importa una lista di nomi.</p></div>';
  OR.forEach(r=>{const a=list.filter(g=>g.ruolo===r).sort(ord);if(!a.length)return;
   h+=`<h2>${RU[r]}</h2><div class="list">`+a.map(g=>{const s=st(g.id);

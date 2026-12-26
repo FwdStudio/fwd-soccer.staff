@@ -35,15 +35,6 @@ function riepilogo(){
  const tot=media(keys),m4=media(rec);
  h+=`<div class="rp"><span>Presenze medie</span><b>${fmt(tot)} su ${n} · ${pct(tot)}</b></div><p class="sub">Su ${keys.length} ${keys.length===1?'seduta':'sedute'} con presenze segnate.</p>`;
  if(rec.length)h+=`<div class="rp"><span>Ultime 4 settimane</span><b>${fmt(m4)} su ${n} · ${pct(m4)}</b></div><p class="sub">Su ${rec.length} ${rec.length===1?'seduta':'sedute'}.</p>`;
- // % per giocatore, come in rosa.js: sedute in cui è presente / sedute segnate.
- const righe=gs.map(g=>{const c=keys.filter(k=>P[k]&&P[k][g.id]).length;return{g,c,p:Math.round(c/keys.length*100)}});
- const ord=(a,b)=>b.p-a.p||nome(a.g).localeCompare(nome(b.g));
- const top=[...righe].sort(ord).slice(0,3);
- const topIds=new Set(top.map(x=>x.g.id));
- const bot=[...righe].sort((a,b)=>a.p-b.p||nome(a.g).localeCompare(nome(b.g))).filter(x=>!topIds.has(x.g.id)).slice(0,3);
- const riga=x=>`<div class="rp"><span>${esc(nome(x.g))}</span><b>${x.p}%</b></div>`;
- h+='<h3 style="margin:12px 0 2px">Chi c\'è sempre</h3>'+top.map(riga).join('');
- if(bot.length)h+='<h3 style="margin:12px 0 2px">Chi manca più spesso</h3>'+bot.map(riga).join('');
  return h+rosaRiga+'</div>';
 }
 
