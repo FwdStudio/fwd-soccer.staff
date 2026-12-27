@@ -34,6 +34,8 @@ function view(){
  <p>Se hai dati di Formazioni in Fwd Coach, nella scheda Voti compare il pulsante per importare voti e pesi. La proposta è un aiuto: l'ultima parola è tua.</p></div>
  <div class="card"><h2>Spostare o annullare una seduta</h2>
  <p>Dal Piano apri la seduta: con Cambia data la sposti, con Annulla seduta la togli da calendario e statistiche. La puoi ripristinare quando vuoi, con le presenze e gli RPE già segnati.</p></div>
+ <div class="card"><h2>Scheda giocatore e minutaggio</h2>
+ <p>In Rosa tocca un giocatore per vedere presenze, minuti e valutazioni; da lì puoi modificarlo. I minuti si segnano nella partita, dal Calendario, con il pulsante Minutaggio, dopo aver segnato i convocati.</p></div>
  <div class="card"><h2>7. Le altre sezioni</h2>
  <p><b>Rosa:</b> giocatori, numeri e presenze.</p>
  <p><b>Lavagna:</b> disegna schemi ed esercizi sul campo.</p>

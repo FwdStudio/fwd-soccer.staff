@@ -29,7 +29,7 @@ function form(p,data){
  $('#msv').onclick=async()=>{
   if(!$('#mdt').value)return toast('Scegli la data.');
   const n=v=>v===''?null:+v;
-  const o={id:p.id||uid(),data:$('#mdt').value,ora:$('#mor').value,ritrovo:$('#mri').value,avv:$('#mav').value.trim(),ct:$('#mct').value,luogo:$('#mlu').value.trim(),note:$('#mno').value.trim(),gf:n($('#mgf').value),gs:n($('#mgs').value)};
+  const o={...(p.id?{dur:P().find(x=>x.id===p.id)?.dur}:{}),id:p.id||uid(),data:$('#mdt').value,ora:$('#mor').value,ritrovo:$('#mri').value,avv:$('#mav').value.trim(),ct:$('#mct').value,luogo:$('#mlu').value.trim(),note:$('#mno').value.trim(),gf:n($('#mgf').value),gs:n($('#mgs').value)};
   await Store.set('partite',[...P().filter(x=>x.id!==o.id),o]);d.close();view()};
  if(p.id)$('#mel').onclick=async()=>{if(confirm('Eliminare questa partita?')){await Store.set('partite',P().filter(x=>x.id!==p.id));det=null;d.close();view()}};
  d.showModal()}
@@ -50,6 +50,24 @@ function conv(p){
  $('#cw').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent($('#cm').value),'_blank');
  $('#cc').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText($('#cm').value):Promise.reject()).then(()=>toast('Copiato.')).catch(()=>toast('Copia non riuscita: tieni premuto sul testo.'))};
  d.showModal()}
+// Minuti giocati: Store 'minuti' = {"m|id":{giocatore:minuti}}; la durata sta nella partita.
+function minuti(p){
+ const k='m|'+p.id,pr=Store.get('presenze',{})[k]||{},cur=(Store.get('minuti',{}))[k]||{};
+ const gs=Store.get('giocatori',[]).filter(g=>pr[g.id]||cur[g.id]!=null).sort((a,b)=>(a.numero||99)-(b.numero||99)||String(a.cognome).localeCompare(String(b.cognome)));
+ if(!gs.length)return toast('Segna prima i convocati nelle presenze.');
+ const d=dlg(),dur=p.dur||+Store.get('durataPartita',0)||90;
+ d.innerHTML=H('Minutaggio')+`<div class="row" style="margin:0"><button id="mux">Annulla</button><button class="p" id="muk">Salva</button></div>
+ <label>Durata partita (minuti)<input id="mud" type="number" inputmode="numeric" value="${dur}"></label>
+ <p class="sub" style="margin-top:8px">Scrivi i minuti, oppure tocca Tutta per chi ha giocato l'intera partita. Chi è rimasto in panchina: 0.</p>`+
+ gs.map(g=>`<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span style="flex:1;min-width:0;overflow-wrap:anywhere">${esc(`${g.cognome||''} ${g.nome||''}`.trim())}</span><input data-mu="${g.id}" type="number" inputmode="numeric" min="0" style="width:64px;margin:0" value="${cur[g.id]??''}"><button data-full="${g.id}">Tutta</button></div>`).join('');
+ $('#mux').onclick=()=>d.close();
+ d.onclick=e=>{const b=e.target.closest('button[data-full]');if(b)d.querySelector(`input[data-mu="${b.dataset.full}"]`).value=$('#mud').value};
+ $('#muk').onclick=async()=>{const t=+$('#mud').value||90,o={};
+  d.querySelectorAll('input[data-mu]').forEach(i=>{if(i.value!=='')o[i.dataset.mu]=Math.max(0,Math.min(t,Math.round(+i.value)||0))});
+  const M={...Store.get('minuti',{})};if(Object.keys(o).length)M[k]=o;else delete M[k];
+  await Store.set('minuti',M);await Store.set('durataPartita',t);
+  await Store.set('partite',P().map(x=>x.id===p.id?{...x,dur:t}:x));d.close();d.onclick=null;toast('Minutaggio salvato.')};
+ d.showModal()}
 function vDet(){
  const p=P().find(x=>x.id===det);if(!p){det=null;return view()}
  const m=$('#main');
@@ -57,10 +75,10 @@ function vDet(){
  <h2 style="color:var(--ink);font-size:22px">⚽ ${esc(p.avv||'Partita')}</h2>
  <p class="sub">${fd(p.data)}${p.ora?' · ore '+p.ora:''}${p.ritrovo?' · ritrovo '+p.ritrovo:''}</p>
  <p class="sub">${[p.ct,p.luogo,p.gf!=null&&p.gs!=null?'Risultato '+p.gf+'-'+p.gs:''].filter(Boolean).map(esc).join(' · ')}</p>${p.note?`<p>${esc(p.note)}</p>`:''}
- <div id="pres"></div><div class="row"><button class="p" data-a="conv">Convocazione WhatsApp</button></div>`;
+ <div id="pres"></div><div class="row"><button class="p" data-a="conv">Convocazione WhatsApp</button><button data-a="min">Minutaggio</button></div>`;
  Rosa.presenze('m|'+p.id,$('#pres'));
  m.onclick=e=>{const b=e.target.closest('[data-a]');if(!b)return;
-  if(b.dataset.a==='back'){det=null;view()}else if(b.dataset.a==='mod')form(p);else if(b.dataset.a==='conv')conv(p)}}
+  if(b.dataset.a==='back'){det=null;view()}else if(b.dataset.a==='mod')form(p);else if(b.dataset.a==='conv')conv(p);else if(b.dataset.a==='min')minuti(P().find(x=>x.id===p.id))}}
 function view(){
  App.mark('calendario');
  if(det)return vDet();

@@ -1,3 +1,4 @@
+// Patch v24: toccando un giocatore si apre la scheda riassuntiva.
 // Patch v23: classifica presenze spostata qui dalla Home; le % contano le sole sedute.
 // Patch v22 — base: rosa.js v21. Cambiamenti:
 //  1) scheda giocatore e importa nomi: il cursore non va piu da solo sul primo campo
@@ -44,6 +45,28 @@ async function addNames(list){
  list.forEach(s=>{s=s.trim();if(!s)return;const o=split(s),g={id:uid(),nome:o.nome,cognome:o.cognome,ruolo:'C',numero:null,anno:null,piede:'',note:'',out:false};
   if(have.has(nome(g).toLowerCase()))return;have.add(nome(g).toLowerCase());a.push(g);n++});
  await Store.set('giocatori',a);return n}
+
+// v24: scheda riassuntiva del giocatore
+const VN=['Velocità','Resistenza','Duelli','Controllo','Passaggio','Dribbling','Tiro','Lettura','Posizione','Mentalità','Parate','Uscite','Piedi','Visione','Aereo'];
+function ragnatela(a,gk){
+ const ix=(gk?[0,1,2,3,4,5,6,7,8,9,10,11,12]:[0,1,2,3,4,5,6,7,8,9,13,14]).filter(i=>a[i]!=null&&a[i]!==''),n=ix.length;
+ const pt=(k,v)=>{const t=-Math.PI/2+k*2*Math.PI/n;return[170+Math.cos(t)*v*10,145+Math.sin(t)*v*10]};
+ const poli=f=>ix.map((i,k)=>pt(k,f(i)).map(x=>x.toFixed(1)).join(',')).join(' ');
+ let s=[2,4,6,8,10].map(v=>`<polygon points="${poli(()=>v)}" style="fill:none;stroke:var(--line)"/>`).join('');
+ ix.forEach((i,k)=>{const[x,y]=pt(k,10),[tx,ty]=pt(k,11.6);s+=`<line x1="170" y1="145" x2="${x}" y2="${y}" style="stroke:var(--line)"/><text x="${tx}" y="${ty+3}" text-anchor="${tx>180?'start':tx<160?'end':'middle'}" style="fill:var(--mut);font-size:10px">${VN[i]} ${a[i]}</text>`});
+ return`<svg viewBox="0 0 340 290" style="width:100%;height:auto;display:block" role="img" aria-label="Valutazioni">${s}<polygon points="${poli(i=>+a[i])}" style="fill:var(--g);fill-opacity:.35;stroke:var(--g);stroke-width:2"/></svg>`}
+function scheda(g){
+ const d=dlg(),P=Store.get('presenze',{}),partite=Store.get('partite',[]),MU=Store.get('minuti',{}),a=(Store.get('voti',{}))[g.id];
+ const al=stats()(g.id),mk=partite.map(p=>'m|'+p.id).filter(k=>P[k]&&Object.values(P[k]).some(Boolean)),conv=mk.filter(k=>P[k][g.id]).length;
+ let min=0,tot=0,gio=0;partite.forEach(p=>{const m=MU['m|'+p.id];if(!m)return;tot+=p.dur||90;const v=m[g.id]||0;min+=v;if(v>0)gio++});
+ const info=[g.numero?'n. '+g.numero:'',RS[g.ruolo],g.anno?'classe '+g.anno:'',g.piede==='D'?'destro':g.piede==='S'?'sinistro':'',g.out?'indisponibile':''].filter(Boolean).join(' · ');
+ const riga=(l,v)=>`<div style="display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line)"><span>${l}</span><b style="text-align:right">${v}</b></div>`;
+ d.innerHTML=H(esc(nome(g)))+`<p class="sub">${esc(info)}</p><div class="row"><button id="sx" autofocus>Chiudi</button><button class="p" id="sm">Modifica</button></div>
+ <h2>Presenze e minuti</h2>`+riga('Allenamenti',al?`${al.c}/${al.n} · ${al.p}%`:'–')+riga('Convocazioni',mk.length?`${conv}/${mk.length}`:'–')+riga('Minuti giocati',tot?`${min}' su ${tot}' · ${Math.round(100*min/tot)}%`:'–')+riga('Partite giocate',tot?gio:'–')+
+ `<h2>Valutazioni</h2>`+(a?ragnatela(a,g.ruolo==='P'):'<p class="sub">Non ancora votato: vai in Formazioni → Voti.</p>')+(g.note?`<h2>Note</h2><p>${esc(g.note)}</p>`:'');
+ $('#sx').onclick=()=>d.close();
+ $('#sm').onclick=()=>{d.close();setTimeout(()=>form(g),0)};
+ lockScroll();d.showModal();d.scrollTop=0}
 
 function form(g){
  const d=dlg();g=g||{ruolo:'C'};
@@ -98,7 +121,7 @@ function view(){
  diagLarghezza();
  m.onclick=async e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.f){filt=b.dataset.f;view()}
-  else if(b.dataset.e)form(G().find(g=>g.id===b.dataset.e));
+  else if(b.dataset.e)scheda(G().find(g=>g.id===b.dataset.e));
   else if(b.dataset.a==='add')form();
   else if(b.dataset.a==='imp')impNames();
   else if(b.dataset.a==='fc'){const n=await addNames(fc.map(x=>x.name));toast(n+' giocatori aggiunti da Fwd Coach.');view()}}}
