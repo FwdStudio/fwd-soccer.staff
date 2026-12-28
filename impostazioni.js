@@ -20,7 +20,7 @@ function view(){
  <p>In questa app: ${Store.get('stagioni',[]).length} stagioni, ${Store.get('esercizi',[]).length} esercizi. Fai un backup ogni tanto: se Safari cancella i dati del sito, qui resta una copia.</p>
  <div class="row"><button class="p" data-a="exp">Esporta backup</button>
  <label class="btn" style="margin:0">Importa da file<input type="file" id="fi2" accept=".json,application/json" hidden></label></div>
- <label style="margin-top:14px">Oppure incolla qui un backup (anche da Coach Draw o Fwd Coach)<textarea id="ta"></textarea></label>
+ <label style="margin-top:14px">Oppure incolla qui un backup<textarea id="ta"></textarea></label>
  <div class="row"><button data-a="txt">Importa testo</button></div></div>`;
  m.querySelectorAll('input[data-k]').forEach(i=>i.oninput=()=>{const s=Store.get('settings',{});s[i.dataset.k]=i.value;Store.set('settings',s);App.theme()});
  m.querySelectorAll('input[data-gg]').forEach(i=>i.onchange=()=>{
