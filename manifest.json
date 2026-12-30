@@ -1,16 +1,29 @@
 {
-  "name": "Fwd Soccer Staff",
-  "short_name": "Soccer Staff",
-  "description": "Stagioni, piani di allenamento e strumenti per lo staff.",
+
+  "name": "Fwd Soccer Assistant",
+
+  "short_name": "Fwd Assistant",
+
+  "description": "Stagioni, piani di allenamento e strumenti per l'allenatore.",
+
   "start_url": "./",
+
   "scope": "./",
+
   "display": "standalone",
+
   "orientation": "portrait",
+
   "background_color": "#F1F3F0",
+
   "theme_color": "#1F5C3A",
+
   "icons": [
     {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"},
+
     {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
   ]
+
 }
