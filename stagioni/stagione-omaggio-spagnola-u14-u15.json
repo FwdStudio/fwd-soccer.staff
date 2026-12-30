@@ -1,0 +1,1095 @@
+{
+ "formato": 1,
+ "tipo": "stagione",
+ "id": "omaggio-scuola-spagnola-u14-u15",
+ "nome": "Scuola spagnola U14/15 — mesociclo omaggio",
+ "descrizione": "Otto settimane, due sedute a settimana: orientamento, uomo libero, uscita dal basso, terzo uomo, ampiezza e riaggressione. Scarico nelle settimane 4 e 8.",
+ "tag": {
+  "metodologia": [
+   "scuola-spagnola",
+   "gioco-di-posizione"
+  ],
+  "categoria": [
+   "U14",
+   "U15"
+  ],
+  "modulo": [
+   "4-3-3"
+  ],
+  "tema": [
+   "rondo",
+   "terzo-uomo"
+  ]
+ },
+ "calendario": {
+  "data_inizio": null,
+  "settimana_tipo": [
+   {
+    "giorno_tipo": "MD-4",
+    "note": "Seduta principale"
+   },
+   {
+    "giorno_tipo": "MD-2",
+    "note": "Seconda seduta"
+   },
+   {
+    "giorno_tipo": "MD",
+    "note": "Partita"
+   }
+  ],
+  "nota": "Data di inizio e giorni si scelgono al caricamento."
+ },
+ "obiettivi_stagione": [
+  "Ricevere orientati",
+  "Trovare l’uomo libero e il terzo uomo",
+  "Riaggredire entro 5 secondi"
+ ],
+ "principi_di_gioco": [
+  "Occupare ampiezza e profondità",
+  "Passare e muoversi",
+  "Attirare per liberare"
+ ],
+ "blocchi": [
+  {
+   "numero": 1,
+   "nome": "Settimana 1 — Ricevere orientati",
+   "settimane": 1,
+   "principio": "Ricevere orientati",
+   "sedute": [
+    {
+     "giorno_tipo": "MD-4",
+     "durata_min": 90,
+     "intensita": "media-alta",
+     "esercizi": [
+      {
+       "rif": "sp_a1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t1",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_r1",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_p1",
+       "durata_min": 25
+      },
+      {
+       "rif": "sp_m4",
+       "durata_min": 20
+      }
+     ]
+    },
+    {
+     "giorno_tipo": "MD-2",
+     "durata_min": 70,
+     "intensita": "media",
+     "esercizi": [
+      {
+       "rif": "sp_a2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r2",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_p2",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_m1",
+       "durata_min": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 2,
+   "nome": "Settimana 2 — L’uomo libero",
+   "settimane": 1,
+   "principio": "L’uomo libero",
+   "sedute": [
+    {
+     "giorno_tipo": "MD-4",
+     "durata_min": 90,
+     "intensita": "media-alta",
+     "esercizi": [
+      {
+       "rif": "sp_a3",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t4",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_r2",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_p1",
+       "durata_min": 25
+      },
+      {
+       "rif": "sp_m2",
+       "durata_min": 20
+      }
+     ]
+    },
+    {
+     "giorno_tipo": "MD-2",
+     "durata_min": 70,
+     "intensita": "media",
+     "esercizi": [
+      {
+       "rif": "sp_a1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r4",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_p3",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_m3",
+       "durata_min": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 3,
+   "nome": "Settimana 3 — Uscire dal basso",
+   "settimane": 1,
+   "principio": "Uscire dal basso",
+   "sedute": [
+    {
+     "giorno_tipo": "MD-4",
+     "durata_min": 90,
+     "intensita": "media-alta",
+     "esercizi": [
+      {
+       "rif": "sp_a2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t3",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_r4",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_p3",
+       "durata_min": 25
+      },
+      {
+       "rif": "sp_m3",
+       "durata_min": 20
+      }
+     ]
+    },
+    {
+     "giorno_tipo": "MD-2",
+     "durata_min": 70,
+     "intensita": "media",
+     "esercizi": [
+      {
+       "rif": "sp_a3",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r1",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_p1",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_f1",
+       "durata_min": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 4,
+   "nome": "Settimana 4 — Scarico: qualità e gioco",
+   "settimane": 1,
+   "principio": "Scarico: qualità e gioco",
+   "sedute": [
+    {
+     "giorno_tipo": "MD-4",
+     "durata_min": 75,
+     "intensita": "media",
+     "esercizi": [
+      {
+       "rif": "sp_a1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r1",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_p2",
+       "durata_min": 25
+      },
+      {
+       "rif": "sp_m4",
+       "durata_min": 15
+      }
+     ]
+    },
+    {
+     "giorno_tipo": "MD-2",
+     "durata_min": 60,
+     "intensita": "bassa",
+     "esercizi": [
+      {
+       "rif": "sp_a2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_f1",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_m4",
+       "durata_min": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 5,
+   "nome": "Settimana 5 — Il terzo uomo",
+   "settimane": 1,
+   "principio": "Il terzo uomo",
+   "sedute": [
+    {
+     "giorno_tipo": "MD-4",
+     "durata_min": 90,
+     "intensita": "media-alta",
+     "esercizi": [
+      {
+       "rif": "sp_a3",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t3",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_r3",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_p2",
+       "durata_min": 25
+      },
+      {
+       "rif": "sp_m1",
+       "durata_min": 20
+      }
+     ]
+    },
+    {
+     "giorno_tipo": "MD-2",
+     "durata_min": 70,
+     "intensita": "media",
+     "esercizi": [
+      {
+       "rif": "sp_a1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r2",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_f1",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_m1",
+       "durata_min": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 6,
+   "nome": "Settimana 6 — Ampiezza e cambio di lato",
+   "settimane": 1,
+   "principio": "Ampiezza e cambio di lato",
+   "sedute": [
+    {
+     "giorno_tipo": "MD-4",
+     "durata_min": 90,
+     "intensita": "media-alta",
+     "esercizi": [
+      {
+       "rif": "sp_a2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t4",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_r4",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_p4",
+       "durata_min": 25
+      },
+      {
+       "rif": "sp_m2",
+       "durata_min": 20
+      }
+     ]
+    },
+    {
+     "giorno_tipo": "MD-2",
+     "durata_min": 70,
+     "intensita": "media",
+     "esercizi": [
+      {
+       "rif": "sp_a3",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r1",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_f2",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_m2",
+       "durata_min": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 7,
+   "nome": "Settimana 7 — Riconquistare subito",
+   "settimane": 1,
+   "principio": "Riconquistare subito",
+   "sedute": [
+    {
+     "giorno_tipo": "MD-4",
+     "durata_min": 90,
+     "intensita": "media-alta",
+     "esercizi": [
+      {
+       "rif": "sp_a1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t3",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_r3",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_s1",
+       "durata_min": 25
+      },
+      {
+       "rif": "sp_m1",
+       "durata_min": 20
+      }
+     ]
+    },
+    {
+     "giorno_tipo": "MD-2",
+     "durata_min": 70,
+     "intensita": "media",
+     "esercizi": [
+      {
+       "rif": "sp_a2",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r2",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_p4",
+       "durata_min": 20
+      },
+      {
+       "rif": "sp_m2",
+       "durata_min": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "numero": 8,
+   "nome": "Settimana 8 — Scarico e sintesi",
+   "settimane": 1,
+   "principio": "Scarico e sintesi",
+   "sedute": [
+    {
+     "giorno_tipo": "MD-4",
+     "durata_min": 75,
+     "intensita": "media",
+     "esercizi": [
+      {
+       "rif": "sp_a3",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r1",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_p4",
+       "durata_min": 25
+      },
+      {
+       "rif": "sp_m4",
+       "durata_min": 15
+      }
+     ]
+    },
+    {
+     "giorno_tipo": "MD-2",
+     "durata_min": 60,
+     "intensita": "bassa",
+     "esercizi": [
+      {
+       "rif": "sp_a1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_t1",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_r4",
+       "durata_min": 10
+      },
+      {
+       "rif": "sp_f2",
+       "durata_min": 15
+      },
+      {
+       "rif": "sp_m3",
+       "durata_min": 15
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "esercizi": [
+  {
+   "id": "sp_a1",
+   "nome": "Passa e segui a triangoli",
+   "fase": "attivazione",
+   "durata_tipica_min": 15,
+   "spazio": "15x15 m",
+   "giocatori": "a terzetti",
+   "descrizione": "Passaggio, corsa al vertice successivo e controllo orientato.",
+   "regole": [
+    "Guardare prima di ricevere",
+    "Controllo col piede lontano"
+   ],
+   "rpe_atteso": 2,
+   "obiettivo_osservabile": {
+    "descrizione": "Controlli orientati",
+    "conteggio_target": "8 su 10"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "attivazione"
+   ]
+  },
+  {
+   "id": "sp_a2",
+   "nome": "Palleggio di squadra e mobilità",
+   "fase": "attivazione",
+   "durata_tipica_min": 15,
+   "spazio": "20x20 m",
+   "giocatori": "tutti",
+   "descrizione": "Conduzione, scambi a coppie e mobilità di anche e caviglie.",
+   "regole": [
+    "Movimenti controllati",
+    "Testa alta"
+   ],
+   "rpe_atteso": 2,
+   "obiettivo_osservabile": {
+    "descrizione": "Scambi senza errori",
+    "conteggio_target": "20 per coppia"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "attivazione"
+   ]
+  },
+  {
+   "id": "sp_a3",
+   "nome": "Quadrato del terzo uomo",
+   "fase": "attivazione",
+   "durata_tipica_min": 15,
+   "spazio": "12x12 m",
+   "giocatori": "a gruppi di 5",
+   "descrizione": "A passa a B, appoggio e palla a C che si muove.",
+   "regole": [
+    "Il terzo parte prima",
+    "Massimo due tocchi"
+   ],
+   "rpe_atteso": 3,
+   "obiettivo_osservabile": {
+    "descrizione": "Combinazioni riuscite",
+    "conteggio_target": "10 di fila"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "attivazione"
+   ]
+  },
+  {
+   "id": "sp_t1",
+   "nome": "Mobilità, equilibrio e core",
+   "fase": "atletica",
+   "durata_tipica_min": 15,
+   "spazio": "20x15 m",
+   "giocatori": "tutti",
+   "descrizione": "Circuito a corpo libero: equilibrio su una gamba, plank, affondi.",
+   "regole": [
+    "Qualità prima della quantità",
+    "Ginocchio allineato"
+   ],
+   "rpe_atteso": 3,
+   "obiettivo_osservabile": {
+    "descrizione": "Stazioni completate",
+    "conteggio_target": "4 su 4"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "atletica"
+   ]
+  },
+  {
+   "id": "sp_t2",
+   "nome": "Rapidità e cambi di direzione con palla",
+   "fase": "atletica",
+   "durata_tipica_min": 15,
+   "spazio": "20x15 m",
+   "giocatori": "tutti",
+   "descrizione": "Brevi accelerazioni e cambi di senso, con recupero completo.",
+   "regole": [
+    "Recupero completo",
+    "Appoggio basso"
+   ],
+   "rpe_atteso": 5,
+   "obiettivo_osservabile": {
+    "descrizione": "Ripetizioni pulite",
+    "conteggio_target": "6 per giocatore"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "atletica"
+   ]
+  },
+  {
+   "id": "sp_t3",
+   "nome": "Possesso 4 contro 4 a intervalli",
+   "fase": "atletica",
+   "durata_tipica_min": 15,
+   "spazio": "25x20 m",
+   "giocatori": "8",
+   "descrizione": "Tre blocchi da 3 minuti con pausa: resistenza con la palla.",
+   "regole": [
+    "Pause rispettate",
+    "Palla sempre in gioco"
+   ],
+   "rpe_atteso": 6,
+   "obiettivo_osservabile": {
+    "descrizione": "Blocchi completati",
+    "conteggio_target": "3"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "atletica"
+   ]
+  },
+  {
+   "id": "sp_t4",
+   "nome": "Forza a coppie e salti controllati",
+   "fase": "atletica",
+   "durata_tipica_min": 15,
+   "spazio": "20x15 m",
+   "giocatori": "a coppie",
+   "descrizione": "Squat, spinte spalla a spalla e piccoli salti con atterraggio morbido.",
+   "regole": [
+    "Atterraggio morbido",
+    "Niente strappi"
+   ],
+   "rpe_atteso": 4,
+   "obiettivo_osservabile": {
+    "descrizione": "Atterraggi corretti",
+    "conteggio_target": "8 su 10"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "atletica"
+   ]
+  },
+  {
+   "id": "sp_r1",
+   "nome": "Rondo 4 contro 1",
+   "fase": "rondo",
+   "durata_tipica_min": 15,
+   "spazio": "8x8 m",
+   "giocatori": "5 per gruppo",
+   "descrizione": "Angoli di passaggio e sostegni ai lati del portatore.",
+   "regole": [
+    "Due tocchi",
+    "Chi sbaglia va al centro"
+   ],
+   "rpe_atteso": 3,
+   "obiettivo_osservabile": {
+    "descrizione": "Passaggi di fila",
+    "conteggio_target": "10"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "rondo"
+   ]
+  },
+  {
+   "id": "sp_r2",
+   "nome": "Rondo 5 contro 2 con passaggio dentro",
+   "fase": "rondo",
+   "durata_tipica_min": 15,
+   "spazio": "10x10 m",
+   "giocatori": "7 per gruppo",
+   "descrizione": "Si cerca il filtrante tra i due difensori.",
+   "regole": [
+    "Due tocchi",
+    "Passaggio in mezzo vale due"
+   ],
+   "rpe_atteso": 4,
+   "obiettivo_osservabile": {
+    "descrizione": "Filtranti riusciti",
+    "conteggio_target": "5 per serie"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "rondo"
+   ]
+  },
+  {
+   "id": "sp_r3",
+   "nome": "Rondo 6 contro 3 con riaggressione",
+   "fase": "rondo",
+   "durata_tipica_min": 15,
+   "spazio": "12x12 m",
+   "giocatori": "9 per gruppo",
+   "descrizione": "Persa palla, i sei la recuperano entro 5 secondi.",
+   "regole": [
+    "Si conta ad alta voce",
+    "Pressa il più vicino"
+   ],
+   "rpe_atteso": 5,
+   "obiettivo_osservabile": {
+    "descrizione": "Recuperi entro 5 secondi",
+    "conteggio_target": "metà delle perse"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "rondo"
+   ]
+  },
+  {
+   "id": "sp_r4",
+   "nome": "Rondo a due zone",
+   "fase": "rondo",
+   "durata_tipica_min": 15,
+   "spazio": "16x8 m",
+   "giocatori": "8",
+   "descrizione": "4 contro 2 in una zona, poi palla nell’altra.",
+   "regole": [
+    "Cambio zona dopo 4 passaggi",
+    "Sostegno pronto"
+   ],
+   "rpe_atteso": 4,
+   "obiettivo_osservabile": {
+    "descrizione": "Cambi di zona",
+    "conteggio_target": "6 per serie"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "rondo"
+   ]
+  },
+  {
+   "id": "sp_p1",
+   "nome": "Posizione 4 contro 4 più 3 jolly",
+   "fase": "posizione",
+   "durata_tipica_min": 15,
+   "spazio": "30x20 m",
+   "giocatori": "11",
+   "descrizione": "Ampiezza, profondità e uomo libero con tre jolly.",
+   "regole": [
+    "Ognuno tiene la sua zona",
+    "Jolly a due tocchi"
+   ],
+   "rpe_atteso": 5,
+   "obiettivo_osservabile": {
+    "descrizione": "Cambi di lato",
+    "conteggio_target": "8 per squadra"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "posizione"
+   ]
+  },
+  {
+   "id": "sp_p2",
+   "nome": "Terzo uomo tra le linee",
+   "fase": "posizione",
+   "durata_tipica_min": 15,
+   "spazio": "30x25 m, 3 fasce",
+   "giocatori": "12",
+   "descrizione": "Palla al compagno tra le linee tramite appoggio.",
+   "regole": [
+    "Ricevere di fianco",
+    "Appoggio di prima"
+   ],
+   "rpe_atteso": 5,
+   "obiettivo_osservabile": {
+    "descrizione": "Ricezioni tra le linee",
+    "conteggio_target": "6 per squadra"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "posizione"
+   ]
+  },
+  {
+   "id": "sp_p3",
+   "nome": "Uscita dal basso 6 contro 4",
+   "fase": "posizione",
+   "durata_tipica_min": 15,
+   "spazio": "metà campo",
+   "giocatori": "10 più portiere",
+   "descrizione": "Portiere e difensori superano la prima pressione.",
+   "regole": [
+    "Centrali larghi",
+    "Lancio solo senza soluzioni"
+   ],
+   "rpe_atteso": 4,
+   "obiettivo_osservabile": {
+    "descrizione": "Uscite riuscite",
+    "conteggio_target": "6 su 10"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "posizione"
+   ]
+  },
+  {
+   "id": "sp_p4",
+   "nome": "Gioco a cinque corsie",
+   "fase": "posizione",
+   "durata_tipica_min": 15,
+   "spazio": "40x40 m",
+   "giocatori": "14",
+   "descrizione": "Possesso con un massimo di due compagni per corsia.",
+   "regole": [
+    "Corsie esterne sempre occupate",
+    "Attirare prima di cambiare"
+   ],
+   "rpe_atteso": 5,
+   "obiettivo_osservabile": {
+    "descrizione": "Cambi di corsia",
+    "conteggio_target": "6 per squadra"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "posizione"
+   ]
+  },
+  {
+   "id": "sp_s1",
+   "nome": "Pressing dopo perdita 5 contro 5",
+   "fase": "pressing",
+   "durata_tipica_min": 15,
+   "spazio": "30x25 m",
+   "giocatori": "10",
+   "descrizione": "Persa palla si chiudono portatore e appoggi vicini.",
+   "regole": [
+    "5 secondi di riaggressione",
+    "Poi ci si ricompatta"
+   ],
+   "rpe_atteso": 6,
+   "obiettivo_osservabile": {
+    "descrizione": "Riconquiste rapide",
+    "conteggio_target": "5 per squadra"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "pressing"
+   ]
+  },
+  {
+   "id": "sp_f1",
+   "nome": "Terzo uomo e conclusione",
+   "fase": "finalizzazione",
+   "durata_tipica_min": 15,
+   "spazio": "3/4 campo",
+   "giocatori": "12 più portiere",
+   "descrizione": "Appoggio sulla punta, scarico e inserimento per il tiro.",
+   "regole": [
+    "Inserirsi dopo la sponda",
+    "Tiro entro due tocchi"
+   ],
+   "rpe_atteso": 5,
+   "obiettivo_osservabile": {
+    "descrizione": "Tiri in porta",
+    "conteggio_target": "6 per giocatore"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "finalizzazione"
+   ]
+  },
+  {
+   "id": "sp_f2",
+   "nome": "Ampiezza, fondo e cross arretrato",
+   "fase": "finalizzazione",
+   "durata_tipica_min": 15,
+   "spazio": "metà campo",
+   "giocatori": "12 più portiere",
+   "descrizione": "Dal cambio di lato al cross rasoterra all’indietro.",
+   "regole": [
+    "Due in area",
+    "Uno al limite"
+   ],
+   "rpe_atteso": 5,
+   "obiettivo_osservabile": {
+    "descrizione": "Cross con tiro",
+    "conteggio_target": "6 per lato"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "finalizzazione"
+   ]
+  },
+  {
+   "id": "sp_m1",
+   "nome": "Partita 7 contro 7: terzo uomo",
+   "fase": "partita",
+   "durata_tipica_min": 15,
+   "spazio": "50x35 m",
+   "giocatori": "14 più portieri",
+   "descrizione": "Gol doppio se nasce da un terzo uomo.",
+   "regole": [
+    "Gioco libero",
+    "Si ferma poco"
+   ],
+   "rpe_atteso": 6,
+   "obiettivo_osservabile": {
+    "descrizione": "Azioni col terzo uomo",
+    "conteggio_target": "4 per squadra"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "partita"
+   ]
+  },
+  {
+   "id": "sp_m2",
+   "nome": "Partita 8 contro 8 a tre fasce",
+   "fase": "partita",
+   "durata_tipica_min": 15,
+   "spazio": "60x40 m",
+   "giocatori": "16 più portieri",
+   "descrizione": "Gol valido se la squadra occupa tutte le fasce.",
+   "regole": [
+    "Ampiezza obbligata",
+    "Riaggressione premiata"
+   ],
+   "rpe_atteso": 6,
+   "obiettivo_osservabile": {
+    "descrizione": "Azioni su tutte le fasce",
+    "conteggio_target": "4 per squadra"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "partita"
+   ]
+  },
+  {
+   "id": "sp_m3",
+   "nome": "Partita 6 contro 6 con uscita dal basso",
+   "fase": "partita",
+   "durata_tipica_min": 15,
+   "spazio": "45x35 m",
+   "giocatori": "12 più portieri",
+   "descrizione": "Si riparte sempre dal portiere con palla a terra.",
+   "regole": [
+    "Niente rinvii lunghi",
+    "Avversari oltre la linea"
+   ],
+   "rpe_atteso": 5,
+   "obiettivo_osservabile": {
+    "descrizione": "Uscite pulite",
+    "conteggio_target": "6 per squadra"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "partita"
+   ]
+  },
+  {
+   "id": "sp_m4",
+   "nome": "Partita libera a quattro porte",
+   "fase": "partita",
+   "durata_tipica_min": 15,
+   "spazio": "40x35 m",
+   "giocatori": "12",
+   "descrizione": "Si attacca la porta meno difesa.",
+   "regole": [
+    "Nessuna correzione lunga",
+    "Cambi di lato premiati"
+   ],
+   "rpe_atteso": 4,
+   "obiettivo_osservabile": {
+    "descrizione": "Gol sul lato debole",
+    "conteggio_target": "3 per squadra"
+   },
+   "tag": [
+    "scuola-spagnola",
+    "partita"
+   ]
+  }
+ ],
+ "riferimenti_atletici_settimanali": [
+  {
+   "settimana": 1,
+   "blocco": 1,
+   "focus_atletico": "condizione con palla",
+   "carico": "medio",
+   "nota": "Atletica breve e integrata."
+  },
+  {
+   "settimana": 2,
+   "blocco": 2,
+   "focus_atletico": "condizione con palla",
+   "carico": "medio",
+   "nota": "Atletica breve e integrata."
+  },
+  {
+   "settimana": 3,
+   "blocco": 3,
+   "focus_atletico": "condizione con palla",
+   "carico": "medio",
+   "nota": "Atletica breve e integrata."
+  },
+  {
+   "settimana": 4,
+   "blocco": 4,
+   "focus_atletico": "scarico",
+   "carico": "basso",
+   "nota": "Sedute più corte e leggere."
+  },
+  {
+   "settimana": 5,
+   "blocco": 5,
+   "focus_atletico": "condizione con palla",
+   "carico": "medio",
+   "nota": "Atletica breve e integrata."
+  },
+  {
+   "settimana": 6,
+   "blocco": 6,
+   "focus_atletico": "condizione con palla",
+   "carico": "medio",
+   "nota": "Atletica breve e integrata."
+  },
+  {
+   "settimana": 7,
+   "blocco": 7,
+   "focus_atletico": "condizione con palla",
+   "carico": "medio",
+   "nota": "Atletica breve e integrata."
+  },
+  {
+   "settimana": 8,
+   "blocco": 8,
+   "focus_atletico": "scarico",
+   "carico": "basso",
+   "nota": "Sedute più corte e leggere."
+  }
+ ],
+ "settimane_totali": 8
+}
