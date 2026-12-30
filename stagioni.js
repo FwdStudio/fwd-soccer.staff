@@ -117,9 +117,11 @@ function vStagioni(m){
   <p style="margin-top:6px">${v.settimane_totali||s.settimane_totali||''} settimane · aggiunta il ${esc(v.aggiunta||'')}</p>
   <div class="row"><button class="p" data-a="libadd" data-k="${esc(v.id)}">Aggiungi</button>
   <button class="d" data-a="libdel" data-k="${esc(v.id)}">Elimina</button></div></div>`});
+ h+=`<h2>In omaggio</h2><div class="card"><p>Scuola spagnola Under 14/15: 8 settimane, 2 sedute a settimana.</p><div class="row"><button class="p" id="om">Carica il mesociclo</button></div></div>`;
  h+=`<h2>Da file</h2><div class="card"><p>Carica un file stagione (.json) dal telefono.</p>
  <div class="row"><label class="btn p" style="margin:0;color:var(--gi)">Importa da file<input type="file" id="fi" accept=".json,application/json" hidden></label></div></div>`;
  m.innerHTML=h;
+ $('#om').onclick=async()=>{try{const x=await fetch('stagioni/stagione-omaggio-spagnola-u14-u15.json');if(!x.ok)throw 0;ask(await x.json(),true)}catch(e){toast('Mesociclo non disponibile: controlla la connessione.')}};
  $('#fi').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{ask(JSON.parse(await f.text()),true)}catch(x){toast('Il file non è un JSON valido.')}};
 }
 function vPiano(m){
